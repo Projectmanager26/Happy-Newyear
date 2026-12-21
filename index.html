@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>THE GOLDEN MOMENT — 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --bg-black: #030304;
+  --bg-obsidian: #08070a;
+  --bg-card: rgba(16, 13, 10, 0.82);
+  --gold-bright: #fff3c4;
+  --gold-light: #f5d77f;
+  --gold-mid: #d4af37;
+  --gold-deep: #9c7420;
+  --ivory: #f8f2e4;
+  --muted: #b8aa8c;
+  --border-gold: rgba(212, 175, 55, 0.28);
+  --border-gold-strong: rgba(245, 215, 127, 0.58);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: #000; color: var(--ivory); font-family: var(--font-sans); overflow-x: hidden; }
+body { background: var(--bg-black); color: var(--ivory); overflow-x: hidden; line-height: 1.6; }
+body.locked { overflow: hidden; height: 100vh; }
+
+::selection { background: rgba(212, 175, 55, 0.35); color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--gold-deep), var(--gold-light), var(--gold-deep)); border-radius: 3px; }
+
+/* Metallic Gold Text */
+.gold-text {
+  background: linear-gradient(135deg, #fff6d1 0%, #f5d77f 28%, #d4af37 55%, #fff0b8 78%, #a67c1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gold-shimmer {
+  background: linear-gradient(110deg, #b88c24 0%, #f5d77f 25%, #fff9e0 45%, #d4af37 65%, #f5d77f 85%, #b88c24 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 5.5s linear infinite;
+}
+@keyframes shimmerFlow { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
+
+/* Buttons */
+.btn-gold {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 30px; border-radius: 999px; border: 1px solid var(--gold-light);
+  background: linear-gradient(135deg, #f8e08e 0%, #d4af37 50%, #9f751c 100%);
+  color: #0b0803; font-family: var(--font-sans); font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  text-decoration: none;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(245, 215, 127, 0.4); filter: brightness(1.06); }
+.btn-gold:active { transform: translateY(0); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: 999px; border: 1px solid var(--border-gold-strong);
+  background: rgba(15, 12, 8, 0.7); color: var(--gold-light);
+  font-family: var(--font-sans); font-weight: 600; font-size: 0.78rem;
+  letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  backdrop-filter: blur(8px); transition: all 0.25s ease; text-decoration: none;
+}
+.btn-outline:hover { background: rgba(212, 175, 55, 0.16); border-color: var(--gold-bright); color: #fff; transform: translateY(-1px); }
+
+.btn-sm { padding: 9px 18px; font-size: 0.72rem; letter-spacing: 0.12em; }
+
+/* =========================================================
+   MIDNIGHT COUNTDOWN LOCK GATE (AUTO-OPENS AT 12:00 AM JAN 1, 2027)
+   ========================================================= */
+#countdown-gate {
+  position: fixed; inset: 0; z-index: 9999;
+  background: radial-gradient(ellipse at center, #140f05 0%, #050403 55%, #000000 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center; overflow: hidden;
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+#countdown-gate.unlocked { opacity: 0; pointer-events: none; transform: scale(1.04); }
+#gate-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gate-inner { position: relative; z-index: 2; max-width: 780px; width: 100%; }
+.gate-badge {
+  display: inline-block; padding: 7px 18px; border-radius: 999px;
+  border: 1px solid var(--border-gold-strong); background: rgba(212,175,55,0.08);
+  font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-light);
+  margin-bottom: 22px;
+}
+.gate-title { font-family: var(--font-display); font-size: clamp(2rem, 5.5vw, 4rem); font-weight: 700; letter-spacing: 0.08em; line-height: 1.15; margin-bottom: 12px; }
+.gate-sub { font-family: var(--font-serif); font-size: clamp(1.1rem, 2.2vw, 1.45rem); color: var(--muted); font-style: italic; margin-bottom: 36px; }
+.gate-timer {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 640px; margin: 0 auto 32px;
+}
+.gate-box {
+  background: rgba(14, 11, 7, 0.84); border: 1px solid var(--border-gold);
+  border-radius: 16px; padding: 22px 10px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.6), inset 0 1px 0 rgba(245,215,127,0.16);
+}
+.gate-num { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1; }
+.gate-lbl { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.gate-note { font-size: 0.82rem; color: var(--muted); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+.gate-flash {
+  position: fixed; inset: 0; z-index: 10000; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #ffffff 0%, #ffe694 40%, #d4af37 80%, transparent 100%);
+  transition: opacity 0.9s ease;
+}
+.gate-flash.active { opacity: 1; }
+
+/* =========================================================
+   SCROLL PROGRESS & NAVIGATION
+   ========================================================= */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 1100;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--gold-mid));
+  box-shadow: 0 0 12px rgba(245,215,127,0.8);
+}
+
+#top-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px; background: rgba(4, 4, 5, 0.78); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-orb {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #fff3c4, #d4af37, #8a6416);
+  color: #0b0803; font-family: var(--font-display); font-weight: 900; font-size: 0.85rem;
+  display: grid; place-items: center; box-shadow: 0 0 16px rgba(212,175,55,0.45);
+}
+.brand-name { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.16em; color: var(--gold-light); font-weight: 600; }
+
+.nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--muted); font-size: 0.69rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px;
+  transition: all 0.25s ease; white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold-bright); background: rgba(212, 175, 55, 0.14); }
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.music-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--border-gold); background: rgba(20,16,9,0.85); color: var(--gold-light);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; cursor: pointer; transition: all 0.25s ease;
+}
+.music-pill:hover { border-color: var(--gold-bright); background: rgba(212,175,55,0.16); }
+.music-pill.playing { border-color: var(--gold-bright); box-shadow: 0 0 14px rgba(212,175,55,0.3); }
+
+.hamburger {
+  display: none; width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid var(--border-gold); background: rgba(15,12,8,0.85);
+  color: var(--gold-light); cursor: pointer; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+
+/* Mobile Drawer */
+#mobile-drawer {
+  position: fixed; inset: 0; z-index: 1050; background: rgba(4,4,5,0.96); backdrop-filter: blur(18px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+#mobile-drawer.open { opacity: 1; pointer-events: auto; }
+#mobile-drawer a {
+  text-decoration: none; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.16em;
+  color: var(--ivory); padding: 8px 20px; border-radius: 999px;
+}
+#mobile-drawer a.active, #mobile-drawer a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+.drawer-close {
+  position: absolute; top: 20px; right: 24px; background: none; border: 1px solid var(--border-gold);
+  color: var(--gold-light); width: 42px; height: 42px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+}
+
+/* Side Dots */
+#side-dots {
+  position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 900;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.side-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: rgba(212,175,55,0.28);
+  border: 1px solid rgba(212,175,55,0.4); cursor: pointer; transition: all 0.25s ease; position: relative;
+}
+.side-dot.active { background: var(--gold-bright); transform: scale(1.35); box-shadow: 0 0 12px rgba(245,215,127,0.85); }
+
+/* Back to Top */
+#back-to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 900;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border-gold-strong); background: rgba(12,10,6,0.86);
+  color: var(--gold-light); font-size: 1.1rem; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: all 0.3s ease; backdrop-filter: blur(8px);
+}
+#back-to-top.show { opacity: 1; pointer-events: auto; }
+#back-to-top:hover { background: var(--gold-mid); color: #050403; transform: translateY(-3px); }
+
+/* Toast Notification */
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(24px);
+  z-index: 2000; padding: 12px 24px; border-radius: 999px;
+  background: rgba(14, 11, 6, 0.94); border: 1px solid var(--gold-light);
+  color: var(--gold-bright); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.65); opacity: 0; pointer-events: none;
+  transition: all 0.3s ease; max-width: 90vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* =========================================================
+   SECTION BASE LAYOUT
+   ========================================================= */
+.chapter {
+  position: relative; min-height: 100vh; width: 100%;
+  padding: 104px 24px 84px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; overflow: hidden;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+.chapter-header { text-align: center; max-width: 760px; margin: 0 auto 40px; position: relative; z-index: 2; }
+.chapter-kicker {
+  font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold-mid); font-weight: 600; margin-bottom: 12px; display: block;
+}
+.chapter-title {
+  font-family: var(--font-display); font-size: clamp(1.9rem, 4.4vw, 3.3rem);
+  font-weight: 700; letter-spacing: 0.06em; line-height: 1.18; margin-bottom: 14px;
+}
+.chapter-sub {
+  font-family: var(--font-serif); font-size: clamp(1.08rem, 2vw, 1.32rem);
+  color: var(--muted); font-style: italic; line-height: 1.55;
+}
+.chapter-nav-row {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin-top: 38px; position: relative; z-index: 2; flex-wrap: wrap;
+}
+
+/* =========================================================
+   PAGE 01 — CINEMATIC WELCOME
+   ========================================================= */
+#page-welcome {
+  background: radial-gradient(ellipse at 50% 45%, rgba(212,175,55,0.14) 0%, rgba(10,8,4,0.96) 52%, #000 100%);
+  padding-top: 90px;
+}
+#welcome-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.welcome-core-glow {
+  position: absolute; width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,215,127,0.22) 0%, rgba(212,175,55,0.06) 45%, transparent 72%);
+  filter: blur(22px); pointer-events: none; animation: corePulse 5s ease-in-out infinite;
+}
+@keyframes corePulse { 0%, 100% { transform: scale(0.92); opacity: 0.75; } 50% { transform: scale(1.12); opacity: 1; } }
+
+.welcome-content { position: relative; z-index: 2; text-align: center; max-width: 860px; }
+.welcome-seq-1 {
+  font-size: 0.78rem; letter-spacing: 0.36em; text-transform: uppercase; color: var(--gold-light);
+  opacity: 0; transform: translateY(14px); animation: fadeUp 1.1s ease 0.4s forwards; margin-bottom: 18px;
+}
+.welcome-vip-tag {
+  display: inline-block; padding: 6px 18px; border-radius: 999px;
+  border: 1px solid var(--border-gold-strong); background: rgba(212,175,55,0.1);
+  color: var(--gold-bright); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 18px; opacity: 0; animation: fadeUp 1s ease 0.7s forwards;
+}
+.welcome-hero-title {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 6.8vw, 5.2rem);
+  font-weight: 700; letter-spacing: 0.06em; line-height: 1.1; margin-bottom: 14px;
+  opacity: 0; transform: translateY(18px); animation: fadeUp 1.2s ease 1.0s forwards;
+}
+.welcome-brand-sub {
+  font-family: var(--font-display); font-size: clamp(0.95rem, 2vw, 1.3rem);
+  letter-spacing: 0.26em; color: var(--gold-mid); text-transform: uppercase; margin-bottom: 18px;
+  opacity: 0; animation: fadeUp 1s ease 1.4s forwards;
+}
+.welcome-lead {
+  font-family: var(--font-serif); font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-style: italic;
+  color: var(--ivory); opacity: 0; animation: fadeUp 1s ease 1.7s forwards; margin-bottom: 34px;
+}
+.welcome-actions {
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 1s ease 2.0s forwards;
+}
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* =========================================================
+   PAGE 02 — THE GRAND 2027 REVEAL (MORPHING PARTICLE CANVAS)
+   ========================================================= */
+#page-reveal { background: radial-gradient(ellipse at center, #110d05 0%, #030304 75%); padding-left: 16px; padding-right: 16px; }
+.reveal-stage {
+  position: relative; width: 100%; max-width: 1080px; height: clamp(360px, 56vh, 520px);
+  border-radius: 22px; border: 1px solid var(--border-gold);
+  background: radial-gradient(ellipse at center, #0e0b05 0%, #020203 100%);
+  overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.85), inset 0 0 60px rgba(212,175,55,0.06);
+}
+#reveal-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+.reveal-hud {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 22px; position: relative; z-index: 2;
+}
+.chip-btn {
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-gold);
+  background: rgba(16,13,8,0.85); color: var(--muted); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease;
+}
+.chip-btn.active, .chip-btn:hover { color: var(--gold-bright); border-color: var(--gold-light); background: rgba(212,175,55,0.16); }
+
+/* =========================================================
+   PAGE 03 — UNIVERSAL WISH (SCRATCH-TO-REVEAL CARD + SAVE PNG)
+   ========================================================= */
+#page-wish { background: radial-gradient(ellipse at 50% 35%, rgba(180,140,40,0.1) 0%, #040304 68%); }
+.scratch-wrap {
+  position: relative; width: 100%; max-width: 580px; min-height: 370px;
+  border-radius: 24px; border: 1px solid var(--border-gold-strong);
+  background: linear-gradient(155deg, #161108 0%, #090705 55%, #151007 100%);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.85), 0 0 50px rgba(212,175,55,0.12);
+  overflow: hidden; user-select: none;
+}
+.scratch-under {
+  position: relative; z-index: 1; padding: 40px 32px; text-align: center;
+  min-height: 370px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.scratch-under::before {
+  content: ''; position: absolute; inset: 12px; border: 1px solid rgba(212,175,55,0.28);
+  border-radius: 16px; pointer-events: none;
+}
+.wish-code-pill {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-mid);
+  padding: 5px 14px; border-radius: 999px; border: 1px solid var(--border-gold); margin-bottom: 14px;
+}
+.wish-card-title { font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 1.9rem); margin-bottom: 16px; }
+.wish-card-body {
+  font-family: var(--font-serif); font-size: clamp(1.18rem, 2.3vw, 1.48rem);
+  color: var(--ivory); line-height: 1.6; max-width: 480px; margin-bottom: 20px; font-style: italic;
+}
+.wish-vibe-badge {
+  display: inline-block; padding: 6px 16px; border-radius: 999px;
+  background: rgba(212,175,55,0.14); border: 1px solid var(--border-gold-strong);
+  color: var(--gold-bright); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+#scratch-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3;
+  cursor: pointer; touch-action: none; transition: opacity 0.85s ease;
+}
+#scratch-canvas.revealed { opacity: 0; pointer-events: none; }
+#scratch-spark-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.scratch-controls { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.scratch-meter { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 12px; }
+
+/* =========================================================
+   PAGE 04 — A MESSAGE FROM THE HEART (ENVELOPE + SAVE LETTER PNG)
+   ========================================================= */
+#page-letter { background: radial-gradient(ellipse at 50% 40%, #140f07 0%, #030304 72%); }
+.envelope-stage {
+  position: relative; width: 100%; max-width: 680px; min-height: 440px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.envelope-box {
+  position: relative; width: 100%; max-width: 440px; height: 280px;
+  background: linear-gradient(155deg, #271e0d 0%, #130e06 100%);
+  border: 1px solid var(--border-gold-strong); border-radius: 14px;
+  box-shadow: 0 26px 70px rgba(0,0,0,0.85), 0 0 40px rgba(212,175,55,0.14);
+  cursor: pointer; transition: all 0.6s ease; display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.envelope-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 54%;
+  background: linear-gradient(180deg, rgba(212,175,55,0.22), rgba(212,175,55,0.03));
+  clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 1px solid rgba(212,175,55,0.3);
+  transform-origin: top center; transition: transform 0.7s ease;
+}
+.envelope-box.opened { transform: scale(0.92); opacity: 0; pointer-events: none; position: absolute; }
+.wax-seal {
+  position: relative; z-index: 2; width: 78px; height: 78px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0604c, #8f1d14 60%, #4d0c07 100%);
+  border: 2px solid var(--gold-light); display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.7), 0 0 20px rgba(212,175,55,0.35);
+  transition: transform 0.3s ease;
+}
+.envelope-box:hover .wax-seal { transform: scale(1.08); }
+.wax-seal span { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--gold-bright); }
+.wax-seal small { font-size: 0.52rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f8d9a0; }
+.envelope-hint {
+  position: absolute; bottom: 18px; font-size: 0.72rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold-light);
+}
+
+.letter-paper {
+  display: none; width: 100%; max-width: 660px; padding: 44px 38px;
+  border-radius: 18px; border: 1px solid var(--border-gold-strong);
+  background: linear-gradient(165deg, #171209 0%, #0b0805 60%, #140f08 100%);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.9), inset 0 0 40px rgba(212,175,55,0.06);
+  position: relative; animation: letterRise 0.85s ease forwards;
+}
+.letter-paper.visible { display: block; }
+@keyframes letterRise { from { opacity: 0; transform: translateY(34px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.letter-paper::before {
+  content: ''; position: absolute; inset: 12px; border: 1px solid rgba(212,175,55,0.22);
+  border-radius: 12px; pointer-events: none;
+}
+.letter-top-meta {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-mid);
+}
+.letter-salutation { font-family: var(--font-display); font-size: 1.4rem; color: var(--gold-bright); margin-bottom: 16px; }
+.letter-body {
+  font-family: var(--font-serif); font-size: clamp(1.15rem, 2.1vw, 1.38rem);
+  color: var(--ivory); line-height: 1.85; white-space: pre-line; min-height: 170px;
+}
+.letter-signoff {
+  margin-top: 24px; text-align: right; font-family: var(--font-serif);
+  font-style: italic; font-size: 1.22rem; color: var(--gold-light);
+}
+.letter-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+
+/* =========================================================
+   PAGE 05 — RAISE A GOLDEN TOAST
+   ========================================================= */
+#page-toast { background: radial-gradient(ellipse at 50% 60%, rgba(212,175,55,0.12) 0%, #030304 68%); }
+.toast-stage {
+  position: relative; width: 100%; max-width: 620px; padding: 48px 28px;
+  border-radius: 24px; border: 1px solid var(--border-gold);
+  background: rgba(12, 10, 6, 0.84); text-align: center; overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.85);
+}
+#toast-bubbles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.flutes-wrap {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;
+  gap: 28px; height: 175px; margin-bottom: 18px; cursor: pointer;
+}
+.flute { width: 64px; height: 155px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 14px rgba(245,215,127,0.35)); }
+.flutes-wrap.clinked .flute-left { transform: translateX(18px) rotate(14deg); }
+.flutes-wrap.clinked .flute-right { transform: translateX(-18px) rotate(-14deg); }
+.toast-quote {
+  position: relative; z-index: 2; font-family: var(--font-serif); font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  font-style: italic; color: var(--gold-bright); min-height: 60px; margin-bottom: 20px;
+}
+
+/* =========================================================
+   PAGE 06 — 2027 GOLDEN FORTUNE CARD (3D FLIP)
+   ========================================================= */
+#page-fortune { background: radial-gradient(ellipse at center, #120d05 0%, #030304 70%); }
+.fortune-scene { width: 100%; max-width: 380px; height: 470px; perspective: 1200px; cursor: pointer; }
+.fortune-card {
+  width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fortune-card.flipped { transform: rotateY(180deg); }
+.fortune-face {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 22px;
+  border: 1px solid var(--border-gold-strong); padding: 34px 28px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  box-shadow: 0 26px 75px rgba(0,0,0,0.85), 0 0 40px rgba(212,175,55,0.12);
+}
+.fortune-front {
+  background: radial-gradient(circle at 50% 35%, #231a0b 0%, #0b0805 70%);
+}
+.fortune-front::before, .fortune-back::before {
+  content: ''; position: absolute; inset: 12px; border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 14px; pointer-events: none;
+}
+.fortune-sigil {
+  width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--gold-light);
+  display: grid; place-items: center; font-family: var(--font-display); font-size: 2rem;
+  color: var(--gold-bright); margin-bottom: 24px;
+  box-shadow: 0 0 30px rgba(212,175,55,0.28), inset 0 0 20px rgba(212,175,55,0.2);
+}
+.fortune-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #1b1408 0%, #090704 60%, #171107 100%);
+}
+.fortune-word { font-family: var(--font-display); font-size: 2.1rem; letter-spacing: 0.1em; margin: 12px 0; }
+.fortune-month {
+  font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-mid);
+  padding: 5px 14px; border-radius: 999px; border: 1px solid var(--border-gold); margin-bottom: 18px;
+}
+.fortune-blessing { font-family: var(--font-serif); font-size: 1.25rem; font-style: italic; color: var(--ivory); line-height: 1.65; }
+
+/* =========================================================
+   PAGE 07 — MUSIC & ATMOSPHERE (SG1–SG4)
+   ========================================================= */
+#page-music { background: radial-gradient(ellipse at 50% 50%, #130e06 0%, #030304 72%); }
+.music-console {
+  width: 100%; max-width: 780px; border-radius: 24px; border: 1px solid var(--border-gold);
+  background: rgba(12, 10, 6, 0.88); padding: 34px 28px;
+  box-shadow: 0 26px 80px rgba(0,0,0,0.85);
+}
+.song-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 26px; }
+.song-card {
+  padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border-gold);
+  background: rgba(18, 14, 9, 0.8); cursor: pointer; text-align: left;
+  transition: all 0.25s ease; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.song-card:hover, .song-card.active {
+  border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.14);
+  box-shadow: 0 0 24px rgba(212,175,55,0.16);
+}
+.song-code { font-family: var(--font-display); font-size: 0.78rem; color: var(--gold-mid); letter-spacing: 0.18em; }
+.song-name { font-family: var(--font-display); font-size: 1.02rem; color: var(--ivory); margin: 3px 0; }
+.song-mood { font-size: 0.76rem; color: var(--muted); }
+.song-play-dot {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-gold-strong);
+  display: grid; place-items: center; color: var(--gold-bright); flex-shrink: 0; font-size: 0.85rem;
+}
+#wave-canvas { width: 100%; height: 90px; border-radius: 12px; background: rgba(5,4,3,0.8); border: 1px solid rgba(212,175,55,0.16); display: block; margin-bottom: 22px; }
+.audio-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.vol-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--muted); }
+.vol-wrap input[type="range"] { accent-color: var(--gold-mid); width: 130px; cursor: pointer; }
+.audio-source-note { font-size: 0.72rem; color: var(--muted); margin-top: 14px; text-align: center; }
+
+/* =========================================================
+   PAGE 08 — THE GRAND FINALE (300K THREE.JS PARTICLE SCULPTURE)
+   ========================================================= */
+#page-finale {
+  padding: 0; min-height: 100vh; height: 100vh; background: #000000;
+  position: relative; border-bottom: 1px solid rgba(212,175,55,0.22);
+}
+#finale-webgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+#finale-fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; pointer-events: none; }
+.finale-vignette {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 52%, transparent 45%, rgba(0,0,0,0.72) 100%);
+}
+.finale-floor-glow {
+  position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%);
+  width: min(820px, 90vw); height: 140px; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(212,175,55,0.18) 0%, transparent 72%);
+  filter: blur(26px);
+}
+.finale-top-hud {
+  position: absolute; top: 80px; left: 50%; transform: translateX(-50%); z-index: 6;
+  text-align: center; width: min(860px, 92vw); pointer-events: none;
+}
+.finale-heading {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 3.8vw, 3rem);
+  letter-spacing: 0.14em; margin-bottom: 6px; text-shadow: 0 0 30px rgba(212,175,55,0.4);
+}
+.finale-sub { font-family: var(--font-serif); font-size: clamp(1rem, 1.8vw, 1.3rem); color: var(--ivory); font-style: italic; }
+.finale-sub2 { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-mid); margin-top: 4px; }
+
+.finale-bottom-dock {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  width: min(920px, 94vw);
+}
+.finale-pill {
+  padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border-gold-strong);
+  background: rgba(6, 5, 4, 0.78); backdrop-filter: blur(10px);
+  color: var(--gold-light); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.13em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease;
+  text-decoration: none;
+}
+.finale-pill:hover { background: rgba(212,175,55,0.2); color: #fff; border-color: var(--gold-bright); }
+.finale-hint {
+  position: absolute; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 5;
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,215,127,0.65);
+  pointer-events: none; text-align: center; width: 92vw;
+}
+
+/* Floating Wish Orbs in Finale */
+.wish-orb {
+  position: absolute; z-index: 5; width: 42px; height: 42px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffbe8, #f5d77f 45%, rgba(212,175,55,0.2) 85%);
+  box-shadow: 0 0 24px rgba(245,215,127,0.75), inset 0 0 10px #fff;
+  cursor: pointer; animation: orbFloat 6s ease-in-out infinite;
+  display: grid; place-items: center; font-size: 0.9rem; color: #1b1203;
+  transition: transform 0.25s ease, opacity 0.35s ease;
+}
+.wish-orb:hover { transform: scale(1.2); }
+@keyframes orbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+#orb-popup {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.92);
+  z-index: 8; max-width: 440px; width: 88vw; padding: 26px 24px; border-radius: 20px;
+  background: rgba(10, 8, 5, 0.92); border: 1px solid var(--gold-light);
+  backdrop-filter: blur(14px); text-align: center; opacity: 0; pointer-events: none;
+  transition: all 0.3s ease; box-shadow: 0 24px 70px rgba(0,0,0,0.9);
+}
+#orb-popup.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+
+/* =========================================================
+   PAGE 09 (LAST PAGE) — SEND A WHATSAPP 2027 WISH
+   ========================================================= */
+#page-whatsapp {
+  background: radial-gradient(ellipse at 50% 25%, rgba(212,175,55,0.11) 0%, #050404 65%, #020202 100%);
+  padding-bottom: 100px;
+}
+.privacy-banner {
+  max-width: 1120px; width: 100%; margin: 0 auto 28px;
+  padding: 16px 22px; border-radius: 16px;
+  background: rgba(212, 175, 55, 0.08); border: 1px solid var(--border-gold-strong);
+  display: flex; align-items: flex-start; gap: 14px; text-align: left;
+}
+.privacy-icon { font-size: 1.35rem; line-height: 1.2; flex-shrink: 0; }
+.privacy-text { font-size: 0.82rem; color: var(--ivory); line-height: 1.6; }
+.privacy-text strong { color: var(--gold-bright); letter-spacing: 0.04em; }
+
+.wa-grid {
+  max-width: 1120px; width: 100%; display: grid; grid-template-columns: 1fr 1.05fr;
+  gap: 28px; align-items: start;
+}
+.wa-panel {
+  background: rgba(13, 10, 7, 0.88); border: 1px solid var(--border-gold);
+  border-radius: 22px; padding: 28px 26px; box-shadow: 0 24px 70px rgba(0,0,0,0.8);
+}
+.wa-panel-title {
+  font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.12em;
+  color: var(--gold-bright); margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;
+}
+.field-row { margin-bottom: 16px; }
+.field-row label {
+  display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 7px; font-weight: 600;
+}
+.field-input, .field-select {
+  width: 100%; padding: 12px 15px; border-radius: 12px;
+  border: 1px solid var(--border-gold); background: rgba(6, 5, 4, 0.92);
+  color: var(--ivory); font-family: var(--font-sans); font-size: 0.88rem;
+  outline: none; transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.field-input:focus, .field-select:focus {
+  border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(212,175,55,0.16);
+}
+.field-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-hint { font-size: 0.72rem; color: var(--muted); margin-top: 5px; }
+
+/* Live Preview Tabs */
+.preview-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.ptab {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
+  background: rgba(18,14,8,0.85); color: var(--muted); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease;
+}
+.ptab.active, .ptab:hover { color: #0b0803; background: var(--gold-light); border-color: var(--gold-bright); }
+.preview-pane { display: none; }
+.preview-pane.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.mini-wish-preview {
+  padding: 28px 22px; border-radius: 16px; border: 1px solid var(--border-gold-strong);
+  background: linear-gradient(155deg, #1b1409 0%, #090704 60%, #161007 100%);
+  text-align: center; position: relative;
+}
+.mini-wish-preview::before {
+  content: ''; position: absolute; inset: 8px; border: 1px solid rgba(212,175,55,0.24);
+  border-radius: 10px; pointer-events: none;
+}
+.mini-letter-preview {
+  padding: 26px 22px; border-radius: 16px; border: 1px solid var(--border-gold-strong);
+  background: linear-gradient(165deg, #161108 0%, #0a0805 100%);
+  font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.72;
+  color: var(--ivory); max-height: 290px; overflow-y: auto; white-space: pre-line;
+}
+.mini-song-preview {
+  padding: 26px 22px; border-radius: 16px; border: 1px solid var(--border-gold);
+  background: rgba(8, 7, 5, 0.9); text-align: center;
+}
+.wa-msg-box {
+  padding: 18px; border-radius: 14px; border: 1px solid rgba(37, 211, 102, 0.35);
+  background: rgba(11, 22, 16, 0.72); font-size: 0.86rem; line-height: 1.65;
+  color: #e8f5ee; white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow-y: auto;
+}
+.wa-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn-whatsapp {
+  flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 24px; border-radius: 999px; border: 1px solid #4ae082;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; box-shadow: 0 10px 28px rgba(37, 211, 102, 0.28);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.btn-whatsapp:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+footer.site-footer {
+  text-align: center; padding: 34px 20px; background: #020202;
+  border-top: 1px solid rgba(212,175,55,0.14); font-size: 0.76rem; color: var(--muted);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .hamburger { display: inline-flex; }
+  .wa-grid { grid-template-columns: 1fr; }
+  #side-dots { display: none; }
+}
+@media (max-width: 640px) {
+  #top-nav { padding: 12px 16px; }
+  .brand-name { font-size: 0.82rem; letter-spacing: 0.12em; }
+  .chapter { padding: 88px 16px 68px; }
+  .gate-timer { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .song-grid { grid-template-columns: 1fr; }
+  .field-two { grid-template-columns: 1fr; }
+  .letter-paper { padding: 30px 20px; }
+  .scratch-under { padding: 30px 20px; }
+  .finale-top-hud { top: 72px; }
+  .finale-hint { bottom: 118px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- =========================================================
+     MIDNIGHT LOCK GATE (AUTO-OPENS AT 12:00 AM JAN 1, 2027)
+     ========================================================= -->
+<div id="countdown-gate" aria-live="polite">
+  <canvas id="gate-canvas"></canvas>
+  <div class="gate-inner">
+    <div class="gate-badge" id="gate-badge">The Golden Moment • Locked Until Midnight</div>
+    <h1 class="gate-title gold-shimmer" id="gate-title">2027 Awaits You</h1>
+    <p class="gate-sub" id="gate-sub">The doors to your royal New Year 2027 celebration will open automatically at 12:00 AM.</p>
+    <div class="gate-timer">
+      <div class="gate-box"><div class="gate-num gold-text" id="g-days">00</div><div class="gate-lbl">Days</div></div>
+      <div class="gate-box"><div class="gate-num gold-text" id="g-hours">00</div><div class="gate-lbl">Hours</div></div>
+      <div class="gate-box"><div class="gate-num gold-text" id="g-mins">00</div><div class="gate-lbl">Minutes</div></div>
+      <div class="gate-box"><div class="gate-num gold-text" id="g-secs">00</div><div class="gate-lbl">Seconds</div></div>
+    </div>
+    <p class="gate-note">Keep this page open — as the clock strikes <strong>00:00 on January 1, 2027</strong>, the curtain lifts automatically with golden fireworks and your personal celebration.</p>
+  </div>
+</div>
+<div class="gate-flash" id="gate-flash"></div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Navigation -->
+<nav id="top-nav">
+  <a href="#page-welcome" class="brand">
+    <div class="brand-orb">27</div>
+    <span class="brand-name">THE GOLDEN MOMENT</span>
+  </a>
+  <ul class="nav-links" id="desktop-nav">
+    <li><a href="#page-welcome" class="active">Welcome</a></li>
+    <li><a href="#page-reveal">2027 Reveal</a></li>
+    <li><a href="#page-wish">Wish Card</a></li>
+    <li><a href="#page-letter">Letter</a></li>
+    <li><a href="#page-toast">Toast</a></li>
+    <li><a href="#page-fortune">Fortune</a></li>
+    <li><a href="#page-music">Music</a></li>
+    <li><a href="#page-finale">Finale</a></li>
+    <li><a href="#page-whatsapp">Send Wish</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="music-pill" id="nav-music-btn" type="button">♪ Music: Off</button>
+    <button class="hamburger" id="hamburger-btn" type="button" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer">
+  <button class="drawer-close" id="drawer-close" type="button">✕</button>
+  <a href="#page-welcome">01 • Welcome</a>
+  <a href="#page-reveal">02 • 2027 Reveal</a>
+  <a href="#page-wish">03 • Scratch Wish Card</a>
+  <a href="#page-letter">04 • Wax-Sealed Letter</a>
+  <a href="#page-toast">05 • Golden Toast</a>
+  <a href="#page-fortune">06 • 2027 Fortune</a>
+  <a href="#page-music">07 • Music &amp; Atmosphere</a>
+  <a href="#page-finale">08 • 300K Grand Finale</a>
+  <a href="#page-whatsapp">09 • Send WhatsApp Wish</a>
+</div>
+
+<!-- Side Section Indicators -->
+<div id="side-dots" aria-label="Section indicators"></div>
+
+<!-- Back To Top -->
+<button id="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+<!-- Toast Notification -->
+<div id="toast" role="status"></div>
+
+<!-- =========================================================
+     PAGE 01 — CINEMATIC WELCOME
+     ========================================================= -->
+<section class="chapter" id="page-welcome" data-label="Welcome">
+  <canvas id="welcome-canvas"></canvas>
+  <div class="welcome-core-glow"></div>
+  <div class="welcome-content">
+    <div class="welcome-seq-1">A NEW BEGINNING AWAITS...</div>
+    <div class="welcome-vip-tag" id="welcome-vip-tag" style="display:none;"></div>
+    <h1 class="welcome-hero-title gold-shimmer" id="welcome-hero-title">Happy New Year 2027</h1>
+    <div class="welcome-brand-sub">THE GOLDEN MOMENT — 2027</div>
+    <p class="welcome-lead" id="welcome-lead">Wishing you a joyful and prosperous New Year 2027 — step inside your royal digital celebration.</p>
+    <div class="welcome-actions">
+      <button class="btn-gold" id="enter-btn" type="button">Enter Experience ✨</button>
+      <button class="btn-outline" id="welcome-music-btn" type="button">Activate Music ♪</button>
+      <a href="#page-finale" class="btn-outline">Skip to Finale ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 02 — THE GRAND 2027 REVEAL
+     ========================================================= -->
+<section class="chapter" id="page-reveal" data-label="2027 Reveal">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Chapter 02 • Living Gold Particles</span>
+    <h2 class="chapter-title gold-text">The Grand 2027 Reveal</h2>
+    <p class="chapter-sub">Move your pointer to sculpt the golden particles, click for radiant bursts, and watch 2027 transform fluidly through Star, Heart, and Lotus.</p>
+  </div>
+  <div class="reveal-stage">
+    <canvas id="reveal-canvas"></canvas>
+  </div>
+  <div class="reveal-hud">
+    <button class="chip-btn active" data-shape="0">2027</button>
+    <button class="chip-btn" data-shape="1">★ Star</button>
+    <button class="chip-btn" data-shape="2">♥ Heart</button>
+    <button class="chip-btn" data-shape="3">❀ Flower</button>
+    <button class="chip-btn" id="toggle-cursor-mode">Mode: Attract</button>
+    <button class="chip-btn active" id="toggle-auto-morph">Auto Morph: On</button>
+  </div>
+  <div class="chapter-nav-row">
+    <a href="#page-wish" class="btn-outline btn-sm">Next: Universal Scratch Wish ↓</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 03 — UNIVERSAL WISH (SCRATCH-TO-REVEAL CARD + SAVE PNG)
+     ========================================================= -->
+<section class="chapter" id="page-wish" data-label="Universal Wish">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Chapter 03 • Universal Scratch-to-Reveal</span>
+    <h2 class="chapter-title gold-text">Your Golden 2027 Wish Card</h2>
+    <p class="chapter-sub">Scratch away the brushed gold foil below to uncover your personal 2027 blessing, then save it as a keepsake image.</p>
+  </div>
+
+  <div class="scratch-wrap" id="scratch-wrap">
+    <div class="scratch-under">
+      <div class="wish-code-pill" id="wish-code-pill">WISH W1 • UNIVERSAL</div>
+      <h3 class="wish-card-title gold-text" id="wish-card-title">Golden Prosperity</h3>
+      <p class="wish-card-body" id="wish-card-body"></p>
+      <div class="wish-vibe-badge" id="wish-vibe-badge">2027 Vibe: Radiance</div>
+    </div>
+    <canvas id="scratch-canvas"></canvas>
+    <canvas id="scratch-spark-canvas"></canvas>
+  </div>
+  <div class="scratch-meter" id="scratch-meter">Scratch the gold foil to reveal (0%)</div>
+  <div class="scratch-controls">
+    <button class="btn-outline btn-sm" id="reveal-wish-now" type="button">Reveal Instantly ✨</button>
+    <button class="btn-outline btn-sm" id="reset-scratch-btn" type="button">Scratch Again ↺</button>
+    <button class="btn-gold btn-sm" id="save-wish-png" type="button">Save Wish Card as PNG ⬇</button>
+  </div>
+  <div class="chapter-nav-row">
+    <a href="#page-letter" class="btn-outline btn-sm">Next: Wax-Sealed Letter ↓</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 04 — A MESSAGE FROM THE HEART (WAX-SEALED ENVELOPE + SAVE PNG)
+     ========================================================= -->
+<section class="chapter" id="page-letter" data-label="Heart Letter">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Chapter 04 • A Message From The Heart</span>
+    <h2 class="chapter-title gold-text">Your Wax-Sealed 2027 Letter</h2>
+    <p class="chapter-sub">Tap the royal 2027 wax seal to unseal your private New Year letter and save it as a high-resolution keepsake PNG.</p>
+  </div>
+
+  <div class="envelope-stage">
+    <div class="envelope-box" id="envelope-box" role="button" tabindex="0" aria-label="Open golden envelope">
+      <div class="wax-seal">
+        <span>2027</span>
+        <small>UNSEAL</small>
+      </div>
+      <div class="envelope-hint">Tap Wax Seal to Open Letter</div>
+    </div>
+
+    <article class="letter-paper" id="letter-paper">
+      <div class="letter-top-meta">
+        <span id="letter-code-label">LETTER L1 • ROYAL EDITION</span>
+        <span>JANUARY 1, 2027</span>
+      </div>
+      <div class="letter-salutation" id="letter-salutation">Dear Friend,</div>
+      <div class="letter-body" id="letter-body"></div>
+      <div class="letter-signoff" id="letter-signoff">— With Warmest Wishes for 2027</div>
+      <div class="letter-actions">
+        <button class="btn-gold btn-sm" id="save-letter-png" type="button">Save Letter as PNG ⬇</button>
+        <button class="btn-outline btn-sm" id="copy-letter-btn" type="button">Copy Letter</button>
+        <button class="btn-outline btn-sm" id="reseal-letter-btn" type="button">Re-Seal Envelope ↺</button>
+      </div>
+    </article>
+  </div>
+  <div class="chapter-nav-row">
+    <a href="#page-toast" class="btn-outline btn-sm">Next: Raise a Golden Toast ↓</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 05 — RAISE A GOLDEN TOAST
+     ========================================================= -->
+<section class="chapter" id="page-toast" data-label="Golden Toast">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Chapter 05 • Cheers to 2027</span>
+    <h2 class="chapter-title gold-text">Raise a Golden Toast</h2>
+    <p class="chapter-sub">Tap the champagne flutes to clink glasses, release rising golden bubbles, and celebrate every chapter ahead.</p>
+  </div>
+  <div class="toast-stage">
+    <canvas id="toast-bubbles"></canvas>
+    <div class="flutes-wrap" id="flutes-wrap" role="button" tabindex="0" aria-label="Clink champagne glasses">
+      <svg class="flute flute-left" viewBox="0 0 80 180" fill="none">
+        <path d="M22 14 H58 L52 84 C50 100 44 108 40 108 C36 108 30 100 28 84 Z" stroke="#f5d77f" stroke-width="2.5" fill="rgba(212,175,55,0.22)"/>
+        <path d="M26 42 H54 L51 82 C49 95 44 102 40 102 C36 102 31 95 29 82 Z" fill="url(#champGrad)"/>
+        <line x1="40" y1="108" x2="40" y2="162" stroke="#f5d77f" stroke-width="2.6"/>
+        <ellipse cx="40" cy="164" rx="22" ry="6" stroke="#f5d77f" stroke-width="2.4" fill="rgba(212,175,55,0.18)"/>
+        <defs><linearGradient id="champGrad" x1="40" y1="42" x2="40" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#fff3c4" stop-opacity="0.9"/><stop offset="1" stop-color="#c49422" stop-opacity="0.85"/></linearGradient></defs>
+      </svg>
+      <svg class="flute flute-right" viewBox="0 0 80 180" fill="none">
+        <path d="M22 14 H58 L52 84 C50 100 44 108 40 108 C36 108 30 100 28 84 Z" stroke="#f5d77f" stroke-width="2.5" fill="rgba(212,175,55,0.22)"/>
+        <path d="M26 42 H54 L51 82 C49 95 44 102 40 102 C36 102 31 95 29 82 Z" fill="url(#champGrad2)"/>
+        <line x1="40" y1="108" x2="40" y2="162" stroke="#f5d77f" stroke-width="2.6"/>
+        <ellipse cx="40" cy="164" rx="22" ry="6" stroke="#f5d77f" stroke-width="2.4" fill="rgba(212,175,55,0.18)"/>
+        <defs><linearGradient id="champGrad2" x1="40" y1="42" x2="40" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#fff3c4" stop-opacity="0.9"/><stop offset="1" stop-color="#c49422" stop-opacity="0.85"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div class="toast-quote" id="toast-quote">Tap the flutes to make your first golden toast of 2027 ✨</div>
+    <button class="btn-gold btn-sm" id="clink-btn" type="button">Clink Glasses 🥂</button>
+  </div>
+  <div class="chapter-nav-row">
+    <a href="#page-fortune" class="btn-outline btn-sm">Next: 2027 Fortune Card ↓</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 06 — 2027 GOLDEN FORTUNE CARD
+     ========================================================= -->
+<section class="chapter" id="page-fortune" data-label="Fortune Card">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Chapter 06 • Royal Oracle</span>
+    <h2 class="chapter-title gold-text">2027 Golden Fortune Card</h2>
+    <p class="chapter-sub">Tap the metallic card to reveal your guiding word, lucky month, and signature blessing for 2027.</p>
+  </div>
+  <div class="fortune-scene" id="fortune-scene" role="button" tabindex="0">
+    <div class="fortune-card" id="fortune-card">
+      <div class="fortune-face fortune-front">
+        <div class="fortune-sigil">✦</div>
+        <div style="font-family:var(--font-display);font-size:1.35rem;letter-spacing:0.14em;" class="gold-text">2027 ORACLE</div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:14px;letter-spacing:0.14em;text-transform:uppercase;">Tap to Flip Your Fortune</p>
+      </div>
+      <div class="fortune-face fortune-back">
+        <div style="font-size:0.68rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold-mid);">Your 2027 Guiding Word</div>
+        <div class="fortune-word gold-shimmer" id="fortune-word">ABUNDANCE</div>
+        <div class="fortune-month" id="fortune-month">Lucky Month: April</div>
+        <p class="fortune-blessing" id="fortune-blessing"></p>
+      </div>
+    </div>
+  </div>
+  <div class="chapter-nav-row">
+    <button class="btn-outline btn-sm" id="new-fortune-btn" type="button">Draw Another Fortune ✦</button>
+    <a href="#page-music" class="btn-outline btn-sm">Next: Music &amp; Atmosphere ↓</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 07 — MUSIC & ATMOSPHERE (SG1–SG4)
+     ========================================================= -->
+<section class="chapter" id="page-music" data-label="Music">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Chapter 07 • Curated Soundscapes</span>
+    <h2 class="chapter-title gold-text">Music &amp; Atmosphere</h2>
+    <p class="chapter-sub">Choose from 4 signature soundtracks (SG1–SG4). Plays your custom MP3 files from <code>assets/</code> automatically, with a built-in luxury synthesizer fallback.</p>
+  </div>
+  <div class="music-console">
+    <div class="song-grid" id="song-grid"></div>
+    <canvas id="wave-canvas"></canvas>
+    <div class="audio-bar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn-gold btn-sm" id="audio-play-btn" type="button">▶ Play Soundtrack</button>
+        <button class="btn-outline btn-sm" id="audio-mute-btn" type="button">Mute</button>
+      </div>
+      <div class="vol-wrap">
+        <span>Volume</span>
+        <input type="range" id="audio-vol" min="0" max="1" step="0.02" value="0.65" />
+      </div>
+    </div>
+    <div class="audio-source-note" id="audio-source-note">Active Track: SG1 — Golden Overture • Ready</div>
+  </div>
+  <div class="chapter-nav-row">
+    <a href="#page-finale" class="btn-gold btn-sm">Enter 300K Grand Finale ✨</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 08 — THE GRAND FINALE (300K THREE.JS PARTICLE SCULPTURE)
+     ========================================================= -->
+<section class="chapter" id="page-finale" data-label="Grand Finale">
+  <canvas id="finale-webgl"></canvas>
+  <canvas id="finale-fx"></canvas>
+  <div class="finale-floor-glow"></div>
+  <div class="finale-vignette"></div>
+
+  <div class="finale-top-hud">
+    <h2 class="finale-heading gold-shimmer" id="finale-heading">HAPPY NEW YEAR 2027</h2>
+    <div class="finale-sub">Wishing you a joyful and prosperous New Year 2027!</div>
+    <div class="finale-sub2">May this year be your most beautiful chapter yet • 300K GPU Particles</div>
+  </div>
+
+  <!-- Interactive Floating Wish Orbs -->
+  <div class="wish-orb" style="left:5%;top:32%;" data-orb="0" title="Tap for a golden blessing">✦</div>
+  <div class="wish-orb" style="left:8%;top:62%;animation-delay:-2s;" data-orb="1" title="Tap for a golden blessing">✦</div>
+  <div class="wish-orb" style="right:6%;top:34%;animation-delay:-1.2s;" data-orb="2" title="Tap for a golden blessing">✦</div>
+  <div class="wish-orb" style="right:8%;top:64%;animation-delay:-3.4s;" data-orb="3" title="Tap for a golden blessing">✦</div>
+
+  <div id="orb-popup">
+    <div style="font-size:0.68rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:8px;">Caught a Golden Wish Orb</div>
+    <p id="orb-popup-text" style="font-family:var(--font-serif);font-size:1.3rem;font-style:italic;color:var(--ivory);margin-bottom:18px;"></p>
+    <button class="btn-outline btn-sm" id="close-orb-popup" type="button">Release Back to Sky ✨</button>
+  </div>
+
+  <div class="finale-hint">Tap sky for fireworks • Hold 0.8s for 5-Shell Mega-Barrage • Move cursor to swirl 300K particles</div>
+
+  <div class="finale-bottom-dock">
+    <button class="finale-pill" id="finale-replay-btn" type="button">↺ Replay 2026 → 2027</button>
+    <button class="finale-pill" id="finale-barrage-btn" type="button">🎆 Launch Barrage</button>
+    <a href="#page-whatsapp" class="finale-pill" style="border-color:#4ae082;color:#b8ffd2;">💬 Send WhatsApp Wish ↓</a>
+    <a href="#page-welcome" class="finale-pill">↑ Return to Start</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAGE 09 (LAST PAGE) — SEND A WHATSAPP 2027 WISH
+     ========================================================= -->
+<section class="chapter" id="page-whatsapp" data-label="Send WhatsApp Wish">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Final Chapter • Personalize &amp; Share</span>
+    <h2 class="chapter-title gold-text">Send a WhatsApp 2027 Wish</h2>
+    <p class="chapter-sub">Pick a Scratch-Card Wish (W1–W20), a Wax-Sealed Letter (L1–L20), and a Song (SG1–SG4). Preview everything live and send a plain-text WhatsApp greeting with your clean personalized website link.</p>
+  </div>
+
+  <!-- Privacy & Static Notice Warning -->
+  <div class="privacy-banner" role="note">
+    <div class="privacy-icon">🛡️</div>
+    <div class="privacy-text">
+      <strong>Privacy &amp; Static Website Notice:</strong> This website does <strong>NOT</strong> store, save, or collect any kind of personal data, names, or mobile numbers on any server. All <strong>20 Wishes</strong>, <strong>20 Letters</strong>, and <strong>4 Songs</strong> are preloaded right inside this website. Customizing below simply creates a clean link with short codes (e.g. <code>?to=Name&amp;w=W5&amp;l=L12&amp;s=SG2</code>) so your friends and family can easily enjoy their personalized celebration and create their own link too!
+    </div>
+  </div>
+
+  <div class="wa-grid">
+    <!-- Left: Customization Form -->
+    <div class="wa-panel">
+      <div class="wa-panel-title">
+        <span>1. Customize Your 2027 Gift</span>
+        <span style="font-size:0.7rem;color:var(--muted);letter-spacing:0.12em;">ZERO DATA STORED</span>
+      </div>
+
+      <div class="field-two">
+        <div class="field-row">
+          <label for="wa-to">Recipient Name</label>
+          <input class="field-input" id="wa-to" type="text" placeholder="e.g., Pranav" maxlength="40" />
+          <div class="field-hint">Shown on Page 1: “Happy New Year, [Name]”</div>
+        </div>
+        <div class="field-row">
+          <label for="wa-phone">WhatsApp Mobile No.</label>
+          <input class="field-input" id="wa-phone" type="tel" placeholder="e.g., 9876543210" maxlength="16" />
+          <div class="field-hint">10-digit Indian numbers auto-add +91 (optional)</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label for="wa-from">Your Name (Optional)</label>
+        <input class="field-input" id="wa-from" type="text" placeholder="e.g., Your Name" maxlength="40" />
+      </div>
+
+      <div class="field-row">
+        <label for="wa-wish">Select Scratch-Card Wish (W1–W20)</label>
+        <select class="field-select" id="wa-wish"></select>
+        <div class="field-hint">This selected wish also appears in your WhatsApp plain-text message!</div>
+      </div>
+
+      <div class="field-row">
+        <label for="wa-letter">Select Wax-Sealed Letter (L1–L20)</label>
+        <select class="field-select" id="wa-letter"></select>
+      </div>
+
+      <div class="field-row">
+        <label for="wa-song">Select Website Song (SG1–SG4)</label>
+        <select class="field-select" id="wa-song"></select>
+      </div>
+
+      <div class="wa-actions">
+        <a class="btn-whatsapp" id="wa-send-btn" href="#" target="_blank" rel="noopener">💬 Send on WhatsApp</a>
+        <button class="btn-gold btn-sm" id="wa-copy-all" type="button">Copy Message + Link</button>
+        <button class="btn-outline btn-sm" id="wa-copy-link" type="button">Copy Link Only</button>
+        <a class="btn-outline btn-sm" id="wa-open-preview" href="#" target="_blank" rel="noopener">Test Custom Link ↗</a>
+      </div>
+    </div>
+
+    <!-- Right: Live Preview Studio for ALL (Wish Card, Letter, Song, WhatsApp Text) -->
+    <div class="wa-panel">
+      <div class="wa-panel-title">
+        <span>2. Live Preview Studio</span>
+        <span style="font-size:0.7rem;color:var(--gold-mid);letter-spacing:0.12em;">WISH • LETTER • SONG • TEXT</span>
+      </div>
+
+      <div class="preview-tabs" id="preview-tabs">
+        <button class="ptab active" data-pane="pane-msg" type="button">WhatsApp Text</button>
+        <button class="ptab" data-pane="pane-wish" type="button">Wish Card</button>
+        <button class="ptab" data-pane="pane-letter" type="button">Letter</button>
+        <button class="ptab" data-pane="pane-song" type="button">Song</button>
+      </div>
+
+      <!-- Pane 1: WhatsApp Plain-Text + Link -->
+      <div class="preview-pane active" id="pane-msg">
+        <div style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Exact Plain-Text WhatsApp Greeting + Custom Link</div>
+        <div class="wa-msg-box" id="wa-msg-preview"></div>
+        <div style="margin-top:12px;font-size:0.74rem;color:var(--muted);">
+          Short-Code Link: <span id="wa-link-preview" style="color:var(--gold-light);word-break:break-all;"></span>
+        </div>
+      </div>
+
+      <!-- Pane 2: Wish Card Preview -->
+      <div class="preview-pane" id="pane-wish">
+        <div class="mini-wish-preview">
+          <div class="wish-code-pill" id="pv-wish-code">W1 • UNIVERSAL</div>
+          <div style="font-size:0.78rem;color:var(--gold-mid);margin-bottom:6px;" id="pv-wish-for">For Everyone</div>
+          <h4 class="gold-text" style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:12px;" id="pv-wish-title"></h4>
+          <p style="font-family:var(--font-serif);font-size:1.18rem;font-style:italic;color:var(--ivory);line-height:1.6;margin-bottom:16px;" id="pv-wish-body"></p>
+          <div class="wish-vibe-badge" id="pv-wish-vibe"></div>
+        </div>
+      </div>
+
+      <!-- Pane 3: Letter Preview -->
+      <div class="preview-pane" id="pane-letter">
+        <div style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:8px;" id="pv-letter-meta">L1 • Royal Edition</div>
+        <div class="mini-letter-preview" id="pv-letter-body"></div>
+      </div>
+
+      <!-- Pane 4: Song Preview -->
+      <div class="preview-pane" id="pane-song">
+        <div class="mini-song-preview">
+          <div class="wish-code-pill" id="pv-song-code">SG1</div>
+          <h4 class="gold-text" style="font-family:var(--font-display);font-size:1.4rem;margin:10px 0 6px;" id="pv-song-name"></h4>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:20px;" id="pv-song-mood"></p>
+          <button class="btn-gold btn-sm" id="pv-song-play-btn" type="button">▶ Play Song Preview</button>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:14px;" id="pv-song-file">File path: assets/SG1.mp3 (auto-fallback enabled)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div style="font-family:var(--font-display);letter-spacing:0.18em;color:var(--gold-light);margin-bottom:6px;">THE GOLDEN MOMENT — 2027</div>
+  <div>100% Static Experience • Zero Personal Data Stored • Crafted for New Year 2027</div>
+</footer>
+
+<script>
+/* ============================================================================
+   1. PRELOADED DATA: 20 WISHES (W1–W20), 20 LETTERS (L1–L20), 4 SONGS (SG1–SG4)
+   ============================================================================ */
+const WISHES = [
+  { id:'W1',  cat:'Universal',    title:'Golden Prosperity',        vibe:'Abundance',    text:'Wishing you a dazzling 2027 overflowing with golden opportunities, peaceful mornings, and joyful victories.' },
+  { id:'W2',  cat:'Universal',    title:'New Horizons',             vibe:'Discovery',    text:'May 2027 open doors you never imagined and lead you to places where your heart feels completely alive.' },
+  { id:'W3',  cat:'Universal',    title:'Radiant Joy',              vibe:'Radiance',     text:'Here is to 365 days of bright laughter, gentle grace, and moments that turn into lifelong treasures in 2027.' },
+  { id:'W4',  cat:'Universal',    title:'Peace & Balance',          vibe:'Serenity',     text:'May every day of 2027 bring calm to your mind, warmth to your home, and quiet confidence to your steps.' },
+  { id:'W5',  cat:'Friendship',   title:'Unstoppable Friendship',   vibe:'Laughter',     text:'Cheers to another year of inside jokes, late-night talks, and unforgettable adventures together in 2027!' },
+  { id:'W6',  cat:'Friendship',   title:'Partner in Crime',         vibe:'Adventure',    text:'May 2027 bring us louder laughs, bigger wins, and memories we will still be smiling about decades from now.' },
+  { id:'W7',  cat:'Friendship',   title:'Golden Bond',              vibe:'Loyalty',      text:'Grateful to step into 2027 with a friend like you — may this year reward your kindness tenfold.' },
+  { id:'W8',  cat:'Family',       title:'Warmth of Home',           vibe:'Togetherness', text:'May 2027 bless our family with good health, endless laughter around the table, and love that grows stronger every day.' },
+  { id:'W9',  cat:'Family',       title:'Family Blessings',         vibe:'Harmony',      text:'Wishing you and everyone you hold dear a 2027 wrapped in protection, prosperity, and sweet togetherness.' },
+  { id:'W10', cat:'Family',       title:'Hearts United',            vibe:'Gratitude',    text:'No matter where 2027 takes us, may love, respect, and happiness always light the way back home.' },
+  { id:'W11', cat:'Special',      title:'My Favorite Chapter',      vibe:'Devotion',     text:'Every year is brighter with you in it — here is to making 2027 our most magical, love-filled chapter yet.' },
+  { id:'W12', cat:'Special',      title:'Starlight & You',          vibe:'Romance',      text:'In a sky full of 2027 fireworks, you are still my favorite sparkle. Wishing you endless happiness this year.' },
+  { id:'W13', cat:'Special',      title:'Forever & Always',         vibe:'Warmth',       text:'May 2027 hold gentle days, sweet surprises, and countless reasons for us to smile side by side.' },
+  { id:'W14', cat:'Success',      title:'Bold Breakthroughs',       vibe:'Triumph',      text:'May 2027 turn your hard work into landmark achievements, soaring growth, and proud milestones.' },
+  { id:'W15', cat:'Success',      title:'Rise & Shine',             vibe:'Momentum',     text:'Step into 2027 with fearless ambition — your next big breakthrough is closer than you think.' },
+  { id:'W16', cat:'Success',      title:'Mastery & Growth',         vibe:'Excellence',   text:'Wishing you sharp focus, inspiring collaborations, and rewarding success in every goal you chase in 2027.' },
+  { id:'W17', cat:'Gratitude',    title:'Grateful Heart',           vibe:'Grace',        text:'Thank you for being a bright light in my journey. May 2027 return every ounce of kindness you share with the world.' },
+  { id:'W18', cat:'Gratitude',    title:'Quiet Miracles',           vibe:'Hope',         text:'May 2027 surprise you with unexpected blessings, answered prayers, and gentle miracles along your path.' },
+  { id:'W19', cat:'Inspiration',  title:'Fearless Dreams',          vibe:'Courage',      text:'Leave every doubt in 2026 — 2027 is your blank golden canvas to build the life you truly deserve.' },
+  { id:'W20', cat:'Celebration',  title:'Grandest Year Yet',        vibe:'Celebration',  text:'Raise your glass to 2027! May your days sparkle with health, wealth, adventure, and pure joy.' }
+];
+
+const LETTERS = [
+  { id:'L1',  title:'The Classic Golden Blessing',    body:'Wishing you a joyful and prosperous New Year 2027!\n\nMay this year bring new opportunities, beautiful memories, meaningful achievements, and countless reasons to smile.\n\nMay your dreams grow bigger, your efforts bring success, and your days be filled with happiness. Here is to new beginnings and a wonderful year ahead.' },
+  { id:'L2',  title:'A Fresh Golden Chapter',         body:'As the clock welcomes 2027, take a deep breath and celebrate how far you have come.\n\nEvery challenge you overcame in 2026 has prepared you for the brilliance waiting ahead. May this fresh chapter unfold with clarity, grace, and unforgettable joy.' },
+  { id:'L3',  title:'To My Dearest Friend',           body:'Walking into 2027 knowing I have a friend like you makes every tomorrow brighter.\n\nThank you for the laughter, the honest conversations, and the memories that make life rich. May this year bring you everything your heart has been quietly hoping for.' },
+  { id:'L4',  title:'For Family & Home',              body:'May 2027 wrap our home in warmth, good health, and peaceful laughter.\n\nFamily is the greatest wealth we ever carry from one year to the next. Wishing you 365 days of togetherness, strength, and cherished celebrations.' },
+  { id:'L5',  title:'For Someone Truly Special',      body:'Out of all the moments 2026 gave me, the ones shared with you shine the brightest.\n\nAs 2027 begins, my wish is simple: may we keep creating memories that make time stand still, and may your smile never fade.' },
+  { id:'L6',  title:'Ambition & Career Triumph',      body:'2027 is your year to build boldly and rise higher.\n\nMay your ideas find the right rooms, your discipline bring extraordinary rewards, and your work inspire everyone around you. Wishing you unstoppable momentum and proud milestones.' },
+  { id:'L7',  title:'Peace in Every Season',          body:'In a fast-moving world, my wish for you in 2027 is deep, unshakeable peace.\n\nMay you find joy in slow mornings, strength in busy seasons, and gratitude in every small blessing that arrives along the way.' },
+  { id:'L8',  title:'A Note of Deep Gratitude',       body:'Before 2027 rushes ahead, I wanted to pause and say thank you.\n\nYour kindness, presence, and encouragement meant more than words can hold. May the new year pour that same warmth right back into your life.' },
+  { id:'L9',  title:'Courage to Begin Again',         body:'There is magic in a brand-new calendar — a quiet promise that anything can still blossom.\n\nStep into 2027 with courage in your stride and wonder in your eyes. The best days of your story are still ahead of you.' },
+  { id:'L10', title:'Health, Wealth & Happiness',     body:'Wishing you a 2027 balanced in every way that truly matters: vibrant health in your body, peace in your mind, abundance in your endeavors, and warmth in every relationship you treasure.' },
+  { id:'L11', title:'Laughter & Adventures',          body:'Here is to spontaneous trips, golden sunsets, and stories that start with "Remember in 2027 when..."\n\nMay this year be playful, bold, and packed with moments that leave you grinning from ear to ear.' },
+  { id:'L12', title:'To a Mentor & Guide',            body:'Thank you for sharing your wisdom, patience, and inspiration.\n\nAs 2027 begins, I wish you continued respect, joyful milestones, and the fulfillment of seeing the positive ripple you create in so many lives.' },
+  { id:'L13', title:'To a Wonderful Colleague',       body:'Working alongside you made the past year smoother and far more rewarding.\n\nWishing you a brilliant 2027 filled with exciting projects, well-earned recognition, and a wonderful balance of success and rest.' },
+  { id:'L14', title:'Dreams Into Reality',            body:'Write your boldest goals down for 2027 and trust your ability to bring them to life.\n\nEvery giant milestone begins with one steady step. May this be the year your longest-held dreams finally take flight.' },
+  { id:'L15', title:'Golden Light Ahead',             body:'Even the darkest nights give way to sunrise, and 2027 arrives like pure morning gold.\n\nMay every worry grow lighter, every hope grow stronger, and every path ahead glow with promise.' },
+  { id:'L16', title:'Cheers From Afar',               body:'Even if miles separate us tonight, you are right here in my thoughts as 2027 begins.\n\nSending you a warm hug across the distance and wishing you a year overflowing with good news and bright days.' },
+  { id:'L17', title:'Small Joys, Big Heart',          body:'May 2027 be rich with the little things that make life golden — good coffee, honest friends, proud moments, and quiet evenings where everything feels just right.' },
+  { id:'L18', title:'Resilience & Renewal',           body:'You have grown wiser, stronger, and more radiant than you realize.\n\nCarry that quiet power into 2027. May this year reward your patience with breakthroughs that surpass every expectation.' },
+  { id:'L19', title:'Celebration of You',             body:'This New Year, I hope you celebrate yourself just as much as you celebrate everyone else.\n\nYou deserve joy, rest, adventure, and love in full measure throughout all of 2027.' },
+  { id:'L20', title:'The Grand 2027 Promise',         body:'Welcome to 2027 — a year crafted for wonder, prosperity, and unforgettable golden moments.\n\nMay every month bring a new reason to be proud, a new memory to cherish, and a heart full of gratitude.' }
+];
+
+const SONGS = [
+  { id:'SG1', name:'Golden Overture',       mood:'Luxury Cinematic Instrumental', file:'assets/SG1.mp3', freqs:[261.63, 329.63, 392.00, 493.88, 587.33] },
+  { id:'SG2', name:'Midnight Piano',        mood:'Soft Warm Piano Atmosphere',    file:'assets/SG2.mp3', freqs:[220.00, 261.63, 329.63, 392.00, 440.00] },
+  { id:'SG3', name:'Champagne Celebration', mood:'Festive Sparkle & Joy',         file:'assets/SG3.mp3', freqs:[293.66, 369.99, 440.00, 554.37, 587.33] },
+  { id:'SG4', name:'Starlight Serenade',    mood:'Dreamy Ambient Gold',           file:'assets/SG4.mp3', freqs:[196.00, 246.94, 293.66, 369.99, 440.00] }
+];
+
+const FORTUNES = [
+  { word:'ABUNDANCE',    month:'April',     blessing:'Doors you knocked on quietly will swing wide open with generosity in 2027.' },
+  { word:'RADIANCE',     month:'March',     blessing:'Your authenticity will attract the exact people and opportunities meant for you.' },
+  { word:'BREAKTHROUGH', month:'July',      blessing:'A long-held ambition reaches a thrilling turning point when you trust your instincts.' },
+  { word:'SERENITY',     month:'September', blessing:'Deep calm and clarity will guide every major decision you make this year.' },
+  { word:'MOMENTUM',     month:'February',  blessing:'Small consistent steps early in 2027 will snowball into your proudest victory.' },
+  { word:'TRIUMPH',      month:'November',  blessing:'Your resilience becomes your crown — expect a milestone worth celebrating loudly.' },
+  { word:'HARMONY',      month:'May',       blessing:'Love, friendship, and purpose align effortlessly to bring warmth to your days.' },
+  { word:'FEARLESS',     month:'August',    blessing:'Saying yes to one bold adventure will redefine your entire 2027 story.' }
+];
+
+const ORB_BLESSINGS = [
+  'May your boldest 2027 dream find wings before spring arrives.',
+  'A joyful surprise is already making its way to your doorstep this year.',
+  'May health, peace, and golden prosperity walk beside you every single day of 2027.',
+  'Here is to laughter that echoes, love that stays, and victories that shine!'
+];
+
+/* ============================================================================
+   2. URL PARAMETERS & PERSONALIZATION STATE
+   ============================================================================ */
+const params = new URLSearchParams(window.location.search);
+const STATE = {
+  to: (params.get('to') || '').trim().slice(0, 40),
+  from: (params.get('from') || '').trim().slice(0, 40),
+  wishId: (params.get('w') || 'W1').toUpperCase(),
+  letterId: (params.get('l') || 'L1').toUpperCase(),
+  songId: (params.get('s') || 'SG1').toUpperCase(),
+  previewBypass: params.get('preview') === '1'
+};
+
+function getWish(id) { return WISHES.find(w => w.id === id) || WISHES[0]; }
+function getLetter(id) { return LETTERS.find(l => l.id === id) || LETTERS[0]; }
+function getSong(id) { return SONGS.find(s => s.id === id) || SONGS[0]; }
+
+const ACTIVE_WISH = getWish(STATE.wishId);
+const ACTIVE_LETTER = getLetter(STATE.letterId);
+let currentSong = getSong(STATE.songId);
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* Apply Personalization to Page 01, Gate, Wish Card, Letter & Finale */
+function applyPersonalization() {
+  const toName = STATE.to;
+  const fromName = STATE.from;
+
+  if (toName) {
+    document.getElementById('welcome-hero-title').textContent = `Happy New Year, ${toName}`;
+    document.getElementById('gate-title').textContent = `2027 Awaits You, ${toName}`;
+    document.getElementById('finale-heading').textContent = `HAPPY NEW YEAR, ${toName.toUpperCase()}`;
+    const vip = document.getElementById('welcome-vip-tag');
+    vip.style.display = 'inline-block';
+    vip.textContent = fromName ? `A Golden 2027 Surprise for ${toName} • From ${fromName}` : `A Golden 2027 Celebration for ${toName}`;
+    document.getElementById('letter-salutation').textContent = `Dear ${toName},`;
+  } else if (fromName) {
+    const vip = document.getElementById('welcome-vip-tag');
+    vip.style.display = 'inline-block';
+    vip.textContent = `A Golden 2027 Celebration • From ${fromName}`;
+  }
+
+  if (fromName) {
+    document.getElementById('letter-signoff').textContent = `— Warmest 2027 Wishes, ${fromName}`;
+  }
+
+  // Populate Scratch Wish Card
+  document.getElementById('wish-code-pill').textContent = `WISH ${ACTIVE_WISH.id} • ${ACTIVE_WISH.cat.toUpperCase()}`;
+  document.getElementById('wish-card-title').textContent = ACTIVE_WISH.title;
+  document.getElementById('wish-card-body').textContent = `“${ACTIVE_WISH.text}”`;
+  document.getElementById('wish-vibe-badge').textContent = `2027 Lucky Vibe: ${ACTIVE_WISH.vibe}`;
+
+  // Populate Letter meta
+  document.getElementById('letter-code-label').textContent = `LETTER ${ACTIVE_LETTER.id} • ${ACTIVE_LETTER.title.toUpperCase()}`;
+}
+
+/* ============================================================================
+   3. MIDNIGHT COUNTDOWN GATE (AUTO-OPENS AT 12:00 AM JAN 1, 2027)
+   ============================================================================ */
+function initCountdownGate() {
+  const gate = document.getElementById('countdown-gate');
+  const flash = document.getElementById('gate-flash');
+  const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+  // Gate ambient particles
+  const gc = document.getElementById('gate-canvas');
+  const gctx = gc.getContext('2d');
+  let gateRunning = true;
+  const gParts = Array.from({length: 65}, () => ({
+    x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2,
+    vy: -0.0003 - Math.random() * 0.0007, a: 0.25 + Math.random() * 0.65
+  }));
+
+  function resizeGate() { gc.width = window.innerWidth; gc.height = window.innerHeight; }
+  resizeGate();
+  window.addEventListener('resize', resizeGate);
+
+  function animGate() {
+    if (!gateRunning) return;
+    gctx.clearRect(0, 0, gc.width, gc.height);
+    for (const p of gParts) {
+      p.y += p.vy;
+      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      gctx.beginPath();
+      gctx.arc(p.x * gc.width, p.y * gc.height, p.r, 0, Math.PI * 2);
+      gctx.fillStyle = `rgba(245, 215, 127, ${p.a})`;
+      gctx.fill();
+    }
+    requestAnimationFrame(animGate);
+  }
+
+  function unlockSite(withFlash) {
+    gateRunning = false;
+    if (withFlash) {
+      flash.classList.add('active');
+      setTimeout(() => {
+        gate.classList.add('unlocked');
+        document.body.classList.remove('locked');
+        setTimeout(() => { flash.classList.remove('active'); gate.style.display = 'none'; }, 950);
+      }, 350);
+    } else {
+      gate.style.display = 'none';
+      document.body.classList.remove('locked');
+    }
+  }
+
+  if (STATE.previewBypass || Date.now() >= target) {
+    unlockSite(false);
+    return;
+  }
+
+  animGate();
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      document.getElementById('g-days').textContent = '00';
+      document.getElementById('g-hours').textContent = '00';
+      document.getElementById('g-mins').textContent = '00';
+      document.getElementById('g-secs').textContent = '00';
+      unlockSite(true);
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('g-days').textContent = String(d).padStart(2, '0');
+    document.getElementById('g-hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('g-mins').textContent = String(m).padStart(2, '0');
+    document.getElementById('g-secs').textContent = String(s).padStart(2, '0');
+    setTimeout(tick, 500);
+  }
+  tick();
+}
+
+/* ============================================================================
+   4. DUAL-ENGINE AUDIO (MP3 FROM assets/SGx.mp3 + PROCEDURAL WEB AUDIO FALLBACK)
+   ============================================================================ */
+const AudioEngine = (() => {
+  let ctx = null, masterGain = null, synthTimer = null;
+  let htmlAudio = null;
+  let playing = false, muted = false, volume = 0.65, mode = 'idle'; // 'mp3' or 'synth'
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = muted ? 0 : volume;
+      masterGain.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
+  function stopSynth() {
+    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+  }
+
+  function startSynth(song) {
+    stopSynth();
+    ensureCtx();
+    mode = 'synth';
+    const freqs = song.freqs;
+    let step = 0;
+    const playNote = () => {
+      if (!playing || muted) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = song.id === 'SG2' ? 'sine' : (song.id === 'SG3' ? 'triangle' : 'sine');
+      const f = freqs[step % freqs.length] * (step % 7 === 0 ? 1.5 : 1);
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14 * volume, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 2.5);
+      step++;
+    };
+    playNote();
+    synthTimer = setInterval(playNote, song.id === 'SG3' ? 750 : 1250);
+    updateUI();
+  }
+
+  function playSong(song) {
+    currentSong = song;
+    stop();
+    playing = true;
+    // Try loading MP3 from assets/ first; seamlessly fall back to Web Audio synth if not present
+    htmlAudio = new Audio(song.file);
+    htmlAudio.loop = true;
+    htmlAudio.volume = muted ? 0 : volume;
+    mode = 'mp3';
+    const p = htmlAudio.play();
+    if (p && typeof p.catch === 'function') {
+      p.then(() => { updateUI(); }).catch(() => {
+        if (playing) startSynth(song);
+      });
+    }
+    htmlAudio.onerror = () => {
+      if (playing && mode === 'mp3') startSynth(song);
+    };
+    updateUI();
+  }
+
+  function stop() {
+    playing = false;
+    stopSynth();
+    if (htmlAudio) { htmlAudio.pause(); htmlAudio.currentTime = 0; htmlAudio = null; }
+    updateUI();
+  }
+
+  function toggle() {
+    if (playing) stop();
+    else playSong(currentSong);
+  }
+
+  function setVolume(v) {
+    volume = parseFloat(v);
+    if (htmlAudio) htmlAudio.volume = muted ? 0 : volume;
+    if (masterGain && ctx) masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.05);
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    if (htmlAudio) htmlAudio.volume = muted ? 0 : volume;
+    if (masterGain && ctx) masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.05);
+    updateUI();
+  }
+
+  function playChime() {
+    try {
+      ensureCtx();
+      const now = ctx.currentTime;
+      [1318.5, 1760, 2637].forEach((freq, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(freq, now + i * 0.04);
+        g.gain.setValueAtTime(0.001, now + i * 0.04);
+        g.gain.exponentialRampToValueAtTime(0.16, now + i * 0.04 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.04 + 1.1);
+        o.connect(g); g.connect(masterGain);
+        o.start(now + i * 0.04); o.stop(now + i * 0.04 + 1.15);
+      });
+    } catch (e) {}
+  }
+
+  function updateUI() {
+    const navBtn = document.getElementById('nav-music-btn');
+    const playBtn = document.getElementById('audio-play-btn');
+    const muteBtn = document.getElementById('audio-mute-btn');
+    const note = document.getElementById('audio-source-note');
+    const pvBtn = document.getElementById('pv-song-play-btn');
+    if (navBtn) {
+      navBtn.textContent = playing ? `♪ ${currentSong.id}: On` : '♪ Music: Off';
+      navBtn.classList.toggle('playing', playing);
+    }
+    if (playBtn) playBtn.textContent = playing ? '⏸ Pause Soundtrack' : '▶ Play Soundtrack';
+    if (muteBtn) muteBtn.textContent = muted ? 'Unmute' : 'Mute';
+    if (note) {
+      const srcLabel = !playing ? 'Paused' : (mode === 'mp3' ? `Playing ${currentSong.file}` : 'Playing Built-in Luxury Synth (Drop MP3 into assets/ to override)');
+      note.textContent = `Active Track: ${currentSong.id} — ${currentSong.name} • ${srcLabel}`;
+    }
+    if (pvBtn) pvBtn.textContent = playing ? '⏸ Stop Song Preview' : '▶ Play Song Preview';
+    document.querySelectorAll('.song-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.id === currentSong.id);
+      const dot = c.querySelector('.song-play-dot');
+      if (dot) dot.textContent = (c.dataset.id === currentSong.id && playing) ? '⏸' : '▶';
+    });
+  }
+
+  return { playSong, stop, toggle, setVolume, toggleMute, playChime, isPlaying: () => playing, updateUI };
+})();
+
+/* ============================================================================
+   5. NAVIGATION, SIDE DOTS, SCROLL PROGRESS
+   ============================================================================ */
+function initNavigation() {
+  const sections = Array.from(document.querySelectorAll('section.chapter'));
+  const dotsWrap = document.getElementById('side-dots');
+  const navLinks = document.querySelectorAll('#desktop-nav a, #mobile-drawer a');
+  const backTop = document.getElementById('back-to-top');
+
+  sections.forEach(sec => {
+    const d = document.createElement('button');
+    d.className = 'side-dot';
+    d.title = sec.dataset.label || '';
+    d.addEventListener('click', () => sec.scrollIntoView({ behavior: 'smooth' }));
+    dotsWrap.appendChild(d);
+  });
+  const dots = dotsWrap.querySelectorAll('.side-dot');
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = sections.indexOf(e.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { threshold: 0.42 });
+  sections.forEach(s => io.observe(s));
+
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+    document.getElementById('scroll-progress').style.width = pct + '%';
+    backTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive: true });
+
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const drawer = document.getElementById('mobile-drawer');
+  document.getElementById('hamburger-btn').addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('drawer-close').addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  document.getElementById('nav-music-btn').addEventListener('click', () => AudioEngine.toggle());
+  document.getElementById('welcome-music-btn').addEventListener('click', () => {
+    AudioEngine.playSong(currentSong);
+    showToast(`Playing ${currentSong.id} — ${currentSong.name}`);
+  });
+  document.getElementById('enter-btn').addEventListener('click', () => {
+    if (!AudioEngine.isPlaying()) AudioEngine.playSong(currentSong);
+    document.getElementById('page-reveal').scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+/* ============================================================================
+   6. PAGE 01 — WELCOME AMBIENT PARTICLES
+   ============================================================================ */
+function initWelcomeParticles() {
+  const c = document.getElementById('welcome-canvas');
+  const ctx = c.getContext('2d');
+  let active = true;
+  const pts = Array.from({length: 70}, () => ({
+    x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 2.2,
+    vx: (Math.random() - 0.5) * 0.0003, vy: -0.0002 - Math.random() * 0.0005,
+    ph: Math.random() * Math.PI * 2
+  }));
+  function resize() { c.width = c.parentElement.clientWidth; c.height = c.parentElement.clientHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  new IntersectionObserver(e => { active = e[0].isIntersecting; }, { threshold: 0.05 }).observe(document.getElementById('page-welcome'));
+
+  function loop(t) {
+    if (active) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+        if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0;
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.ph));
+        ctx.beginPath();
+        ctx.arc(p.x * c.width, p.y * c.height, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 215, 127, ${a})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ============================================================================
+   7. PAGE 02 — THE GRAND 2027 REVEAL (CANVAS MORPHING PARTICLES)
+   ============================================================================ */
+function initRevealCanvas() {
+  const canvas = document.getElementById('reveal-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, visible = false;
+  const COUNT = window.innerWidth < 640 ? 950 : 1850;
+  let shapeIdx = 0, autoMorph = true, repelMode = false;
+  let morphTimer = 0;
+  const mouse = { x: -9999, y: -9999, active: false };
+  const trail = [];
+
+  const particles = Array.from({length: COUNT}, () => ({
+    x: Math.random() * 800, y: Math.random() * 450,
+    vx: 0, vy: 0, tx: 400, ty: 225,
+    size: 1.2 + Math.random() * 1.9,
+    hue: 40 + Math.random() * 14,
+    bright: 65 + Math.random() * 30
+  }));
+
+  function sample2027() {
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const octx = off.getContext('2d');
+    const fs = Math.min(W * 0.34, H * 0.62);
+    octx.font = `900 ${fs}px Cinzel, Georgia, serif`;
+    octx.textAlign = 'center'; octx.textBaseline = 'middle';
+    octx.fillStyle = '#fff';
+    octx.fillText('2027', W / 2, H / 2);
+    const data = octx.getImageData(0, 0, W, H).data;
+    const pts = [];
+    const step = W < 600 ? 4 : 5;
+    for (let y = 0; y < H; y += step) {
+      for (let x = 0; x < W; x += step) {
+        if (data[(y * W + x) * 4 + 3] > 128) pts.push({ x, y });
+      }
+    }
+    return pts;
+  }
+
+  function sampleStar() {
+    const pts = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.34, r = R * 0.44;
+    for (let i = 0; i < COUNT; i++) {
+      const t = (i / COUNT) * Math.PI * 2;
+      const seg = Math.floor((t / (Math.PI * 2)) * 10);
+      const frac = ((t / (Math.PI * 2)) * 10) - seg;
+      const a1 = (seg * Math.PI) / 5 - Math.PI / 2;
+      const a2 = ((seg + 1) * Math.PI) / 5 - Math.PI / 2;
+      const r1 = seg % 2 === 0 ? R : r;
+      const r2 = (seg + 1) % 2 === 0 ? R : r;
+      const fill = 0.25 + 0.75 * Math.sqrt(Math.random());
+      const x = cx + (Math.cos(a1) * r1 * (1 - frac) + Math.cos(a2) * r2 * frac) * fill;
+      const y = cy + (Math.sin(a1) * r1 * (1 - frac) + Math.sin(a2) * r2 * frac) * fill;
+      pts.push({ x, y });
+    }
+    return pts;
+  }
+
+  function sampleHeart() {
+    const pts = [], cx = W / 2, cy = H / 2 - 10, sc = Math.min(W, H) * 0.019;
+    for (let i = 0; i < COUNT; i++) {
+      const t = Math.random() * Math.PI * 2;
+      const fill = 0.35 + 0.65 * Math.sqrt(Math.random());
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      pts.push({ x: cx + hx * sc * fill, y: cy + hy * sc * fill });
+    }
+    return pts;
+  }
+
+  function sampleFlower() {
+    const pts = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.34;
+    for (let i = 0; i < COUNT; i++) {
+      const t = (i / COUNT) * Math.PI * 2;
+      const rad = R * (0.35 + 0.65 * Math.abs(Math.cos(3 * t))) * (0.3 + 0.7 * Math.sqrt(Math.random()));
+      pts.push({ x: cx + Math.cos(t) * rad, y: cy + Math.sin(t) * rad });
+    }
+    return pts;
+  }
+
+  function setShape(idx) {
+    shapeIdx = idx;
+    let pts = [];
+    if (idx === 0) pts = sample2027();
+    else if (idx === 1) pts = sampleStar();
+    else if (idx === 2) pts = sampleHeart();
+    else pts = sampleFlower();
+    if (!pts.length) return;
+    for (let i = 0; i < COUNT; i++) {
+      const p = pts[i % pts.length];
+      particles[i].tx = p.x;
+      particles[i].ty = p.y;
+    }
+    document.querySelectorAll('#page-reveal .chip-btn[data-shape]').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.shape) === idx);
+    });
+  }
+
+  function resize() {
+    W = canvas.parentElement.clientWidth;
+    H = canvas.parentElement.clientHeight;
+    canvas.width = W; canvas.height = H;
+    setShape(shapeIdx);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.08 }).observe(document.getElementById('page-reveal'));
+
+  canvas.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.active = true;
+    trail.push({ x: mouse.x, y: mouse.y, a: 1 });
+    if (trail.length > 26) trail.shift();
+  });
+  canvas.addEventListener('pointerleave', () => { mouse.active = false; });
+  canvas.addEventListener('pointerdown', e => {
+    const r = canvas.getBoundingClientRect();
+    const cx = e.clientX - r.left, cy = e.clientY - r.top;
+    for (const p of particles) {
+      const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) + 1;
+      if (d < 170) {
+        const f = (170 - d) / 14;
+        p.vx += (dx / d) * f;
+        p.vy += (dy / d) * f;
+      }
+    }
+  });
+
+  document.querySelectorAll('#page-reveal .chip-btn[data-shape]').forEach(b => {
+    b.addEventListener('click', () => { setShape(Number(b.dataset.shape)); morphTimer = 0; });
+  });
+  document.getElementById('toggle-cursor-mode').addEventListener('click', e => {
+    repelMode = !repelMode;
+    e.target.textContent = repelMode ? 'Mode: Repel' : 'Mode: Attract';
+  });
+  document.getElementById('toggle-auto-morph').addEventListener('click', e => {
+    autoMorph = !autoMorph;
+    e.target.classList.toggle('active', autoMorph);
+    e.target.textContent = autoMorph ? 'Auto Morph: On' : 'Auto Morph: Off';
+  });
+
+  function loop(t) {
+    if (visible) {
+      ctx.fillStyle = 'rgba(4, 3, 2, 0.24)';
+      ctx.fillRect(0, 0, W, H);
+
+      if (autoMorph) {
+        morphTimer += 16;
+        if (morphTimer > 5600) { morphTimer = 0; setShape((shapeIdx + 1) % 4); }
+      }
+
+      // Metallic ribbon light sweep across 2027
+      const sweepX = ((t * 0.18) % (W + 260)) - 130;
+
+      for (const p of particles) {
+        p.vx += (p.tx - p.x) * 0.045;
+        p.vy += (p.ty - p.y) * 0.045;
+        if (mouse.active) {
+          const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+          if (d < 115 && d > 1) {
+            const dir = repelMode ? 1 : -1;
+            const force = ((115 - d) / 115) * 1.45 * dir;
+            p.vx += (dx / d) * force;
+            p.vy += (dy / d) * force;
+          }
+        }
+        p.vx *= 0.84; p.vy *= 0.84;
+        p.x += p.vx; p.y += p.vy;
+
+        const inSweep = Math.abs(p.x - sweepX) < 38;
+        ctx.fillStyle = inSweep ? '#fffbe6' : `hsl(${p.hue}, 82%, ${p.bright}%)`;
+        ctx.fillRect(p.x, p.y, inSweep ? p.size * 1.4 : p.size, inSweep ? p.size * 1.4 : p.size);
+      }
+
+      // Pointer golden trail
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const tr = trail[i];
+        tr.a -= 0.045;
+        if (tr.a <= 0) { trail.splice(i, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(tr.x, tr.y, 4 * tr.a, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 240, 180, ${tr.a * 0.75})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ============================================================================
+   8. PAGE 03 — UNIVERSAL SCRATCH-TO-REVEAL CARD + SAVE WISH CARD AS PNG
+   ============================================================================ */
+function initScratchCard() {
+  const wrap = document.getElementById('scratch-wrap');
+  const sc = document.getElementById('scratch-canvas');
+  const sctx = sc.getContext('2d');
+  const spc = document.getElementById('scratch-spark-canvas');
+  const spctx = spc.getContext('2d');
+  const meter = document.getElementById('scratch-meter');
+
+  let drawing = false, revealed = false, sparks = [];
+
+  function drawFoil() {
+    sc.width = wrap.clientWidth; sc.height = wrap.clientHeight;
+    spc.width = wrap.clientWidth; spc.height = wrap.clientHeight;
+    sc.classList.remove('revealed');
+    revealed = false;
+    meter.textContent = 'Scratch the gold foil to reveal (0%)';
+
+    const g = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+    g.addColorStop(0, '#a3781c');
+    g.addColorStop(0.28, '#f5d77f');
+    g.addColorStop(0.5, '#c89b2d');
+    g.addColorStop(0.75, '#fae49c');
+    g.addColorStop(1, '#8c6414');
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, sc.width, sc.height);
+
+    // Subtle metallic brush grain
+    sctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    for (let i = 0; i < sc.height; i += 4) {
+      sctx.beginPath(); sctx.moveTo(0, i); sctx.lineTo(sc.width, i); sctx.stroke();
+    }
+
+    sctx.fillStyle = '#1b1204';
+    sctx.font = '700 22px Cinzel, Georgia, serif';
+    sctx.textAlign = 'center';
+    sctx.fillText('✦ SCRATCH TO REVEAL 2027 WISH ✦', sc.width / 2, sc.height / 2 - 8);
+    sctx.font = '500 13px Montserrat, sans-serif';
+    sctx.fillText('RUB ACROSS THE GOLD FOIL', sc.width / 2, sc.height / 2 + 22);
+  }
+  drawFoil();
+  window.addEventListener('resize', () => { if (!revealed) drawFoil(); });
+
+  function scratchAt(x, y) {
+    if (revealed) return;
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.beginPath();
+    sctx.arc(x, y, 28, 0, Math.PI * 2);
+    sctx.fill();
+    for (let i = 0; i < 6; i++) {
+      sparks.push({ x, y, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5 - 1, a: 1, r: 1.5 + Math.random() * 2.2 });
+    }
+    checkPercent();
+  }
+
+  let checkTick = 0;
+  function checkPercent() {
+    if (++checkTick % 6 !== 0) return;
+    const data = sctx.getImageData(0, 0, sc.width, sc.height).data;
+    let clear = 0, total = 0;
+    for (let i = 3; i < data.length; i += 64) { total++; if (data[i] < 128) clear++; }
+    const pct = Math.min(100, Math.round((clear / total) * 100));
+    meter.textContent = pct >= 42 ? '✨ Revealed! Save your keepsake card below.' : `Scratch the gold foil to reveal (${pct}%)`;
+    if (pct >= 42 && !revealed) finishReveal();
+  }
+
+  function finishReveal() {
+    revealed = true;
+    sc.classList.add('revealed');
+    meter.textContent = '✨ Revealed! Save your keepsake card below.';
+    AudioEngine.playChime();
+    for (let i = 0; i < 45; i++) {
+      sparks.push({
+        x: sc.width / 2, y: sc.height / 2,
+        vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10 - 2,
+        a: 1, r: 2 + Math.random() * 3
+      });
+    }
+  }
+
+  function pos(e) {
+    const r = sc.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  sc.addEventListener('pointerdown', e => { drawing = true; const p = pos(e); scratchAt(p.x, p.y); });
+  sc.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); scratchAt(p.x, p.y); });
+  window.addEventListener('pointerup', () => { drawing = false; });
+
+  document.getElementById('reveal-wish-now').addEventListener('click', finishReveal);
+  document.getElementById('reset-scratch-btn').addEventListener('click', drawFoil);
+
+  function animSparks() {
+    if (sparks.length) {
+      spctx.clearRect(0, 0, spc.width, spc.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.a -= 0.03;
+        if (s.a <= 0) { sparks.splice(i, 1); continue; }
+        spctx.beginPath();
+        spctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        spctx.fillStyle = `rgba(255, 240, 175, ${s.a})`;
+        spctx.fill();
+      }
+    }
+    requestAnimationFrame(animSparks);
+  }
+  animSparks();
+
+  // Save Wish Card as High-Res PNG
+  document.getElementById('save-wish-png').addEventListener('click', () => {
+    downloadCardPNG({
+      filename: `2027-Wish-Card-${STATE.to || 'GoldenMoment'}.png`,
+      width: 1080, height: 1350,
+      kicker: `THE GOLDEN MOMENT • WISH ${ACTIVE_WISH.id}`,
+      headline: STATE.to ? `Happy New Year, ${STATE.to}` : 'Happy New Year 2027',
+      subhead: ACTIVE_WISH.title,
+      body: `“${ACTIVE_WISH.text}”`,
+      footer: STATE.from ? `Gifted with Love by ${STATE.from}  •  2027 Vibe: ${ACTIVE_WISH.vibe}` : `2027 Lucky Vibe: ${ACTIVE_WISH.vibe}`,
+      isLetter: false
+    });
+  });
+}
+
+/* ============================================================================
+   9. SHARED HIGH-RES ROYAL PNG EXPORTER (FOR BOTH WISH CARD & LETTER)
+   ============================================================================ */
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+  const paragraphs = text.split('\n');
+  let cy = y;
+  for (const para of paragraphs) {
+    if (!para.trim()) { cy += lineHeight * 0.65; continue; }
+    const words = para.split(' ');
+    let line = '';
+    for (let n = 0; n < words.length; n++) {
+      const test = line + words[n] + ' ';
+      if (ctx.measureText(test).width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, cy);
+        line = words[n] + ' ';
+        cy += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    ctx.fillText(line.trim(), x, cy);
+    cy += lineHeight;
+  }
+  return cy;
+}
+
+function downloadCardPNG({ filename, width, height, kicker, headline, subhead, body, footer, isLetter }) {
+  const c = document.createElement('canvas');
+  c.width = width; c.height = height;
+  const ctx = c.getContext('2d');
+
+  // Royal Obsidian Background
+  const bg = ctx.createRadialGradient(width / 2, height * 0.35, 60, width / 2, height / 2, height * 0.78);
+  bg.addColorStop(0, '#1e1609');
+  bg.addColorStop(0.55, '#0b0805');
+  bg.addColorStop(1, '#030303');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, width, height);
+
+  // Golden Dust Stars
+  for (let i = 0; i < 95; i++) {
+    ctx.fillStyle = `rgba(245,215,127,${0.12 + Math.random() * 0.45})`;
+    ctx.beginPath();
+    ctx.arc(Math.random() * width, Math.random() * height, 1 + Math.random() * 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Ornamental Double Gold Border
+  ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 4;
+  ctx.strokeRect(42, 42, width - 84, height - 84);
+  ctx.strokeStyle = 'rgba(245,215,127,0.38)'; ctx.lineWidth = 1.5;
+  ctx.strokeRect(60, 60, width - 120, height - 120);
+
+  // Kicker
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#d4af37';
+  ctx.font = '600 22px Montserrat, sans-serif';
+  ctx.fillText(kicker, width / 2, 138);
+
+  // Headline Gold Gradient
+  const tg = ctx.createLinearGradient(width * 0.2, 180, width * 0.8, 260);
+  tg.addColorStop(0, '#fff5cc'); tg.addColorStop(0.5, '#f5d77f'); tg.addColorStop(1, '#c89b2d');
+  ctx.fillStyle = tg;
+  ctx.font = isLetter ? '700 48px Cinzel, Georgia, serif' : '700 56px Cinzel, Georgia, serif';
+  ctx.fillText(headline, width / 2, 224);
+
+  // Subhead
+  ctx.fillStyle = '#f5d77f';
+  ctx.font = '600 30px Cinzel, Georgia, serif';
+  ctx.fillText(subhead, width / 2, 290);
+
+  // Divider
+  ctx.strokeStyle = 'rgba(212,175,55,0.5)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(width / 2 - 140, 330); ctx.lineTo(width / 2 + 140, 330); ctx.stroke();
+
+  // Body Text
+  ctx.fillStyle = '#f8f2e4';
+  if (isLetter) {
+    ctx.textAlign = 'left';
+    ctx.font = 'italic 36px "Cormorant Garamond", Georgia, serif';
+    wrapCanvasText(ctx, body, 118, 415, width - 236, 54);
+  } else {
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 44px "Cormorant Garamond", Georgia, serif';
+    wrapCanvasText(ctx, body, width / 2, 470, width - 210, 66);
+  }
+
+  // Footer
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#f5d77f';
+  ctx.font = '600 24px Montserrat, sans-serif';
+  ctx.fillText(footer, width / 2, height - 135);
+
+  ctx.fillStyle = 'rgba(212,175,55,0.65)';
+  ctx.font = '500 18px Montserrat, sans-serif';
+  ctx.fillText('THE GOLDEN MOMENT — 2027', width / 2, height - 92);
+
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = c.toDataURL('image/png');
+  link.click();
+  showToast(`Saved ${filename}`);
+}
+
+/* ============================================================================
+   10. PAGE 04 — WAX-SEALED ENVELOPE & LETTER + SAVE LETTER AS PNG
+   ============================================================================ */
+function initLetterSection() {
+  const env = document.getElementById('envelope-box');
+  const paper = document.getElementById('letter-paper');
+  const bodyEl = document.getElementById('letter-body');
+  let typingTimer = null;
+
+  function openLetter() {
+    env.classList.add('opened');
+    paper.classList.add('visible');
+    AudioEngine.playChime();
+    clearInterval(typingTimer);
+    bodyEl.textContent = '';
+    const full = ACTIVE_LETTER.body;
+    let i = 0;
+    typingTimer = setInterval(() => {
+      bodyEl.textContent += full.charAt(i);
+      i++;
+      if (i >= full.length) clearInterval(typingTimer);
+    }, 18);
+  }
+
+  env.addEventListener('click', openLetter);
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openLetter(); });
+
+  document.getElementById('reseal-letter-btn').addEventListener('click', () => {
+    clearInterval(typingTimer);
+    paper.classList.remove('visible');
+    env.classList.remove('opened');
+  });
+
+  document.getElementById('copy-letter-btn').addEventListener('click', () => {
+    const sal = document.getElementById('letter-salutation').textContent;
+    const sign = document.getElementById('letter-signoff').textContent;
+    navigator.clipboard?.writeText(`${sal}\n\n${ACTIVE_LETTER.body}\n\n${sign}`);
+    showToast('Letter copied to clipboard!');
+  });
+
+  document.getElementById('save-letter-png').addEventListener('click', () => {
+    const sal = document.getElementById('letter-salutation').textContent;
+    const sign = document.getElementById('letter-signoff').textContent;
+    downloadCardPNG({
+      filename: `2027-Royal-Letter-${STATE.to || 'GoldenMoment'}.png`,
+      width: 1080, height: 1440,
+      kicker: `WAX-SEALED LETTER ${ACTIVE_LETTER.id} • JANUARY 1, 2027`,
+      headline: ACTIVE_LETTER.title,
+      subhead: sal,
+      body: ACTIVE_LETTER.body,
+      footer: sign,
+      isLetter: true
+    });
+  });
+}
+
+/* ============================================================================
+   11. PAGE 05 — RAISE A GOLDEN TOAST
+   ============================================================================ */
+function initToastSection() {
+  const flutes = document.getElementById('flutes-wrap');
+  const quote = document.getElementById('toast-quote');
+  const bc = document.getElementById('toast-bubbles');
+  const bctx = bc.getContext('2d');
+  const toasts = [
+    '“To health, joy, and golden moments that turn into lifelong memories in 2027!”',
+    '“Cheers to bold new beginnings, peaceful hearts, and dreams coming true!”',
+    '“To the people who make life bright — Happy New Year 2027!”',
+    '“May every glass raised tonight bring 365 days of laughter and prosperity!”'
+  ];
+  let idx = 0, bubbles = [];
+
+  function resize() { bc.width = bc.parentElement.clientWidth; bc.height = bc.parentElement.clientHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  function clink() {
+    flutes.classList.add('clinked');
+    AudioEngine.playChime();
+    quote.textContent = toasts[idx % toasts.length];
+    idx++;
+    for (let i = 0; i < 42; i++) {
+      bubbles.push({
+        x: bc.width / 2 + (Math.random() - 0.5) * 260,
+        y: bc.height * 0.72 + Math.random() * 50,
+        r: 2 + Math.random() * 4.5,
+        vy: -1.2 - Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.8,
+        a: 0.9
+      });
+    }
+    setTimeout(() => flutes.classList.remove('clinked'), 650);
+  }
+
+  flutes.addEventListener('click', clink);
+  document.getElementById('clink-btn').addEventListener('click', clink);
+
+  function anim() {
+    if (bubbles.length) {
+      bctx.clearRect(0, 0, bc.width, bc.height);
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.x += b.vx; b.y += b.vy; b.a -= 0.01;
+        if (b.a <= 0 || b.y < -10) { bubbles.splice(i, 1); continue; }
+        bctx.beginPath(); bctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        bctx.strokeStyle = `rgba(245,215,127,${b.a})`;
+        bctx.fillStyle = `rgba(255,243,196,${b.a * 0.3})`;
+        bctx.fill(); bctx.stroke();
+      }
+    }
+    requestAnimationFrame(anim);
+  }
+  anim();
+}
+
+/* ============================================================================
+   12. PAGE 06 — 2027 GOLDEN FORTUNE CARD
+   ============================================================================ */
+function initFortuneCard() {
+  const card = document.getElementById('fortune-card');
+  const scene = document.getElementById('fortune-scene');
+  let fIdx = Math.floor(Math.random() * FORTUNES.length);
+
+  function loadFortune(i) {
+    const f = FORTUNES[i % FORTUNES.length];
+    document.getElementById('fortune-word').textContent = f.word;
+    document.getElementById('fortune-month').textContent = `Lucky Month: ${f.month}`;
+    document.getElementById('fortune-blessing').textContent = `“${f.blessing}”`;
+  }
+  loadFortune(fIdx);
+
+  scene.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+    AudioEngine.playChime();
+  });
+  document.getElementById('new-fortune-btn').addEventListener('click', () => {
+    card.classList.remove('flipped');
+    fIdx = (fIdx + 1) % FORTUNES.length;
+    setTimeout(() => { loadFortune(fIdx); card.classList.add('flipped'); AudioEngine.playChime(); }, 280);
+  });
+}
+
+/* ============================================================================
+   13. PAGE 07 — MUSIC & ATMOSPHERE CONSOLE + SOUNDWAVE
+   ============================================================================ */
+function initMusicConsole() {
+  const grid = document.getElementById('song-grid');
+  SONGS.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'song-card' + (s.id === currentSong.id ? ' active' : '');
+    btn.dataset.id = s.id;
+    btn.type = 'button';
+    btn.innerHTML = `
+      <div>
+        <div class="song-code">${s.id}</div>
+        <div class="song-name">${s.name}</div>
+        <div class="song-mood">${s.mood}</div>
+      </div>
+      <div class="song-play-dot">▶</div>
+    `;
+    btn.addEventListener('click', () => AudioEngine.playSong(s));
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('audio-play-btn').addEventListener('click', () => AudioEngine.toggle());
+  document.getElementById('audio-mute-btn').addEventListener('click', () => AudioEngine.toggleMute());
+  document.getElementById('audio-vol').addEventListener('input', e => AudioEngine.setVolume(e.target.value));
+
+  // Soundwave Canvas
+  const wc = document.getElementById('wave-canvas');
+  const wctx = wc.getContext('2d');
+  let vis = false;
+  function resize() { wc.width = wc.clientWidth; wc.height = wc.clientHeight; }
+  resize(); window.addEventListener('resize', resize);
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; }, { threshold: 0.05 }).observe(document.getElementById('page-music'));
+
+  function drawWave(t) {
+    if (vis) {
+      wctx.clearRect(0, 0, wc.width, wc.height);
+      const bars = 48, bw = wc.width / bars;
+      const active = AudioEngine.isPlaying();
+      for (let i = 0; i < bars; i++) {
+        const amp = active
+          ? (0.22 + 0.72 * Math.abs(Math.sin(t * 0.004 + i * 0.35) * Math.cos(t * 0.002 - i * 0.18)))
+          : (0.08 + 0.05 * Math.sin(t * 0.0015 + i * 0.25));
+        const h = Math.max(4, amp * wc.height * 0.8);
+        wctx.fillStyle = active ? 'rgba(245, 215, 127, 0.85)' : 'rgba(212, 175, 55, 0.3)';
+        wctx.fillRect(i * bw + 2, (wc.height - h) / 2, Math.max(2, bw - 4), h);
+      }
+    }
+    requestAnimationFrame(drawWave);
+  }
+  requestAnimationFrame(drawWave);
+  AudioEngine.updateUI();
+}
+
+/* ============================================================================
+   14. PAGE 08 — THE GRAND FINALE (OPTIMIZED 300K THREE.JS GLSL + FIREWORKS)
+   ============================================================================ */
+function initGrandFinale() {
+  const sec = document.getElementById('page-finale');
+  const webglCanvas = document.getElementById('finale-webgl');
+  const fxCanvas = document.getElementById('finale-fx');
+  const fxCtx = fxCanvas.getContext('2d');
+
+  let visible = false;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.08 }).observe(sec);
+
+  // 300K GPU particles on desktop, 150K on mobile for silky performance
+  const COUNT = window.innerWidth < 768 ? 150000 : 300000;
+
+  let renderer, scene, camera, material, points;
+  let phaseTime = 0; // 0..3.6 = 2026, 3.6..6.6 = Full-screen dispersion, 6.6+ = 2027 + Ribbon
+  const pointer = new THREE.Vector2(999, 999);
+
+  function sampleDigits(text, includeRibbon) {
+    const c = document.createElement('canvas');
+    c.width = 960; c.height = 380;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.font = '900 248px Cinzel, Georgia, serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff';
+    ctx.fillText(text, c.width / 2, c.height / 2 + 8);
+    const img = ctx.getImageData(0, 0, c.width, c.height).data;
+    const pts = [];
+    for (let y = 0; y < c.height; y += 2) {
+      for (let x = 0; x < c.width; x += 2) {
+        if (img[(y * c.width + x) * 4] > 120) {
+          pts.push({
+            x: (x - c.width / 2) * 0.0155,
+            y: -(y - c.height / 2) * 0.0155,
+            z: (Math.random() - 0.5) * 0.45,
+            ribbon: 0
+          });
+        }
+      }
+    }
+    if (includeRibbon) {
+      for (let i = 0; i < 6500; i++) {
+        const u = (i / 6500) * 2 - 1;
+        const rx = u * 7.8;
+        const ry = Math.sin(u * Math.PI * 2.15) * 1.15 - 0.12 + (Math.random() - 0.5) * 0.24;
+        const rz = Math.cos(u * Math.PI * 2.15) * 0.85;
+        pts.push({ x: rx, y: ry, z: rz, ribbon: 1 });
+      }
+    }
+    return pts;
+  }
+
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, antialias: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 1);
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(46, sec.clientWidth / sec.clientHeight, 0.1, 100);
+    camera.position.z = 11.8;
+
+    const pts2026 = sampleDigits('2026', false);
+    const pts2027 = sampleDigits('2027', true);
+
+    const posA = new Float32Array(COUNT * 3);
+    const posB = new Float32Array(COUNT * 3);
+    const posMid = new Float32Array(COUNT * 3);
+    const aRibbon = new Float32Array(COUNT);
+    const aSparkle = new Float32Array(COUNT);
+    const aRand = new Float32Array(COUNT);
+
+    for (let i = 0; i < COUNT; i++) {
+      const p1 = pts2026[i % pts2026.length];
+      const p2 = pts2027[i % pts2027.length];
+      posA[i * 3]     = p1.x + (Math.random() - 0.5) * 0.04;
+      posA[i * 3 + 1] = p1.y + (Math.random() - 0.5) * 0.04;
+      posA[i * 3 + 2] = p1.z;
+
+      posB[i * 3]     = p2.x + (Math.random() - 0.5) * 0.035;
+      posB[i * 3 + 1] = p2.y + (Math.random() - 0.5) * 0.035;
+      posB[i * 3 + 2] = p2.z;
+
+      // Full-screen 3D galaxy dispersion
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const rad = 4.5 + Math.random() * 11.5;
+      posMid[i * 3]     = Math.sin(phi) * Math.cos(theta) * rad * 1.45;
+      posMid[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * rad * 0.92;
+      posMid[i * 3 + 2] = Math.cos(phi) * rad * 0.7;
+
+      aRibbon[i] = p2.ribbon;
+      aSparkle[i] = Math.random() < 0.085 ? 1.0 : 0.0;
+      aRand[i] = Math.random();
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(posA, 3));
+    geo.setAttribute('aPosB', new THREE.BufferAttribute(posB, 3));
+    geo.setAttribute('aPosMid', new THREE.BufferAttribute(posMid, 3));
+    geo.setAttribute('aRibbon', new THREE.BufferAttribute(aRibbon, 1));
+    geo.setAttribute('aSparkle', new THREE.BufferAttribute(aSparkle, 1));
+    geo.setAttribute('aRand', new THREE.BufferAttribute(aRand, 1));
+
+    material = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uPhase1: { value: 0 }, // 2026 -> Disperse
+        uPhase2: { value: 0 }, // Disperse -> 2027
+        uPointer: { value: pointer },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
+      },
+      vertexShader: `
+        attribute vec3 aPosB;
+        attribute vec3 aPosMid;
+        attribute float aRibbon;
+        attribute float aSparkle;
+        attribute float aRand;
+        uniform float uTime;
+        uniform float uPhase1;
+        uniform float uPhase2;
+        uniform vec2 uPointer;
+        uniform float uPixelRatio;
+        varying float vRibbon;
+        varying float vSpark;
+        varying float vRand;
+
+        void main() {
+          vec3 p = mix(position, aPosMid, uPhase1);
+          p = mix(p, aPosB, uPhase2);
+
+          // Gentle cosmic shimmer
+          p.y += sin(uTime * 1.4 + aRand * 18.0) * 0.028;
+          p.x += cos(uTime * 1.1 + aRand * 14.0) * 0.018;
+
+          // Interactive cursor swirl repulsion
+          vec2 d = p.xy - uPointer;
+          float dist = length(d);
+          if (dist < 2.2) {
+            float push = (2.2 - dist) * 0.45;
+            vec2 dir = normalize(d + vec2(0.0001));
+            p.xy += dir * push + vec2(-dir.y, dir.x) * push * 0.55;
+          }
+
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+
+          float twinkle = 0.5 + 0.5 * sin(uTime * (3.0 + aRand * 4.5) + aRand * 50.0);
+          vSpark = aSparkle * smoothstep(0.62, 1.0, twinkle);
+          vRibbon = aRibbon * uPhase2;
+          vRand = aRand;
+
+          float baseSize = mix(2.2, 3.6, aRand) + vSpark * 7.5;
+          gl_PointSize = (baseSize * uPixelRatio) * (9.5 / max(1.0, -mv.z));
+        }
+      `,
+      fragmentShader: `
+        varying float vRibbon;
+        varying float vSpark;
+        varying float vRand;
+
+        void main() {
+          vec2 uv = gl_PointCoord - 0.5;
+          float d = length(uv);
+          if (d > 0.5) discard;
+
+          float core = exp(-d * d * 24.0);
+          // 4-point diamond star flare for sparkle particles
+          float star = max(exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 5.0),
+                           exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 5.0));
+          float alpha = core * 0.62 + vSpark * star * 0.95;
+
+          vec3 goldDeep = vec3(0.84, 0.58, 0.12);
+          vec3 goldBright = vec3(1.0, 0.89, 0.52);
+          vec3 pearl = vec3(1.0, 0.98, 0.94);
+
+          vec3 col = mix(goldDeep, goldBright, vRand);
+          col = mix(col, pearl, vRibbon * 0.88);
+          col = mix(col, vec3(1.0, 1.0, 0.96), vSpark * 0.9);
+
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+
+    points = new THREE.Points(geo, material);
+    scene.add(points);
+  } catch (err) {
+    console.warn('WebGL fallback active:', err);
+  }
+
+  // 2D Physics Fireworks + Golden Confetti Overlay (ON by default)
+  const rockets = [], sparks = [], confetti = [];
+  for (let i = 0; i < 42; i++) {
+    confetti.push({
+      x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+      vy: 0.7 + Math.random() * 1.4, vx: (Math.random() - 0.5) * 0.6,
+      w: 4 + Math.random() * 5, h: 7 + Math.random() * 6, rot: Math.random() * 6
+    });
+  }
+
+  function launchRocket(tx, ty) {
+    const W = fxCanvas.width, H = fxCanvas.height;
+    rockets.push({
+      x: tx !== undefined ? tx : W * (0.14 + Math.random() * 0.72),
+      y: H + 10,
+      tx: tx !== undefined ? tx : W * (0.14 + Math.random() * 0.72),
+      ty: ty !== undefined ? ty : H * (0.12 + Math.random() * 0.36),
+      vy: -(9 + Math.random() * 4),
+      hue: Math.random() < 0.75 ? (40 + Math.random() * 15) : (25 + Math.random() * 25)
+    });
+  }
+
+  function explode(x, y, hue) {
+    const n = window.innerWidth < 640 ? 48 : 84;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.15;
+      const spd = 1.6 + Math.random() * 5.2;
+      sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, a: 1, hue, r: 1.5 + Math.random() * 1.8 });
+    }
+  }
+
+  function launchBarrage() {
+    const W = fxCanvas.width, H = fxCanvas.height;
+    [0.18, 0.34, 0.5, 0.66, 0.82].forEach((f, i) => {
+      setTimeout(() => launchRocket(W * f, H * (0.16 + (i % 2) * 0.12)), i * 160);
+    });
+    AudioEngine.playChime();
+  }
+
+  // Pointer & Hold-to-Charge Mega-Barrage
+  let holdTimer = null, held = false;
+  sec.addEventListener('pointermove', e => {
+    const r = sec.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const ny = -((e.clientY - r.top) / r.height) * 2 + 1;
+    pointer.set(nx * 8.2, ny * 4.8);
+  });
+  sec.addEventListener('pointerleave', () => pointer.set(999, 999));
+  sec.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a, .wish-orb, #orb-popup')) return;
+    held = false;
+    const r = sec.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    holdTimer = setTimeout(() => { held = true; launchBarrage(); showToast('🎆 5-Shell Golden Mega-Barrage!'); }, 800);
+    sec._downPos = { x, y };
+  });
+  sec.addEventListener('pointerup', () => {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    if (!held && sec._downPos) { launchRocket(sec._downPos.x, sec._downPos.y); }
+    sec._downPos = null;
+  });
+
+  document.getElementById('finale-replay-btn').addEventListener('click', () => {
+    phaseTime = 0;
+    launchBarrage();
+    showToast('Replaying 2026 → Full-Screen Dispersion → 2027!');
+  });
+  document.getElementById('finale-barrage-btn').addEventListener('click', launchBarrage);
+
+  // Floating Wish Orbs
+  const popup = document.getElementById('orb-popup');
+  const popupText = document.getElementById('orb-popup-text');
+  document.querySelectorAll('.wish-orb').forEach(orb => {
+    orb.addEventListener('click', () => {
+      const idx = Number(orb.dataset.orb) % ORB_BLESSINGS.length;
+      popupText.textContent = `“${ORB_BLESSINGS[idx]}”`;
+      popup.classList.add('show');
+      AudioEngine.playChime();
+    });
+  });
+  document.getElementById('close-orb-popup').addEventListener('click', () => popup.classList.remove('show'));
+
+  function resize() {
+    const W = sec.clientWidth, H = sec.clientHeight;
+    fxCanvas.width = W; fxCanvas.height = H;
+    if (renderer && camera) {
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let lastT = performance.now(), fwTick = 0;
+  function animate(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    if (visible) {
+      phaseTime += dt;
+      // Choreography: 0..3.2s hold 2026 -> 3.2..5.8s disperse -> 5.8..8.8s converge to 2027 + ribbon
+      const p1 = Math.min(1, Math.max(0, (phaseTime - 3.0) / 2.2));
+      const p2 = Math.min(1, Math.max(0, (phaseTime - 5.8) / 2.6));
+      const ease = v => v * v * (3 - 2 * v);
+
+      if (renderer && material) {
+        material.uniforms.uTime.value = now * 0.001;
+        material.uniforms.uPhase1.value = ease(p1);
+        material.uniforms.uPhase2.value = ease(p2);
+        points.rotation.y = Math.sin(now * 0.00035) * 0.1;
+        renderer.render(scene, camera);
+      }
+
+      // 2D Fireworks + Golden Confetti
+      const W = fxCanvas.width, H = fxCanvas.height;
+      fxCtx.clearRect(0, 0, W, H);
+      fwTick += dt;
+      if (fwTick > 1.35) { fwTick = 0; launchRocket(); }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rk = rockets[i];
+        rk.y += rk.vy;
+        fxCtx.fillStyle = '#fff3c4';
+        fxCtx.beginPath(); fxCtx.arc(rk.x, rk.y, 2.3, 0, Math.PI * 2); fxCtx.fill();
+        if (rk.y <= rk.ty) { explode(rk.x, rk.y, rk.hue); rockets.splice(i, 1); }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.055; s.vx *= 0.985; s.a -= 0.015;
+        if (s.a <= 0) { sparks.splice(i, 1); continue; }
+        fxCtx.fillStyle = `hsla(${s.hue}, 95%, 72%, ${s.a})`;
+        fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxCtx.fill();
+      }
+      for (const cf of confetti) {
+        cf.y += cf.vy; cf.x += cf.vx; cf.rot += 0.04;
+        if (cf.y > H + 12) { cf.y = -12; cf.x = Math.random() * W; }
+        fxCtx.save();
+        fxCtx.translate(cf.x, cf.y); fxCtx.rotate(cf.rot);
+        fxCtx.fillStyle = 'rgba(245, 215, 127, 0.52)';
+        fxCtx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+        fxCtx.restore();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+
+/* ============================================================================
+   15. PAGE 09 (LAST PAGE) — WHATSAPP 2027 WISH GENERATOR + FULL LIVE PREVIEW
+   ============================================================================ */
+function initWhatsAppGenerator() {
+  const toEl = document.getElementById('wa-to');
+  const phoneEl = document.getElementById('wa-phone');
+  const fromEl = document.getElementById('wa-from');
+  const wishSel = document.getElementById('wa-wish');
+  const letterSel = document.getElementById('wa-letter');
+  const songSel = document.getElementById('wa-song');
+
+  WISHES.forEach(w => {
+    const o = document.createElement('option');
+    o.value = w.id; o.textContent = `${w.id} — ${w.title} (${w.cat})`;
+    wishSel.appendChild(o);
+  });
+  LETTERS.forEach(l => {
+    const o = document.createElement('option');
+    o.value = l.id; o.textContent = `${l.id} — ${l.title}`;
+    letterSel.appendChild(o);
+  });
+  SONGS.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.id; o.textContent = `${s.id} — ${s.name} (${s.mood})`;
+    songSel.appendChild(o);
+  });
+
+  wishSel.value = ACTIVE_WISH.id;
+  letterSel.value = ACTIVE_LETTER.id;
+  songSel.value = currentSong.id;
+
+  // Preview Tabs
+  document.querySelectorAll('#preview-tabs .ptab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#preview-tabs .ptab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#page-whatsapp .preview-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.pane).classList.add('active');
+    });
+  });
+
+  function buildData() {
+    const to = toEl.value.trim();
+    const from = fromEl.value.trim();
+    const rawPhone = phoneEl.value.replace(/\D/g, '');
+    const phone = rawPhone.length === 10 ? '91' + rawPhone : rawPhone;
+    const w = getWish(wishSel.value);
+    const l = getLetter(letterSel.value);
+    const s = getSong(songSel.value);
+
+    const base = window.location.origin && window.location.origin !== 'null'
+      ? window.location.origin + window.location.pathname
+      : window.location.href.split('?')[0];
+
+    const qp = new URLSearchParams();
+    if (to) qp.set('to', to);
+    if (from) qp.set('from', from);
+    qp.set('w', w.id);
+    qp.set('l', l.id);
+    qp.set('s', s.id);
+
+    const shareUrl = `${base}?${qp.toString()}`;
+    const testUrl = `${shareUrl}&preview=1`;
+
+    // Plain-text WhatsApp greeting uses the USER-SELECTED Wish (W1–W20) — no hardcoded static wish!
+    const greetingLine = to ? `✨ Happy New Year 2027, ${to}! ✨` : `✨ Happy New Year 2027! ✨`;
+    const fromLine = from ? `\n— Warmest wishes, ${from}` : '';
+    const plainMessage =
+`${greetingLine}
+
+${w.text}${fromLine}
+
+🎁 Open your personalized Royal 2027 Scratch Card, Wax-Sealed Letter & 300K Fireworks Finale:
+${shareUrl}`;
+
+    const waBase = phone ? `https://wa.me/${phone}` : `https://wa.me/`;
+    const waUrl = `${waBase}?text=${encodeURIComponent(plainMessage)}`;
+
+    return { to, from, w, l, s, shareUrl, testUrl, plainMessage, waUrl };
+  }
+
+  function refresh() {
+    const d = buildData();
+
+    // Update WhatsApp Text Pane
+    document.getElementById('wa-msg-preview').textContent = d.plainMessage;
+    document.getElementById('wa-link-preview').textContent = d.shareUrl;
+    document.getElementById('wa-send-btn').href = d.waUrl;
+    document.getElementById('wa-open-preview').href = d.testUrl;
+
+    // Update Wish Card Preview Pane
+    document.getElementById('pv-wish-code').textContent = `WISH ${d.w.id} • ${d.w.cat.toUpperCase()}`;
+    document.getElementById('pv-wish-for').textContent = d.to ? `Personalized for ${d.to}` : 'For Everyone';
+    document.getElementById('pv-wish-title').textContent = d.w.title;
+    document.getElementById('pv-wish-body').textContent = `“${d.w.text}”`;
+    document.getElementById('pv-wish-vibe').textContent = `2027 Lucky Vibe: ${d.w.vibe}`;
+
+    // Update Letter Preview Pane
+    document.getElementById('pv-letter-meta').textContent = `LETTER ${d.l.id} • ${d.l.title.toUpperCase()}`;
+    const sal = d.to ? `Dear ${d.to},` : 'Dear Friend,';
+    const sign = d.from ? `— Warmest 2027 Wishes, ${d.from}` : '— With Warmest Wishes for 2027';
+    document.getElementById('pv-letter-body').textContent = `${sal}\n\n${d.l.body}\n\n${sign}`;
+
+    // Update Song Preview Pane
+    document.getElementById('pv-song-code').textContent = d.s.id;
+    document.getElementById('pv-song-name').textContent = d.s.name;
+    document.getElementById('pv-song-mood').textContent = d.s.mood;
+    document.getElementById('pv-song-file').textContent = `Audio file: ${d.s.file} (automatic synth fallback if MP3 not uploaded)`;
+  }
+
+  [toEl, phoneEl, fromEl, wishSel, letterSel, songSel].forEach(el => {
+    el.addEventListener('input', refresh);
+    el.addEventListener('change', refresh);
+  });
+
+  document.getElementById('pv-song-play-btn').addEventListener('click', () => {
+    const s = getSong(songSel.value);
+    if (AudioEngine.isPlaying() && currentSong.id === s.id) {
+      AudioEngine.stop();
+    } else {
+      AudioEngine.playSong(s);
+      showToast(`Previewing ${s.id} — ${s.name}`);
+    }
+  });
+
+  document.getElementById('wa-copy-all').addEventListener('click', () => {
+    const d = buildData();
+    navigator.clipboard?.writeText(d.plainMessage);
+    showToast('WhatsApp message & custom link copied!');
+  });
+  document.getElementById('wa-copy-link').addEventListener('click', () => {
+    const d = buildData();
+    navigator.clipboard?.writeText(d.shareUrl);
+    showToast('Custom short-code link copied!');
+  });
+
+  refresh();
+}
+
+/* ============================================================================
+   BOOT ALL MODULES
+   ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  applyPersonalization();
+  initCountdownGate();
+  initNavigation();
+  initWelcomeParticles();
+  initRevealCanvas();
+  initScratchCard();
+  initLetterSection();
+  initToastSection();
+  initFortuneCard();
+  initMusicConsole();
+  initGrandFinale();
+  initWhatsAppGenerator();
+});
+</script>
+</body>
+</html>
