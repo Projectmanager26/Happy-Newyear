@@ -7,8 +7,5 @@ Drop your MP3 audio files directly into this `assets/` folder with these exact n
   3. SG3.mp3  ->  Champagne Celebration (Festive)
   4. SG4.mp3  ->  Starlight Serenade (Ambient)
 
-NOTE:
-- If any MP3 file is not placed here yet, the website will automatically play
-  a built-in luxury Web Audio synthesizer soundtrack with zero errors.
-- As soon as you add SG1.mp3–SG4.mp3 here and publish, the site automatically
-  plays your real MP3 files!
+If any MP3 is not uploaded yet, the website automatically plays its built-in
+luxury Web Audio soundtrack with zero errors.

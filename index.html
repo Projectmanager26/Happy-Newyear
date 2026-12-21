@@ -12,7 +12,7 @@
 :root {
   --bg-black: #030304;
   --bg-obsidian: #08070a;
-  --bg-card: rgba(16, 13, 10, 0.82);
+  --bg-card: rgba(16, 13, 10, 0.84);
   --gold-bright: #fff3c4;
   --gold-light: #f5d77f;
   --gold-mid: #d4af37;
@@ -227,7 +227,7 @@ body.locked { overflow: hidden; height: 100vh; }
   align-items: center; justify-content: center; overflow: hidden;
   border-bottom: 1px solid rgba(212, 175, 55, 0.1);
 }
-.chapter-header { text-align: center; max-width: 760px; margin: 0 auto 40px; position: relative; z-index: 2; }
+.chapter-header { text-align: center; max-width: 760px; margin: 0 auto 38px; position: relative; z-index: 2; }
 .chapter-kicker {
   font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
   color: var(--gold-mid); font-weight: 600; margin-bottom: 12px; display: block;
@@ -242,7 +242,7 @@ body.locked { overflow: hidden; height: 100vh; }
 }
 .chapter-nav-row {
   display: flex; align-items: center; justify-content: center; gap: 14px;
-  margin-top: 38px; position: relative; z-index: 2; flex-wrap: wrap;
+  margin-top: 34px; position: relative; z-index: 2; flex-wrap: wrap;
 }
 
 /* =========================================================
@@ -292,41 +292,35 @@ body.locked { overflow: hidden; height: 100vh; }
 @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
 /* =========================================================
-   PAGE 02 — THE GRAND 2027 REVEAL (MORPHING PARTICLE CANVAS)
+   PAGE 02 — THE GRAND 2027 REVEAL (FAST INTERACTIVE SCATTER CANVAS)
    ========================================================= */
 #page-reveal { background: radial-gradient(ellipse at center, #110d05 0%, #030304 75%); padding-left: 16px; padding-right: 16px; }
 .reveal-stage {
-  position: relative; width: 100%; max-width: 1080px; height: clamp(360px, 56vh, 520px);
+  position: relative; width: 100%; max-width: 1120px; height: clamp(390px, 60vh, 560px);
   border-radius: 22px; border: 1px solid var(--border-gold);
   background: radial-gradient(ellipse at center, #0e0b05 0%, #020203 100%);
   overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.85), inset 0 0 60px rgba(212,175,55,0.06);
 }
 #reveal-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
-.reveal-hud {
-  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
-  margin-top: 22px; position: relative; z-index: 2;
+.reveal-caption {
+  margin-top: 16px; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(245,215,127,0.68); text-align: center;
 }
-.chip-btn {
-  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-gold);
-  background: rgba(16,13,8,0.85); color: var(--muted); font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease;
-}
-.chip-btn.active, .chip-btn:hover { color: var(--gold-bright); border-color: var(--gold-light); background: rgba(212,175,55,0.16); }
 
 /* =========================================================
    PAGE 03 — UNIVERSAL WISH (SCRATCH-TO-REVEAL CARD + SAVE PNG)
    ========================================================= */
 #page-wish { background: radial-gradient(ellipse at 50% 35%, rgba(180,140,40,0.1) 0%, #040304 68%); }
 .scratch-wrap {
-  position: relative; width: 100%; max-width: 580px; min-height: 370px;
+  position: relative; width: 100%; max-width: 600px; min-height: 380px;
   border-radius: 24px; border: 1px solid var(--border-gold-strong);
   background: linear-gradient(155deg, #161108 0%, #090705 55%, #151007 100%);
   box-shadow: 0 28px 80px rgba(0,0,0,0.85), 0 0 50px rgba(212,175,55,0.12);
   overflow: hidden; user-select: none;
 }
 .scratch-under {
-  position: relative; z-index: 1; padding: 40px 32px; text-align: center;
-  min-height: 370px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; z-index: 1; padding: 42px 34px; text-align: center;
+  min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .scratch-under::before {
   content: ''; position: absolute; inset: 12px; border: 1px solid rgba(212,175,55,0.28);
@@ -339,7 +333,7 @@ body.locked { overflow: hidden; height: 100vh; }
 .wish-card-title { font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 1.9rem); margin-bottom: 16px; }
 .wish-card-body {
   font-family: var(--font-serif); font-size: clamp(1.18rem, 2.3vw, 1.48rem);
-  color: var(--ivory); line-height: 1.6; max-width: 480px; margin-bottom: 20px; font-style: italic;
+  color: var(--ivory); line-height: 1.62; max-width: 500px; margin-bottom: 20px; font-style: italic;
 }
 .wish-vibe-badge {
   display: inline-block; padding: 6px 16px; border-radius: 999px;
@@ -360,7 +354,7 @@ body.locked { overflow: hidden; height: 100vh; }
    ========================================================= */
 #page-letter { background: radial-gradient(ellipse at 50% 40%, #140f07 0%, #030304 72%); }
 .envelope-stage {
-  position: relative; width: 100%; max-width: 680px; min-height: 440px;
+  position: relative; width: 100%; max-width: 720px; min-height: 440px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .envelope-box {
@@ -395,7 +389,7 @@ body.locked { overflow: hidden; height: 100vh; }
 }
 
 .letter-paper {
-  display: none; width: 100%; max-width: 660px; padding: 44px 38px;
+  display: none; width: 100%; max-width: 700px; padding: 44px 38px;
   border-radius: 18px; border: 1px solid var(--border-gold-strong);
   background: linear-gradient(165deg, #171209 0%, #0b0805 60%, #140f08 100%);
   box-shadow: 0 30px 90px rgba(0,0,0,0.9), inset 0 0 40px rgba(212,175,55,0.06);
@@ -410,15 +404,16 @@ body.locked { overflow: hidden; height: 100vh; }
 .letter-top-meta {
   display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;
   font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-mid);
+  gap: 10px; flex-wrap: wrap;
 }
-.letter-salutation { font-family: var(--font-display); font-size: 1.4rem; color: var(--gold-bright); margin-bottom: 16px; }
+.letter-salutation { font-family: var(--font-display); font-size: 1.38rem; color: var(--gold-bright); margin-bottom: 16px; }
 .letter-body {
-  font-family: var(--font-serif); font-size: clamp(1.15rem, 2.1vw, 1.38rem);
-  color: var(--ivory); line-height: 1.85; white-space: pre-line; min-height: 170px;
+  font-family: var(--font-serif); font-size: clamp(1.12rem, 2vw, 1.34rem);
+  color: var(--ivory); line-height: 1.82; white-space: pre-line; min-height: 180px;
 }
 .letter-signoff {
-  margin-top: 24px; text-align: right; font-family: var(--font-serif);
-  font-style: italic; font-size: 1.22rem; color: var(--gold-light);
+  margin-top: 26px; text-align: right; font-family: var(--font-serif);
+  font-style: italic; font-size: 1.2rem; color: var(--gold-light); white-space: pre-line; line-height: 1.5;
 }
 .letter-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 
@@ -461,9 +456,7 @@ body.locked { overflow: hidden; height: 100vh; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   box-shadow: 0 26px 75px rgba(0,0,0,0.85), 0 0 40px rgba(212,175,55,0.12);
 }
-.fortune-front {
-  background: radial-gradient(circle at 50% 35%, #231a0b 0%, #0b0805 70%);
-}
+.fortune-front { background: radial-gradient(circle at 50% 35%, #231a0b 0%, #0b0805 70%); }
 .fortune-front::before, .fortune-back::before {
   content: ''; position: absolute; inset: 12px; border: 1px solid rgba(212,175,55,0.3);
   border-radius: 14px; pointer-events: none;
@@ -486,39 +479,7 @@ body.locked { overflow: hidden; height: 100vh; }
 .fortune-blessing { font-family: var(--font-serif); font-size: 1.25rem; font-style: italic; color: var(--ivory); line-height: 1.65; }
 
 /* =========================================================
-   PAGE 07 — MUSIC & ATMOSPHERE (SG1–SG4)
-   ========================================================= */
-#page-music { background: radial-gradient(ellipse at 50% 50%, #130e06 0%, #030304 72%); }
-.music-console {
-  width: 100%; max-width: 780px; border-radius: 24px; border: 1px solid var(--border-gold);
-  background: rgba(12, 10, 6, 0.88); padding: 34px 28px;
-  box-shadow: 0 26px 80px rgba(0,0,0,0.85);
-}
-.song-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 26px; }
-.song-card {
-  padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border-gold);
-  background: rgba(18, 14, 9, 0.8); cursor: pointer; text-align: left;
-  transition: all 0.25s ease; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-}
-.song-card:hover, .song-card.active {
-  border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.14);
-  box-shadow: 0 0 24px rgba(212,175,55,0.16);
-}
-.song-code { font-family: var(--font-display); font-size: 0.78rem; color: var(--gold-mid); letter-spacing: 0.18em; }
-.song-name { font-family: var(--font-display); font-size: 1.02rem; color: var(--ivory); margin: 3px 0; }
-.song-mood { font-size: 0.76rem; color: var(--muted); }
-.song-play-dot {
-  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-gold-strong);
-  display: grid; place-items: center; color: var(--gold-bright); flex-shrink: 0; font-size: 0.85rem;
-}
-#wave-canvas { width: 100%; height: 90px; border-radius: 12px; background: rgba(5,4,3,0.8); border: 1px solid rgba(212,175,55,0.16); display: block; margin-bottom: 22px; }
-.audio-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.vol-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--muted); }
-.vol-wrap input[type="range"] { accent-color: var(--gold-mid); width: 130px; cursor: pointer; }
-.audio-source-note { font-size: 0.72rem; color: var(--muted); margin-top: 14px; text-align: center; }
-
-/* =========================================================
-   PAGE 08 — THE GRAND FINALE (300K THREE.JS PARTICLE SCULPTURE)
+   PAGE 07 — THE GRAND FINALE (ULTRA-REALISTIC PARTICLE SCULPTURE)
    ========================================================= */
 #page-finale {
   padding: 0; min-height: 100vh; height: 100vh; background: #000000;
@@ -537,7 +498,7 @@ body.locked { overflow: hidden; height: 100vh; }
   filter: blur(26px);
 }
 .finale-top-hud {
-  position: absolute; top: 80px; left: 50%; transform: translateX(-50%); z-index: 6;
+  position: absolute; top: 82px; left: 50%; transform: translateX(-50%); z-index: 6;
   text-align: center; width: min(860px, 92vw); pointer-events: none;
 }
 .finale-heading {
@@ -545,7 +506,7 @@ body.locked { overflow: hidden; height: 100vh; }
   letter-spacing: 0.14em; margin-bottom: 6px; text-shadow: 0 0 30px rgba(212,175,55,0.4);
 }
 .finale-sub { font-family: var(--font-serif); font-size: clamp(1rem, 1.8vw, 1.3rem); color: var(--ivory); font-style: italic; }
-.finale-sub2 { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-mid); margin-top: 4px; }
+.finale-sub2 { font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-mid); margin-top: 5px; }
 
 .finale-bottom-dock {
   position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 6;
@@ -588,22 +549,12 @@ body.locked { overflow: hidden; height: 100vh; }
 #orb-popup.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
 
 /* =========================================================
-   PAGE 09 (LAST PAGE) — SEND A WHATSAPP 2027 WISH
+   PAGE 08 (LAST PAGE) — SEND A WHATSAPP 2027 WISH
    ========================================================= */
 #page-whatsapp {
   background: radial-gradient(ellipse at 50% 25%, rgba(212,175,55,0.11) 0%, #050404 65%, #020202 100%);
-  padding-bottom: 100px;
+  padding-bottom: 90px;
 }
-.privacy-banner {
-  max-width: 1120px; width: 100%; margin: 0 auto 28px;
-  padding: 16px 22px; border-radius: 16px;
-  background: rgba(212, 175, 55, 0.08); border: 1px solid var(--border-gold-strong);
-  display: flex; align-items: flex-start; gap: 14px; text-align: left;
-}
-.privacy-icon { font-size: 1.35rem; line-height: 1.2; flex-shrink: 0; }
-.privacy-text { font-size: 0.82rem; color: var(--ivory); line-height: 1.6; }
-.privacy-text strong { color: var(--gold-bright); letter-spacing: 0.04em; }
-
 .wa-grid {
   max-width: 1120px; width: 100%; display: grid; grid-template-columns: 1fr 1.05fr;
   gap: 28px; align-items: start;
@@ -658,16 +609,16 @@ body.locked { overflow: hidden; height: 100vh; }
   padding: 26px 22px; border-radius: 16px; border: 1px solid var(--border-gold-strong);
   background: linear-gradient(165deg, #161108 0%, #0a0805 100%);
   font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.72;
-  color: var(--ivory); max-height: 290px; overflow-y: auto; white-space: pre-line;
+  color: var(--ivory); max-height: 310px; overflow-y: auto; white-space: pre-line;
 }
 .mini-song-preview {
-  padding: 26px 22px; border-radius: 16px; border: 1px solid var(--border-gold);
+  padding: 28px 22px; border-radius: 16px; border: 1px solid var(--border-gold);
   background: rgba(8, 7, 5, 0.9); text-align: center;
 }
 .wa-msg-box {
   padding: 18px; border-radius: 14px; border: 1px solid rgba(37, 211, 102, 0.35);
   background: rgba(11, 22, 16, 0.72); font-size: 0.86rem; line-height: 1.65;
-  color: #e8f5ee; white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow-y: auto;
+  color: #e8f5ee; white-space: pre-wrap; word-break: break-word; max-height: 250px; overflow-y: auto;
 }
 .wa-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .btn-whatsapp {
@@ -680,8 +631,19 @@ body.locked { overflow: hidden; height: 100vh; }
 }
 .btn-whatsapp:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
+/* Privacy & Static Notice at the Bottom */
+.privacy-banner {
+  max-width: 1120px; width: 100%; margin: 36px auto 0;
+  padding: 18px 22px; border-radius: 16px;
+  background: rgba(212, 175, 55, 0.07); border: 1px solid var(--border-gold);
+  display: flex; align-items: flex-start; gap: 14px; text-align: left;
+}
+.privacy-icon { font-size: 1.3rem; line-height: 1.2; flex-shrink: 0; }
+.privacy-text { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+.privacy-text strong { color: var(--gold-light); letter-spacing: 0.03em; }
+
 footer.site-footer {
-  text-align: center; padding: 34px 20px; background: #020202;
+  text-align: center; padding: 32px 20px; background: #020202;
   border-top: 1px solid rgba(212,175,55,0.14); font-size: 0.76rem; color: var(--muted);
 }
 
@@ -699,7 +661,6 @@ footer.site-footer {
   .brand-name { font-size: 0.82rem; letter-spacing: 0.12em; }
   .chapter { padding: 88px 16px 68px; }
   .gate-timer { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .song-grid { grid-template-columns: 1fr; }
   .field-two { grid-template-columns: 1fr; }
   .letter-paper { padding: 30px 20px; }
   .scratch-under { padding: 30px 20px; }
@@ -736,7 +697,7 @@ footer.site-footer {
 <!-- Scroll Progress -->
 <div id="scroll-progress"></div>
 
-<!-- Navigation -->
+<!-- Navigation (Music Panel Hidden, Clean Top Bar Music Toggle Retained) -->
 <nav id="top-nav">
   <a href="#page-welcome" class="brand">
     <div class="brand-orb">27</div>
@@ -749,7 +710,6 @@ footer.site-footer {
     <li><a href="#page-letter">Letter</a></li>
     <li><a href="#page-toast">Toast</a></li>
     <li><a href="#page-fortune">Fortune</a></li>
-    <li><a href="#page-music">Music</a></li>
     <li><a href="#page-finale">Finale</a></li>
     <li><a href="#page-whatsapp">Send Wish</a></li>
   </ul>
@@ -768,9 +728,8 @@ footer.site-footer {
   <a href="#page-letter">04 • Wax-Sealed Letter</a>
   <a href="#page-toast">05 • Golden Toast</a>
   <a href="#page-fortune">06 • 2027 Fortune</a>
-  <a href="#page-music">07 • Music &amp; Atmosphere</a>
-  <a href="#page-finale">08 • 300K Grand Finale</a>
-  <a href="#page-whatsapp">09 • Send WhatsApp Wish</a>
+  <a href="#page-finale">07 • Grand Finale</a>
+  <a href="#page-whatsapp">08 • Send WhatsApp Wish</a>
 </div>
 
 <!-- Side Section Indicators -->
@@ -803,46 +762,39 @@ footer.site-footer {
 </section>
 
 <!-- =========================================================
-     PAGE 02 — THE GRAND 2027 REVEAL
+     PAGE 02 — THE GRAND 2027 REVEAL (FAST INTERACTIVE SCATTER, NO BUTTONS BELOW)
      ========================================================= -->
 <section class="chapter" id="page-reveal" data-label="2027 Reveal">
   <div class="chapter-header">
-    <span class="chapter-kicker">Chapter 02 • Living Gold Particles</span>
+    <span class="chapter-kicker">Chapter 02 • Living Stardust</span>
     <h2 class="chapter-title gold-text">The Grand 2027 Reveal</h2>
-    <p class="chapter-sub">Move your pointer to sculpt the golden particles, click for radiant bursts, and watch 2027 transform fluidly through Star, Heart, and Lotus.</p>
+    <p class="chapter-sub">Glide your pointer across the sky to scatter stardust, or tap anywhere for an explosive burst into the next glowing shape.</p>
   </div>
   <div class="reveal-stage">
     <canvas id="reveal-canvas"></canvas>
   </div>
-  <div class="reveal-hud">
-    <button class="chip-btn active" data-shape="0">2027</button>
-    <button class="chip-btn" data-shape="1">★ Star</button>
-    <button class="chip-btn" data-shape="2">♥ Heart</button>
-    <button class="chip-btn" data-shape="3">❀ Flower</button>
-    <button class="chip-btn" id="toggle-cursor-mode">Mode: Attract</button>
-    <button class="chip-btn active" id="toggle-auto-morph">Auto Morph: On</button>
-  </div>
+  <div class="reveal-caption">Move to scatter • Tap to explode &amp; morph</div>
   <div class="chapter-nav-row">
-    <a href="#page-wish" class="btn-outline btn-sm">Next: Universal Scratch Wish ↓</a>
+    <a href="#page-wish" class="btn-outline btn-sm">Next: Scratch Wish Card ↓</a>
   </div>
 </section>
 
 <!-- =========================================================
      PAGE 03 — UNIVERSAL WISH (SCRATCH-TO-REVEAL CARD + SAVE PNG)
      ========================================================= -->
-<section class="chapter" id="page-wish" data-label="Universal Wish">
+<section class="chapter" id="page-wish" data-label="Wish Card">
   <div class="chapter-header">
-    <span class="chapter-kicker">Chapter 03 • Universal Scratch-to-Reveal</span>
+    <span class="chapter-kicker">Chapter 03 • Scratch-to-Reveal</span>
     <h2 class="chapter-title gold-text">Your Golden 2027 Wish Card</h2>
     <p class="chapter-sub">Scratch away the brushed gold foil below to uncover your personal 2027 blessing, then save it as a keepsake image.</p>
   </div>
 
   <div class="scratch-wrap" id="scratch-wrap">
     <div class="scratch-under">
-      <div class="wish-code-pill" id="wish-code-pill">WISH W1 • UNIVERSAL</div>
-      <h3 class="wish-card-title gold-text" id="wish-card-title">Golden Prosperity</h3>
+      <div class="wish-code-pill" id="wish-code-pill">UNIVERSAL</div>
+      <h3 class="wish-card-title gold-text" id="wish-card-title">A Fresh Beginning ✨</h3>
       <p class="wish-card-body" id="wish-card-body"></p>
-      <div class="wish-vibe-badge" id="wish-vibe-badge">2027 Vibe: Radiance</div>
+      <div class="wish-vibe-badge" id="wish-vibe-badge">2027 Blessing</div>
     </div>
     <canvas id="scratch-canvas"></canvas>
     <canvas id="scratch-spark-canvas"></canvas>
@@ -865,7 +817,7 @@ footer.site-footer {
   <div class="chapter-header">
     <span class="chapter-kicker">Chapter 04 • A Message From The Heart</span>
     <h2 class="chapter-title gold-text">Your Wax-Sealed 2027 Letter</h2>
-    <p class="chapter-sub">Tap the royal 2027 wax seal to unseal your private New Year letter and save it as a high-resolution keepsake PNG.</p>
+    <p class="chapter-sub">Tap the royal 2027 wax seal to unseal your personal New Year letter and save it as a keepsake image.</p>
   </div>
 
   <div class="envelope-stage">
@@ -879,12 +831,12 @@ footer.site-footer {
 
     <article class="letter-paper" id="letter-paper">
       <div class="letter-top-meta">
-        <span id="letter-code-label">LETTER L1 • ROYAL EDITION</span>
+        <span id="letter-code-label">A BEAUTIFUL NEW BEGINNING</span>
         <span>JANUARY 1, 2027</span>
       </div>
       <div class="letter-salutation" id="letter-salutation">Dear Friend,</div>
       <div class="letter-body" id="letter-body"></div>
-      <div class="letter-signoff" id="letter-signoff">— With Warmest Wishes for 2027</div>
+      <div class="letter-signoff" id="letter-signoff"></div>
       <div class="letter-actions">
         <button class="btn-gold btn-sm" id="save-letter-png" type="button">Save Letter as PNG ⬇</button>
         <button class="btn-outline btn-sm" id="copy-letter-btn" type="button">Copy Letter</button>
@@ -958,41 +910,12 @@ footer.site-footer {
   </div>
   <div class="chapter-nav-row">
     <button class="btn-outline btn-sm" id="new-fortune-btn" type="button">Draw Another Fortune ✦</button>
-    <a href="#page-music" class="btn-outline btn-sm">Next: Music &amp; Atmosphere ↓</a>
+    <a href="#page-finale" class="btn-gold btn-sm">Enter Grand Finale ✨</a>
   </div>
 </section>
 
 <!-- =========================================================
-     PAGE 07 — MUSIC & ATMOSPHERE (SG1–SG4)
-     ========================================================= -->
-<section class="chapter" id="page-music" data-label="Music">
-  <div class="chapter-header">
-    <span class="chapter-kicker">Chapter 07 • Curated Soundscapes</span>
-    <h2 class="chapter-title gold-text">Music &amp; Atmosphere</h2>
-    <p class="chapter-sub">Choose from 4 signature soundtracks (SG1–SG4). Plays your custom MP3 files from <code>assets/</code> automatically, with a built-in luxury synthesizer fallback.</p>
-  </div>
-  <div class="music-console">
-    <div class="song-grid" id="song-grid"></div>
-    <canvas id="wave-canvas"></canvas>
-    <div class="audio-bar">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn-gold btn-sm" id="audio-play-btn" type="button">▶ Play Soundtrack</button>
-        <button class="btn-outline btn-sm" id="audio-mute-btn" type="button">Mute</button>
-      </div>
-      <div class="vol-wrap">
-        <span>Volume</span>
-        <input type="range" id="audio-vol" min="0" max="1" step="0.02" value="0.65" />
-      </div>
-    </div>
-    <div class="audio-source-note" id="audio-source-note">Active Track: SG1 — Golden Overture • Ready</div>
-  </div>
-  <div class="chapter-nav-row">
-    <a href="#page-finale" class="btn-gold btn-sm">Enter 300K Grand Finale ✨</a>
-  </div>
-</section>
-
-<!-- =========================================================
-     PAGE 08 — THE GRAND FINALE (300K THREE.JS PARTICLE SCULPTURE)
+     PAGE 07 — THE GRAND FINALE (CLEAN LUXURY HUD, 300K UNDER THE HOOD)
      ========================================================= -->
 <section class="chapter" id="page-finale" data-label="Grand Finale">
   <canvas id="finale-webgl"></canvas>
@@ -1003,7 +926,7 @@ footer.site-footer {
   <div class="finale-top-hud">
     <h2 class="finale-heading gold-shimmer" id="finale-heading">HAPPY NEW YEAR 2027</h2>
     <div class="finale-sub">Wishing you a joyful and prosperous New Year 2027!</div>
-    <div class="finale-sub2">May this year be your most beautiful chapter yet • 300K GPU Particles</div>
+    <div class="finale-sub2">May this year be your most beautiful chapter yet</div>
   </div>
 
   <!-- Interactive Floating Wish Orbs -->
@@ -1018,32 +941,24 @@ footer.site-footer {
     <button class="btn-outline btn-sm" id="close-orb-popup" type="button">Release Back to Sky ✨</button>
   </div>
 
-  <div class="finale-hint">Tap sky for fireworks • Hold 0.8s for 5-Shell Mega-Barrage • Move cursor to swirl 300K particles</div>
+  <div class="finale-hint">Tap sky for fireworks • Hold for a grand barrage • Glide cursor to swirl stardust</div>
 
   <div class="finale-bottom-dock">
     <button class="finale-pill" id="finale-replay-btn" type="button">↺ Replay 2026 → 2027</button>
-    <button class="finale-pill" id="finale-barrage-btn" type="button">🎆 Launch Barrage</button>
-    <a href="#page-whatsapp" class="finale-pill" style="border-color:#4ae082;color:#b8ffd2;">💬 Send WhatsApp Wish ↓</a>
+    <button class="finale-pill" id="finale-barrage-btn" type="button">🎆 Launch Fireworks</button>
+    <a href="#page-whatsapp" class="finale-pill" style="border-color:#4ae082;color:#b8ffd2;">💬 Send Your Own Wish ↓</a>
     <a href="#page-welcome" class="finale-pill">↑ Return to Start</a>
   </div>
 </section>
 
 <!-- =========================================================
-     PAGE 09 (LAST PAGE) — SEND A WHATSAPP 2027 WISH
+     PAGE 08 (LAST PAGE) — SEND A WHATSAPP 2027 WISH
      ========================================================= -->
-<section class="chapter" id="page-whatsapp" data-label="Send WhatsApp Wish">
+<section class="chapter" id="page-whatsapp" data-label="Send Wish">
   <div class="chapter-header">
     <span class="chapter-kicker">Final Chapter • Personalize &amp; Share</span>
     <h2 class="chapter-title gold-text">Send a WhatsApp 2027 Wish</h2>
-    <p class="chapter-sub">Pick a Scratch-Card Wish (W1–W20), a Wax-Sealed Letter (L1–L20), and a Song (SG1–SG4). Preview everything live and send a plain-text WhatsApp greeting with your clean personalized website link.</p>
-  </div>
-
-  <!-- Privacy & Static Notice Warning -->
-  <div class="privacy-banner" role="note">
-    <div class="privacy-icon">🛡️</div>
-    <div class="privacy-text">
-      <strong>Privacy &amp; Static Website Notice:</strong> This website does <strong>NOT</strong> store, save, or collect any kind of personal data, names, or mobile numbers on any server. All <strong>20 Wishes</strong>, <strong>20 Letters</strong>, and <strong>4 Songs</strong> are preloaded right inside this website. Customizing below simply creates a clean link with short codes (e.g. <code>?to=Name&amp;w=W5&amp;l=L12&amp;s=SG2</code>) so your friends and family can easily enjoy their personalized celebration and create their own link too!
-    </div>
+    <p class="chapter-sub">Choose who you are sharing with, pick a Scratch-Card Wish, a Wax-Sealed Letter, and a Song — preview everything live and send your personalized celebration link.</p>
   </div>
 
   <div class="wa-grid">
@@ -1051,14 +966,24 @@ footer.site-footer {
     <div class="wa-panel">
       <div class="wa-panel-title">
         <span>1. Customize Your 2027 Gift</span>
-        <span style="font-size:0.7rem;color:var(--muted);letter-spacing:0.12em;">ZERO DATA STORED</span>
+      </div>
+
+      <div class="field-row">
+        <label for="wa-rel">Who Are You Sharing With?</label>
+        <select class="field-select" id="wa-rel">
+          <option value="universal">✨ Universal — Everyone (Relatives, Colleagues, Teachers)</option>
+          <option value="friend">🥳 Friend — Buddy, Classmate, Colleague</option>
+          <option value="bestfriend">💛 Best Friend — Your Closest Person</option>
+          <option value="partner">❤️ Partner — Someone Special</option>
+        </select>
+        <div class="field-hint">Sets the particle color theme, letter closing signature &amp; matching picks.</div>
       </div>
 
       <div class="field-two">
         <div class="field-row">
           <label for="wa-to">Recipient Name</label>
           <input class="field-input" id="wa-to" type="text" placeholder="e.g., Pranav" maxlength="40" />
-          <div class="field-hint">Shown on Page 1: “Happy New Year, [Name]”</div>
+          <div class="field-hint">Opening page greets: “Happy New Year, [Name]”</div>
         </div>
         <div class="field-row">
           <label for="wa-phone">WhatsApp Mobile No.</label>
@@ -1070,21 +995,21 @@ footer.site-footer {
       <div class="field-row">
         <label for="wa-from">Your Name (Optional)</label>
         <input class="field-input" id="wa-from" type="text" placeholder="e.g., Your Name" maxlength="40" />
+        <div class="field-hint">Signed at the bottom of the letter &amp; greeting</div>
       </div>
 
       <div class="field-row">
-        <label for="wa-wish">Select Scratch-Card Wish (W1–W20)</label>
+        <label for="wa-wish">Select Scratch-Card Wish (20 Wishes)</label>
         <select class="field-select" id="wa-wish"></select>
-        <div class="field-hint">This selected wish also appears in your WhatsApp plain-text message!</div>
       </div>
 
       <div class="field-row">
-        <label for="wa-letter">Select Wax-Sealed Letter (L1–L20)</label>
+        <label for="wa-letter">Select Wax-Sealed Letter (20 Letters)</label>
         <select class="field-select" id="wa-letter"></select>
       </div>
 
       <div class="field-row">
-        <label for="wa-song">Select Website Song (SG1–SG4)</label>
+        <label for="wa-song">Select Celebration Song (SG1–SG4)</label>
         <select class="field-select" id="wa-song"></select>
       </div>
 
@@ -1092,15 +1017,14 @@ footer.site-footer {
         <a class="btn-whatsapp" id="wa-send-btn" href="#" target="_blank" rel="noopener">💬 Send on WhatsApp</a>
         <button class="btn-gold btn-sm" id="wa-copy-all" type="button">Copy Message + Link</button>
         <button class="btn-outline btn-sm" id="wa-copy-link" type="button">Copy Link Only</button>
-        <a class="btn-outline btn-sm" id="wa-open-preview" href="#" target="_blank" rel="noopener">Test Custom Link ↗</a>
+        <a class="btn-outline btn-sm" id="wa-open-preview" href="#" target="_blank" rel="noopener">Test Link ↗</a>
       </div>
     </div>
 
-    <!-- Right: Live Preview Studio for ALL (Wish Card, Letter, Song, WhatsApp Text) -->
+    <!-- Right: Live Preview Studio for ALL (WhatsApp Text, Wish Card, Letter, Song) -->
     <div class="wa-panel">
       <div class="wa-panel-title">
         <span>2. Live Preview Studio</span>
-        <span style="font-size:0.7rem;color:var(--gold-mid);letter-spacing:0.12em;">WISH • LETTER • SONG • TEXT</span>
       </div>
 
       <div class="preview-tabs" id="preview-tabs">
@@ -1112,27 +1036,27 @@ footer.site-footer {
 
       <!-- Pane 1: WhatsApp Plain-Text + Link -->
       <div class="preview-pane active" id="pane-msg">
-        <div style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Exact Plain-Text WhatsApp Greeting + Custom Link</div>
+        <div style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Plain-Text WhatsApp Greeting + Your Custom Link</div>
         <div class="wa-msg-box" id="wa-msg-preview"></div>
         <div style="margin-top:12px;font-size:0.74rem;color:var(--muted);">
-          Short-Code Link: <span id="wa-link-preview" style="color:var(--gold-light);word-break:break-all;"></span>
+          Custom Link: <span id="wa-link-preview" style="color:var(--gold-light);word-break:break-all;"></span>
         </div>
       </div>
 
       <!-- Pane 2: Wish Card Preview -->
       <div class="preview-pane" id="pane-wish">
         <div class="mini-wish-preview">
-          <div class="wish-code-pill" id="pv-wish-code">W1 • UNIVERSAL</div>
+          <div class="wish-code-pill" id="pv-wish-cat">UNIVERSAL</div>
           <div style="font-size:0.78rem;color:var(--gold-mid);margin-bottom:6px;" id="pv-wish-for">For Everyone</div>
           <h4 class="gold-text" style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:12px;" id="pv-wish-title"></h4>
           <p style="font-family:var(--font-serif);font-size:1.18rem;font-style:italic;color:var(--ivory);line-height:1.6;margin-bottom:16px;" id="pv-wish-body"></p>
-          <div class="wish-vibe-badge" id="pv-wish-vibe"></div>
+          <div class="wish-vibe-badge" id="pv-wish-theme"></div>
         </div>
       </div>
 
       <!-- Pane 3: Letter Preview -->
       <div class="preview-pane" id="pane-letter">
-        <div style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:8px;" id="pv-letter-meta">L1 • Royal Edition</div>
+        <div style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:8px;" id="pv-letter-meta"></div>
         <div class="mini-letter-preview" id="pv-letter-body"></div>
       </div>
 
@@ -1141,68 +1065,308 @@ footer.site-footer {
         <div class="mini-song-preview">
           <div class="wish-code-pill" id="pv-song-code">SG1</div>
           <h4 class="gold-text" style="font-family:var(--font-display);font-size:1.4rem;margin:10px 0 6px;" id="pv-song-name"></h4>
-          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:20px;" id="pv-song-mood"></p>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:22px;" id="pv-song-mood"></p>
           <button class="btn-gold btn-sm" id="pv-song-play-btn" type="button">▶ Play Song Preview</button>
-          <div style="font-size:0.72rem;color:var(--muted);margin-top:14px;" id="pv-song-file">File path: assets/SG1.mp3 (auto-fallback enabled)</div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Privacy & Static Notice at the Bottom -->
+  <div class="privacy-banner" role="note">
+    <div class="privacy-icon">🛡️</div>
+    <div class="privacy-text">
+      <strong>Privacy &amp; Static Website Notice:</strong> This website does <strong>NOT</strong> store, save, or collect any kind of personal data, names, or mobile numbers on any server. All <strong>20 Wishes</strong>, <strong>20 Letters</strong>, and <strong>4 Songs</strong> are preloaded right inside this website. Customizing above simply creates a clean link with short codes (e.g. <code>?to=Name&amp;r=friend&amp;w=W6&amp;l=L6&amp;s=SG2</code>) so your friends and family can easily enjoy their personalized celebration and create their own link too!
     </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div style="font-family:var(--font-display);letter-spacing:0.18em;color:var(--gold-light);margin-bottom:6px;">THE GOLDEN MOMENT — 2027</div>
-  <div>100% Static Experience • Zero Personal Data Stored • Crafted for New Year 2027</div>
+  <div>Crafted for New Year 2027 • Wishing You Peace, Joy &amp; Golden Memories</div>
 </footer>
 
 <script>
 /* ============================================================================
-   1. PRELOADED DATA: 20 WISHES (W1–W20), 20 LETTERS (L1–L20), 4 SONGS (SG1–SG4)
+   1. RELATIONSHIP THEMES & CLOSINGS
+   ============================================================================ */
+const REL_CONFIG = {
+  universal: {
+    label: 'Universal',
+    themeLabel: 'Gold Stardust Theme',
+    closing: 'With warm wishes, always.',
+    roleSign: 'Warmly',
+    defaultWish: 'W1',
+    defaultLetter: 'L1',
+    palette: 'gold'
+  },
+  friend: {
+    label: 'Friend',
+    themeLabel: 'Festive Colorful Theme',
+    closing: 'Your crazy friend, always!',
+    roleSign: 'Your Friend',
+    defaultWish: 'W6',
+    defaultLetter: 'L6',
+    palette: 'colorful'
+  },
+  bestfriend: {
+    label: 'Best Friend',
+    themeLabel: 'Warm Golden Glow Theme',
+    closing: 'Grateful to have you in my life.',
+    roleSign: 'Your Best Friend',
+    defaultWish: 'W11',
+    defaultLetter: 'L11',
+    palette: 'warmgold'
+  },
+  partner: {
+    label: 'Partner',
+    themeLabel: 'Rose-Gold Stardust Theme',
+    closing: 'With all my love, always. ❤️',
+    roleSign: 'Your Partner',
+    defaultWish: 'W16',
+    defaultLetter: 'L16',
+    palette: 'rosegold'
+  }
+};
+
+/* ============================================================================
+   2. 20 USER-SPECIFIED WISHES (W1–W20) ACROSS 4 CATEGORIES
    ============================================================================ */
 const WISHES = [
-  { id:'W1',  cat:'Universal',    title:'Golden Prosperity',        vibe:'Abundance',    text:'Wishing you a dazzling 2027 overflowing with golden opportunities, peaceful mornings, and joyful victories.' },
-  { id:'W2',  cat:'Universal',    title:'New Horizons',             vibe:'Discovery',    text:'May 2027 open doors you never imagined and lead you to places where your heart feels completely alive.' },
-  { id:'W3',  cat:'Universal',    title:'Radiant Joy',              vibe:'Radiance',     text:'Here is to 365 days of bright laughter, gentle grace, and moments that turn into lifelong treasures in 2027.' },
-  { id:'W4',  cat:'Universal',    title:'Peace & Balance',          vibe:'Serenity',     text:'May every day of 2027 bring calm to your mind, warmth to your home, and quiet confidence to your steps.' },
-  { id:'W5',  cat:'Friendship',   title:'Unstoppable Friendship',   vibe:'Laughter',     text:'Cheers to another year of inside jokes, late-night talks, and unforgettable adventures together in 2027!' },
-  { id:'W6',  cat:'Friendship',   title:'Partner in Crime',         vibe:'Adventure',    text:'May 2027 bring us louder laughs, bigger wins, and memories we will still be smiling about decades from now.' },
-  { id:'W7',  cat:'Friendship',   title:'Golden Bond',              vibe:'Loyalty',      text:'Grateful to step into 2027 with a friend like you — may this year reward your kindness tenfold.' },
-  { id:'W8',  cat:'Family',       title:'Warmth of Home',           vibe:'Togetherness', text:'May 2027 bless our family with good health, endless laughter around the table, and love that grows stronger every day.' },
-  { id:'W9',  cat:'Family',       title:'Family Blessings',         vibe:'Harmony',      text:'Wishing you and everyone you hold dear a 2027 wrapped in protection, prosperity, and sweet togetherness.' },
-  { id:'W10', cat:'Family',       title:'Hearts United',            vibe:'Gratitude',    text:'No matter where 2027 takes us, may love, respect, and happiness always light the way back home.' },
-  { id:'W11', cat:'Special',      title:'My Favorite Chapter',      vibe:'Devotion',     text:'Every year is brighter with you in it — here is to making 2027 our most magical, love-filled chapter yet.' },
-  { id:'W12', cat:'Special',      title:'Starlight & You',          vibe:'Romance',      text:'In a sky full of 2027 fireworks, you are still my favorite sparkle. Wishing you endless happiness this year.' },
-  { id:'W13', cat:'Special',      title:'Forever & Always',         vibe:'Warmth',       text:'May 2027 hold gentle days, sweet surprises, and countless reasons for us to smile side by side.' },
-  { id:'W14', cat:'Success',      title:'Bold Breakthroughs',       vibe:'Triumph',      text:'May 2027 turn your hard work into landmark achievements, soaring growth, and proud milestones.' },
-  { id:'W15', cat:'Success',      title:'Rise & Shine',             vibe:'Momentum',     text:'Step into 2027 with fearless ambition — your next big breakthrough is closer than you think.' },
-  { id:'W16', cat:'Success',      title:'Mastery & Growth',         vibe:'Excellence',   text:'Wishing you sharp focus, inspiring collaborations, and rewarding success in every goal you chase in 2027.' },
-  { id:'W17', cat:'Gratitude',    title:'Grateful Heart',           vibe:'Grace',        text:'Thank you for being a bright light in my journey. May 2027 return every ounce of kindness you share with the world.' },
-  { id:'W18', cat:'Gratitude',    title:'Quiet Miracles',           vibe:'Hope',         text:'May 2027 surprise you with unexpected blessings, answered prayers, and gentle miracles along your path.' },
-  { id:'W19', cat:'Inspiration',  title:'Fearless Dreams',          vibe:'Courage',      text:'Leave every doubt in 2026 — 2027 is your blank golden canvas to build the life you truly deserve.' },
-  { id:'W20', cat:'Celebration',  title:'Grandest Year Yet',        vibe:'Celebration',  text:'Raise your glass to 2027! May your days sparkle with health, wealth, adventure, and pure joy.' }
+  // 1. Universal (W1–W5)
+  { id:'W1',  rel:'universal',  cat:'Universal',    title:'A Fresh Beginning ✨',
+    text:'May 2027 bring new opportunities, beautiful moments, endless happiness and countless reasons to smile. Wishing you a wonderful year ahead!' },
+  { id:'W2',  rel:'universal',  cat:'Universal',    title:'New Dreams, New Heights 🌟',
+    text:'May every new day bring you closer to your dreams. Leave behind the worries, welcome new possibilities and make 2027 unforgettable!' },
+  { id:'W3',  rel:'universal',  cat:'Universal',    title:'365 New Chances 🎆',
+    text:'A new year means 365 new chances to grow, shine and create beautiful memories. May every moment be worth remembering!' },
+  { id:'W4',  rel:'universal',  cat:'Universal',    title:'A Year Full of Blessings 💫',
+    text:'May your life be filled with peace, good health, success, love and happiness. Wishing you and your loved ones an amazing 2027!' },
+  { id:'W5',  rel:'universal',  cat:'Universal',    title:'Make It Count 🥂',
+    text:"Don't just count the days, make every day count. May 2027 be your year of courage, achievements and beautiful surprises!" },
+
+  // 2. Friends (W6–W10)
+  { id:'W6',  rel:'friend',     cat:'Friends',      title:'More Memories Together 😂',
+    text:"Another year, another chapter of crazy conversations, random plans and unforgettable memories. Let's make 2027 even crazier. Happy New Year, buddy!" },
+  { id:'W7',  rel:'friend',     cat:'Friends',      title:'Cheers to Friendship 🥳',
+    text:"May this year bring you success, happiness and everything you've been working for. Stay the same awesome person. Happy 2027!" },
+  { id:'W8',  rel:'friend',     cat:'Friends',      title:'Less Stress, More Fun 😎',
+    text:'May your problems be short-lived, your happiness be unlimited and your weekends be full of adventures. Have an epic 2027!' },
+  { id:'W9',  rel:'friend',     cat:'Friends',      title:'Keep Shining ✨',
+    text:'No matter where life takes us, I hope you keep growing, smiling and achieving great things. Wishing you an incredible New Year!' },
+  { id:'W10', rel:'friend',     cat:'Friends',      title:'New Year, Same Madness 🤣',
+    text:"Let's leave the old drama behind and create some legendary memories this year. Wishing you 12 months of fun and success!" },
+
+  // 3. Best Friends (W11–W15)
+  { id:'W11', rel:'bestfriend', cat:'Best Friends', title:'My Favourite Human ❤️',
+    text:"Some people make life better just by being part of it, and you're definitely one of them. Thank you for every laugh, every memory and every crazy moment. Here's to another amazing year together!" },
+  { id:'W12', rel:'bestfriend', cat:'Best Friends', title:'Through Every Chapter 🫂',
+    text:'Life changes, years pass and situations come and go, but I hope our friendship always stays this strong. May 2027 bring you everything your heart wishes for!' },
+  { id:'W13', rel:'bestfriend', cat:'Best Friends', title:'One of a Kind 🌟',
+    text:"You're not just a friend; you're one of those rare people who make ordinary days special. Never stop being you. Wishing you the happiest 2027!" },
+  { id:'W14', rel:'bestfriend', cat:'Best Friends', title:'Our Story Continues 🥂',
+    text:"From silly jokes to serious conversations, every memory with you is precious. Here's to more adventures, more laughter and a friendship that only gets stronger!" },
+  { id:'W15', rel:'bestfriend', cat:'Best Friends', title:'Always in My Corner 💛',
+    text:'Thank you for being there through the good days and the difficult ones. I genuinely wish you a year filled with peace, growth, love and everything you deserve!' },
+
+  // 4. Partner (W16–W20)
+  { id:'W16', rel:'partner',    cat:'Partner',      title:'Another Year With You ❤️',
+    text:'If I could choose one thing to carry into every new year, it would be you. May 2027 bring us more beautiful moments, deeper love and countless reasons to smile together.' },
+  { id:'W17', rel:'partner',    cat:'Partner',      title:'My Favourite Beginning 💕',
+    text:"Every year feels more beautiful knowing you're a part of my life. May this new chapter bring us closer and fill our hearts with happiness. Happy New Year, my love!" },
+  { id:'W18', rel:'partner',    cat:'Partner',      title:'365 Days of Love 🌹',
+    text:"I don't need a perfect year. I just want more moments with you, more laughter, more memories and more reasons to fall in love with you every day." },
+  { id:'W19', rel:'partner',    cat:'Partner',      title:'My Forever Wish ✨',
+    text:'As the calendar changes, one thing remains the same: you are someone incredibly special to me. May we keep creating a beautiful story together in 2027.' },
+  { id:'W20', rel:'partner',    cat:'Partner',      title:'You Make Life Beautiful 🥰',
+    text:"Among all the wonderful things a new year could bring, having you in my life is already one of my biggest blessings. Here's to us and all the beautiful days ahead!" }
 ];
 
+/* ============================================================================
+   3. 20 USER-SPECIFIED HEARTFELT LETTERS (L1–L20) ACROSS 4 CATEGORIES
+   ============================================================================ */
 const LETTERS = [
-  { id:'L1',  title:'The Classic Golden Blessing',    body:'Wishing you a joyful and prosperous New Year 2027!\n\nMay this year bring new opportunities, beautiful memories, meaningful achievements, and countless reasons to smile.\n\nMay your dreams grow bigger, your efforts bring success, and your days be filled with happiness. Here is to new beginnings and a wonderful year ahead.' },
-  { id:'L2',  title:'A Fresh Golden Chapter',         body:'As the clock welcomes 2027, take a deep breath and celebrate how far you have come.\n\nEvery challenge you overcame in 2026 has prepared you for the brilliance waiting ahead. May this fresh chapter unfold with clarity, grace, and unforgettable joy.' },
-  { id:'L3',  title:'To My Dearest Friend',           body:'Walking into 2027 knowing I have a friend like you makes every tomorrow brighter.\n\nThank you for the laughter, the honest conversations, and the memories that make life rich. May this year bring you everything your heart has been quietly hoping for.' },
-  { id:'L4',  title:'For Family & Home',              body:'May 2027 wrap our home in warmth, good health, and peaceful laughter.\n\nFamily is the greatest wealth we ever carry from one year to the next. Wishing you 365 days of togetherness, strength, and cherished celebrations.' },
-  { id:'L5',  title:'For Someone Truly Special',      body:'Out of all the moments 2026 gave me, the ones shared with you shine the brightest.\n\nAs 2027 begins, my wish is simple: may we keep creating memories that make time stand still, and may your smile never fade.' },
-  { id:'L6',  title:'Ambition & Career Triumph',      body:'2027 is your year to build boldly and rise higher.\n\nMay your ideas find the right rooms, your discipline bring extraordinary rewards, and your work inspire everyone around you. Wishing you unstoppable momentum and proud milestones.' },
-  { id:'L7',  title:'Peace in Every Season',          body:'In a fast-moving world, my wish for you in 2027 is deep, unshakeable peace.\n\nMay you find joy in slow mornings, strength in busy seasons, and gratitude in every small blessing that arrives along the way.' },
-  { id:'L8',  title:'A Note of Deep Gratitude',       body:'Before 2027 rushes ahead, I wanted to pause and say thank you.\n\nYour kindness, presence, and encouragement meant more than words can hold. May the new year pour that same warmth right back into your life.' },
-  { id:'L9',  title:'Courage to Begin Again',         body:'There is magic in a brand-new calendar — a quiet promise that anything can still blossom.\n\nStep into 2027 with courage in your stride and wonder in your eyes. The best days of your story are still ahead of you.' },
-  { id:'L10', title:'Health, Wealth & Happiness',     body:'Wishing you a 2027 balanced in every way that truly matters: vibrant health in your body, peace in your mind, abundance in your endeavors, and warmth in every relationship you treasure.' },
-  { id:'L11', title:'Laughter & Adventures',          body:'Here is to spontaneous trips, golden sunsets, and stories that start with "Remember in 2027 when..."\n\nMay this year be playful, bold, and packed with moments that leave you grinning from ear to ear.' },
-  { id:'L12', title:'To a Mentor & Guide',            body:'Thank you for sharing your wisdom, patience, and inspiration.\n\nAs 2027 begins, I wish you continued respect, joyful milestones, and the fulfillment of seeing the positive ripple you create in so many lives.' },
-  { id:'L13', title:'To a Wonderful Colleague',       body:'Working alongside you made the past year smoother and far more rewarding.\n\nWishing you a brilliant 2027 filled with exciting projects, well-earned recognition, and a wonderful balance of success and rest.' },
-  { id:'L14', title:'Dreams Into Reality',            body:'Write your boldest goals down for 2027 and trust your ability to bring them to life.\n\nEvery giant milestone begins with one steady step. May this be the year your longest-held dreams finally take flight.' },
-  { id:'L15', title:'Golden Light Ahead',             body:'Even the darkest nights give way to sunrise, and 2027 arrives like pure morning gold.\n\nMay every worry grow lighter, every hope grow stronger, and every path ahead glow with promise.' },
-  { id:'L16', title:'Cheers From Afar',               body:'Even if miles separate us tonight, you are right here in my thoughts as 2027 begins.\n\nSending you a warm hug across the distance and wishing you a year overflowing with good news and bright days.' },
-  { id:'L17', title:'Small Joys, Big Heart',          body:'May 2027 be rich with the little things that make life golden — good coffee, honest friends, proud moments, and quiet evenings where everything feels just right.' },
-  { id:'L18', title:'Resilience & Renewal',           body:'You have grown wiser, stronger, and more radiant than you realize.\n\nCarry that quiet power into 2027. May this year reward your patience with breakthroughs that surpass every expectation.' },
-  { id:'L19', title:'Celebration of You',             body:'This New Year, I hope you celebrate yourself just as much as you celebrate everyone else.\n\nYou deserve joy, rest, adventure, and love in full measure throughout all of 2027.' },
-  { id:'L20', title:'The Grand 2027 Promise',         body:'Welcome to 2027 — a year crafted for wonder, prosperity, and unforgettable golden moments.\n\nMay every month bring a new reason to be proud, a new memory to cherish, and a heart full of gratitude.' }
+  // 1. Universal (L1–L5)
+  { id:'L1',  rel:'universal',  cat:'Universal',    title:'A Beautiful New Beginning ✨',
+    body:`As we welcome 2027, I hope this new chapter brings you countless reasons to smile, opportunities to grow and moments that make life truly beautiful. May the struggles of the past become lessons, the dreams you've been holding become reality, and every new day bring something worth being grateful for.
+
+Life doesn't always go according to plan, but I hope this year surprises you in the best possible ways. May you find peace in difficult moments, strength when things get challenging and happiness in the simplest things.
+
+Wishing you and your loved ones a year filled with good health, prosperity, love and unforgettable memories.
+
+Happy New Year 2027! 🎆` },
+
+  { id:'L2',  rel:'universal',  cat:'Universal',    title:'Your Year to Shine 🌟',
+    body:`A new year is another opportunity to become the person you've always wanted to be. As 2027 begins, I hope you find the courage to chase your dreams, the patience to trust your journey and the confidence to believe in yourself even when things seem uncertain.
+
+Don't let yesterday's failures define tomorrow's possibilities. Every setback has something to teach, every challenge makes you stronger, and every small achievement deserves to be celebrated.
+
+May this year open doors you never imagined, bring people who genuinely value you and reward every bit of effort you put into your goals.
+
+Make 2027 a year you'll look back on with pride. Wishing you an extraordinary New Year! 🥂` },
+
+  { id:'L3',  rel:'universal',  cat:'Universal',    title:'365 New Opportunities 💫',
+    body:`Imagine having 365 fresh opportunities to make something beautiful out of life. That's what 2027 brings! A fresh beginning, a clean page and another chance to create memories, achieve goals and discover new reasons to be happy.
+
+I hope you don't spend this year worrying too much about what might go wrong. Instead, embrace new experiences, appreciate the people around you and take chances that bring you closer to the life you want.
+
+May your days be productive, your nights peaceful, your heart content and your future brighter than ever.
+
+Here's to new beginnings and beautiful possibilities. Happy New Year 2027! ❤️` },
+
+  { id:'L4',  rel:'universal',  cat:'Universal',    title:'Peace, Happiness & Success 🌸',
+    body:`Not every New Year wish needs to be about big achievements or extraordinary success. Sometimes, the most beautiful things in life are a peaceful mind, a healthy body, a loving family and people who make you feel appreciated.
+
+My wish for you in 2027 is that you experience all these little blessings in abundance. May you find happiness beyond material things, strength beyond difficult situations and peace even during uncertain times.
+
+May your family stay healthy, your efforts bring positive results and your heart always have something to smile about.
+
+Have a blessed, beautiful and wonderful 2027! 🌷` },
+
+  { id:'L5',  rel:'universal',  cat:'Universal',    title:'Make This Year Unforgettable 🎇',
+    body:`Another year has passed, bringing with it memories, lessons, experiences and moments that have shaped who we are today. Now, 2027 is here with a beautiful opportunity to start again and make the most of every moment.
+
+I hope this year gives you more reasons to laugh, more places to explore, more dreams to chase and more beautiful memories to collect. Don't wait for the perfect moment to enjoy life. Make ordinary days special and appreciate every little victory along the way.
+
+May this be the year you surprise yourself with how much you can achieve. Cheers to a memorable 2027! 🥳` },
+
+  // 2. Friends (L6–L10)
+  { id:'L6',  rel:'friend',     cat:'Friends',      title:'Another Year of Madness 😂',
+    body:`Hey buddy! Another year is here, and I hope you're ready for another round of adventures, random conversations, stupid jokes and unforgettable memories.
+
+Life gets busy, people get occupied with their own journeys, and sometimes we don't get to talk as much as we'd like. But that doesn't mean the good memories disappear.
+
+I genuinely hope 2027 brings you success in everything you're working towards, happiness in your everyday life and plenty of moments that make you laugh until your stomach hurts.
+
+Stay crazy, stay positive and never lose that amazing personality. Let's make this year legendary! Happy New Year, buddy! 🎉` },
+
+  { id:'L7',  rel:'friend',     cat:'Friends',      title:'More Adventures, More Memories 🌍',
+    body:`Some of the best moments in life aren't planned. They're the random trips, unexpected meetups, endless conversations and silly situations that somehow become unforgettable stories.
+
+I'm hoping 2027 gives us plenty of those moments. More adventures, more laughter, more celebrations and maybe a few stories that we'll still be laughing about years later.
+
+Beyond all the fun, I hope you achieve the things you've been working so hard for. May your career grow, your confidence increase and your happiness never run out.
+
+Here's to another year of friendship and good memories. Have an amazing 2027! 😎` },
+
+  { id:'L8',  rel:'friend',     cat:'Friends',      title:'Keep Winning, My Friend 🏆',
+    body:`I know everyone has their own battles, ambitions and dreams, and I hope 2027 becomes the year you start seeing the results of all your hard work.
+
+Never underestimate your potential. Even if progress feels slow, keep moving forward. You have so much more to achieve, so many opportunities waiting and so many experiences yet to come.
+
+I hope you find the right people, make the right decisions and create a future that makes you proud. And remember, don't forget to enjoy the journey while chasing success.
+
+Keep growing and keep winning. Happy New Year! 🚀` },
+
+  { id:'L9',  rel:'friend',     cat:'Friends',      title:'Same Friendship, New Chapter 🤝',
+    body:`A new year means another chapter in life, and I'm glad our paths crossed somewhere along the way.
+
+We might not always agree, we might sometimes get busy, and we might not talk every single day, but every friendship has its own beautiful place in life.
+
+I hope 2027 brings you happiness that lasts, success that motivates you and experiences that help you become an even better version of yourself.
+
+Keep smiling, keep exploring and keep being the person you are. Here's to a fresh chapter and many more memories ahead. Happy New Year 2027! 🥂` },
+
+  { id:'L10', rel:'friend',     cat:'Friends',      title:'No Boring Days in 2027 🤣',
+    body:`Dear partner in random plans and unnecessary discussions, I hope this year gives you everything you've been wishing for and maybe a few unexpected surprises too.
+
+May your problems become smaller, your bank balance become bigger, your holidays become longer and your daily life become a little less stressful.
+
+Let's not make this year only about responsibilities and work. Let's make time for fun, explore new places, try new things and collect memories worth sharing.
+
+Wishing you good vibes, great achievements and unlimited laughter. Happy New Year! Let's make 2027 count! 🔥` },
+
+  // 3. Best Friends (L11–L15)
+  { id:'L11', rel:'bestfriend', cat:'Best Friends', title:'More Than Just a Friend ❤️',
+    body:`Honestly, some people enter our lives and make an ordinary journey feel extraordinary. You're one of those people for me.
+
+Thank you for every laugh, every random conversation, every piece of advice and every moment when you made a difficult day feel a little easier. Sometimes, we don't realise how much someone's presence means until we look back at all the memories we've created.
+
+As 2027 begins, I genuinely wish you all the happiness in the world. I hope you achieve every dream you've been quietly working towards, find peace in everything you do and never feel alone when life gets difficult.
+
+No matter how much life changes, I hope we always find reasons to stay connected and create more beautiful memories. Happy New Year to one of my favourite people! 🫂` },
+
+  { id:'L12', rel:'bestfriend', cat:'Best Friends', title:'Through Every High and Low 🥹',
+    body:`Not every year is perfect, and not every day is easy. But having someone who understands you, listens to you and accepts you without pretending makes a huge difference.
+
+I'm grateful that life gave me a friendship like ours. Thank you for being part of the happy moments, the difficult phases, the stupid decisions and all the memories in between.
+
+For 2027, I wish you something beyond success and money. I wish you genuine happiness, a peaceful heart, good health and people who appreciate you for who you truly are.
+
+Whenever life feels heavy, remember that you have someone who genuinely wants to see you succeed and smile. Here's to our friendship, today and always. Happy New Year! 💛` },
+
+  { id:'L13', rel:'bestfriend', cat:'Best Friends', title:'A Rare Connection 🌟',
+    body:`In a world where people come and go, finding someone with whom you can be completely yourself is a blessing. Someone with whom silence isn't awkward, laughter comes naturally and even the smallest moments become special.
+
+That's what makes our friendship meaningful to me.
+
+I hope this year brings you closer to everything you've ever dreamed of. May you never have to question your worth, never lose your confidence and never settle for less than the happiness you deserve.
+
+Thank you for being one of those people who make life a little brighter just by being around. May 2027 be as amazing as you are! ✨` },
+
+  { id:'L14', rel:'bestfriend', cat:'Best Friends', title:"Distance Doesn't Change Everything 🌍",
+    body:`We may get busy with our own lives, our responsibilities and our different journeys. Maybe we won't always be together, and maybe some conversations will have to wait.
+
+But genuine friendships aren't measured by how frequently we meet or how many messages we exchange. They're measured by the understanding, trust and memories that remain even when life gets busy.
+
+I hope 2027 gives us more opportunities to meet, more stories to share and more moments that remind us why this friendship matters.
+
+Wherever life takes you, I hope it takes you somewhere beautiful. Always wishing the best for you. Happy New Year! ❤️` },
+
+  { id:'L15', rel:'bestfriend', cat:'Best Friends', title:'You Deserve the Best 🫶',
+    body:`I hope you enter 2027 knowing how valuable you are and how much potential you carry within yourself.
+
+I know there may be dreams you're still chasing, things you're still figuring out and challenges you don't always talk about. But I want you to know that I believe in you. You are capable of achieving so much more than you sometimes realise.
+
+May this year bring you the kind of happiness that doesn't depend on anyone else, the success that comes from your own efforts and the peace that you've always deserved.
+
+Thank you for being you. Never stop believing in yourself. Here's to your happiness and our friendship. Happy 2027! 💫` },
+
+  // 4. Partner (L16–L20)
+  { id:'L16', rel:'partner',    cat:'Partner',      title:'Another Year, Still You ❤️',
+    body:`As we step into another year, there's one thing I know for sure: having you in my life makes so many things more beautiful.
+
+I don't know exactly what 2027 has planned for us. There may be beautiful days, unexpected challenges, new experiences and moments we haven't even imagined yet. But one thing I hope for is that we continue to face life together, understanding each other a little better with every passing day.
+
+Thank you for being someone who brings warmth into my life and makes ordinary moments feel special. I hope this year brings you everything your heart has been wishing for.
+
+I don't need a perfect year. I just want more memories, more laughter and more beautiful moments with you. Happy New Year, my favourite person. I hope our story gets even more beautiful in 2027. ❤️` },
+
+  { id:'L17', rel:'partner',    cat:'Partner',      title:'My Favourite Part of Every Day 🌹',
+    body:`Sometimes, the best part of life isn't a big achievement or a special occasion. It's having someone who makes you smile for no particular reason, someone whose messages can change your mood and whose presence makes everything feel a little better.
+
+For me, you are that special person.
+
+As 2027 begins, I wish you endless happiness, success in your dreams, peace in your heart and beautiful surprises along the way. I hope we continue learning, growing, laughing and creating moments that become our favourite memories.
+
+Thank you for being a beautiful part of my world. Happy New Year, sweetheart. Here's to another chapter of us. 💕` },
+
+  { id:'L18', rel:'partner',    cat:'Partner',      title:'A Thousand Little Moments 💗',
+    body:`When I think about what makes life special, I don't just think about grand celebrations or extraordinary moments. I think about the little things: the conversations that go on for hours, the random smiles, the silly arguments, the unexpected laughter and the comfort of knowing someone is there.
+
+Those little moments are what make a connection truly meaningful.
+
+My wish for us in 2027 is to collect a thousand more of them. To understand each other better, appreciate the small things and never take the beautiful moments for granted.
+
+May your dreams come true and may our journey continue to be filled with warmth, trust and happiness. Happy New Year to the person who makes my world brighter! 🥰` },
+
+  { id:'L19', rel:'partner',    cat:'Partner',      title:'Through Every Tomorrow 💍',
+    body:`A new year is a reminder that time keeps moving, new chapters keep beginning and life keeps giving us opportunities to create something meaningful.
+
+I hope we never stop choosing kindness, patience and understanding in our journey together. There will be days when everything feels perfect and days when things require a little more effort. But I believe the beauty of a meaningful connection lies in growing together through both.
+
+I wish you a year full of personal achievements, good health, confidence and happiness. And I hope we continue building something that makes both of us smile when we look back.
+
+No matter what tomorrow brings, I hope it brings us more reasons to be grateful for each other. Happy New Year, my love. Here's to every tomorrow! ❤️` },
+
+  { id:'L20', rel:'partner',    cat:'Partner',      title:'If I Could Make One Wish ✨',
+    body:`If I could make one special wish for this New Year, it wouldn't be for expensive gifts, a perfect life or a world without challenges.
+
+It would be to see you genuinely happy. To see your dreams becoming reality, your worries slowly fading away and your smile staying as bright as ever.
+
+I wish you strength on difficult days, confidence when you doubt yourself and endless reasons to feel loved and appreciated. Thank you for being a person who holds such a special place in my heart. Whatever this new year brings, I hope we continue creating memories that neither of us ever wants to forget.
+
+May 2027 be kind to you, beautiful for us and full of moments worth cherishing. Happy New Year, my special one. You're one of my favourite wishes that life has already granted. ❤️` }
 ];
 
 const SONGS = [
@@ -1231,25 +1395,41 @@ const ORB_BLESSINGS = [
 ];
 
 /* ============================================================================
-   2. URL PARAMETERS & PERSONALIZATION STATE
+   4. URL PARAMETERS & PERSONALIZATION STATE
    ============================================================================ */
 const params = new URLSearchParams(window.location.search);
-const STATE = {
-  to: (params.get('to') || '').trim().slice(0, 40),
-  from: (params.get('from') || '').trim().slice(0, 40),
-  wishId: (params.get('w') || 'W1').toUpperCase(),
-  letterId: (params.get('l') || 'L1').toUpperCase(),
-  songId: (params.get('s') || 'SG1').toUpperCase(),
-  previewBypass: params.get('preview') === '1'
-};
-
 function getWish(id) { return WISHES.find(w => w.id === id) || WISHES[0]; }
 function getLetter(id) { return LETTERS.find(l => l.id === id) || LETTERS[0]; }
 function getSong(id) { return SONGS.find(s => s.id === id) || SONGS[0]; }
 
-const ACTIVE_WISH = getWish(STATE.wishId);
-const ACTIVE_LETTER = getLetter(STATE.letterId);
+const rawWish = (params.get('w') || 'W1').toUpperCase();
+const rawLetter = (params.get('l') || 'L1').toUpperCase();
+const ACTIVE_WISH = getWish(rawWish);
+const ACTIVE_LETTER = getLetter(rawLetter);
+
+const rawRel = (params.get('r') || ACTIVE_LETTER.rel || 'universal').toLowerCase();
+const ACTIVE_REL_KEY = REL_CONFIG[rawRel] ? rawRel : 'universal';
+const ACTIVE_REL = REL_CONFIG[ACTIVE_REL_KEY];
+
+const STATE = {
+  to: (params.get('to') || '').trim().slice(0, 40),
+  from: (params.get('from') || '').trim().slice(0, 40),
+  rel: ACTIVE_REL_KEY,
+  wishId: ACTIVE_WISH.id,
+  letterId: ACTIVE_LETTER.id,
+  songId: (params.get('s') || 'SG1').toUpperCase(),
+  previewBypass: params.get('preview') === '1'
+};
+
 let currentSong = getSong(STATE.songId);
+
+function buildLetterSignoff(relKey, senderName) {
+  const cfg = REL_CONFIG[relKey] || REL_CONFIG.universal;
+  const senderLine = senderName
+    ? (relKey === 'universal' ? `— ${senderName}` : `— ${cfg.roleSign}, ${senderName}`)
+    : (relKey === 'universal' ? `— Warmest Wishes` : `— ${cfg.roleSign}`);
+  return `${cfg.closing}\n${senderLine}`;
+}
 
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -1259,7 +1439,7 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
-/* Apply Personalization to Page 01, Gate, Wish Card, Letter & Finale */
+/* Apply Personalization */
 function applyPersonalization() {
   const toName = STATE.to;
   const fromName = STATE.from;
@@ -1270,7 +1450,9 @@ function applyPersonalization() {
     document.getElementById('finale-heading').textContent = `HAPPY NEW YEAR, ${toName.toUpperCase()}`;
     const vip = document.getElementById('welcome-vip-tag');
     vip.style.display = 'inline-block';
-    vip.textContent = fromName ? `A Golden 2027 Surprise for ${toName} • From ${fromName}` : `A Golden 2027 Celebration for ${toName}`;
+    vip.textContent = fromName
+      ? `A Golden 2027 Surprise for ${toName} • From ${fromName}`
+      : `A Golden 2027 Celebration for ${toName}`;
     document.getElementById('letter-salutation').textContent = `Dear ${toName},`;
   } else if (fromName) {
     const vip = document.getElementById('welcome-vip-tag');
@@ -1278,29 +1460,25 @@ function applyPersonalization() {
     vip.textContent = `A Golden 2027 Celebration • From ${fromName}`;
   }
 
-  if (fromName) {
-    document.getElementById('letter-signoff').textContent = `— Warmest 2027 Wishes, ${fromName}`;
-  }
-
-  // Populate Scratch Wish Card
-  document.getElementById('wish-code-pill').textContent = `WISH ${ACTIVE_WISH.id} • ${ACTIVE_WISH.cat.toUpperCase()}`;
+  // Scratch Wish Card
+  document.getElementById('wish-code-pill').textContent = ACTIVE_WISH.cat.toUpperCase();
   document.getElementById('wish-card-title').textContent = ACTIVE_WISH.title;
   document.getElementById('wish-card-body').textContent = `“${ACTIVE_WISH.text}”`;
-  document.getElementById('wish-vibe-badge').textContent = `2027 Lucky Vibe: ${ACTIVE_WISH.vibe}`;
+  document.getElementById('wish-vibe-badge').textContent = ACTIVE_REL.themeLabel;
 
-  // Populate Letter meta
-  document.getElementById('letter-code-label').textContent = `LETTER ${ACTIVE_LETTER.id} • ${ACTIVE_LETTER.title.toUpperCase()}`;
+  // Letter meta & personalized closing based on user type (Friend / Best Friend / Partner / Universal)
+  document.getElementById('letter-code-label').textContent = ACTIVE_LETTER.title.toUpperCase();
+  document.getElementById('letter-signoff').textContent = buildLetterSignoff(STATE.rel, fromName);
 }
 
 /* ============================================================================
-   3. MIDNIGHT COUNTDOWN GATE (AUTO-OPENS AT 12:00 AM JAN 1, 2027)
+   5. MIDNIGHT COUNTDOWN GATE (AUTO-OPENS AT 12:00 AM JAN 1, 2027)
    ============================================================================ */
 function initCountdownGate() {
   const gate = document.getElementById('countdown-gate');
   const flash = document.getElementById('gate-flash');
   const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
-  // Gate ambient particles
   const gc = document.getElementById('gate-canvas');
   const gctx = gc.getContext('2d');
   let gateRunning = true;
@@ -1372,12 +1550,12 @@ function initCountdownGate() {
 }
 
 /* ============================================================================
-   4. DUAL-ENGINE AUDIO (MP3 FROM assets/SGx.mp3 + PROCEDURAL WEB AUDIO FALLBACK)
+   6. DUAL-ENGINE AUDIO (MP3 FROM assets/SGx.mp3 + PROCEDURAL WEB AUDIO FALLBACK)
    ============================================================================ */
 const AudioEngine = (() => {
   let ctx = null, masterGain = null, synthTimer = null;
   let htmlAudio = null;
-  let playing = false, muted = false, volume = 0.65, mode = 'idle'; // 'mp3' or 'synth'
+  let playing = false, muted = false, volume = 0.65, mode = 'idle';
 
   function ensureCtx() {
     if (!ctx) {
@@ -1405,7 +1583,7 @@ const AudioEngine = (() => {
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = song.id === 'SG2' ? 'sine' : (song.id === 'SG3' ? 'triangle' : 'sine');
+      osc.type = song.id === 'SG3' ? 'triangle' : 'sine';
       const f = freqs[step % freqs.length] * (step % 7 === 0 ? 1.5 : 1);
       osc.frequency.setValueAtTime(f, now);
       gain.gain.setValueAtTime(0.0001, now);
@@ -1426,7 +1604,6 @@ const AudioEngine = (() => {
     currentSong = song;
     stop();
     playing = true;
-    // Try loading MP3 from assets/ first; seamlessly fall back to Web Audio synth if not present
     htmlAudio = new Audio(song.file);
     htmlAudio.loop = true;
     htmlAudio.volume = muted ? 0 : volume;
@@ -1455,19 +1632,6 @@ const AudioEngine = (() => {
     else playSong(currentSong);
   }
 
-  function setVolume(v) {
-    volume = parseFloat(v);
-    if (htmlAudio) htmlAudio.volume = muted ? 0 : volume;
-    if (masterGain && ctx) masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.05);
-  }
-
-  function toggleMute() {
-    muted = !muted;
-    if (htmlAudio) htmlAudio.volume = muted ? 0 : volume;
-    if (masterGain && ctx) masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.05);
-    updateUI();
-  }
-
   function playChime() {
     try {
       ensureCtx();
@@ -1486,33 +1650,19 @@ const AudioEngine = (() => {
 
   function updateUI() {
     const navBtn = document.getElementById('nav-music-btn');
-    const playBtn = document.getElementById('audio-play-btn');
-    const muteBtn = document.getElementById('audio-mute-btn');
-    const note = document.getElementById('audio-source-note');
     const pvBtn = document.getElementById('pv-song-play-btn');
     if (navBtn) {
-      navBtn.textContent = playing ? `♪ ${currentSong.id}: On` : '♪ Music: Off';
+      navBtn.textContent = playing ? `♪ Music: On` : '♪ Music: Off';
       navBtn.classList.toggle('playing', playing);
     }
-    if (playBtn) playBtn.textContent = playing ? '⏸ Pause Soundtrack' : '▶ Play Soundtrack';
-    if (muteBtn) muteBtn.textContent = muted ? 'Unmute' : 'Mute';
-    if (note) {
-      const srcLabel = !playing ? 'Paused' : (mode === 'mp3' ? `Playing ${currentSong.file}` : 'Playing Built-in Luxury Synth (Drop MP3 into assets/ to override)');
-      note.textContent = `Active Track: ${currentSong.id} — ${currentSong.name} • ${srcLabel}`;
-    }
     if (pvBtn) pvBtn.textContent = playing ? '⏸ Stop Song Preview' : '▶ Play Song Preview';
-    document.querySelectorAll('.song-card').forEach(c => {
-      c.classList.toggle('active', c.dataset.id === currentSong.id);
-      const dot = c.querySelector('.song-play-dot');
-      if (dot) dot.textContent = (c.dataset.id === currentSong.id && playing) ? '⏸' : '▶';
-    });
   }
 
-  return { playSong, stop, toggle, setVolume, toggleMute, playChime, isPlaying: () => playing, updateUI };
+  return { playSong, stop, toggle, playChime, isPlaying: () => playing, updateUI };
 })();
 
 /* ============================================================================
-   5. NAVIGATION, SIDE DOTS, SCROLL PROGRESS
+   7. NAVIGATION, SIDE DOTS, SCROLL PROGRESS
    ============================================================================ */
 function initNavigation() {
   const sections = Array.from(document.querySelectorAll('section.chapter'));
@@ -1557,7 +1707,7 @@ function initNavigation() {
   document.getElementById('nav-music-btn').addEventListener('click', () => AudioEngine.toggle());
   document.getElementById('welcome-music-btn').addEventListener('click', () => {
     AudioEngine.playSong(currentSong);
-    showToast(`Playing ${currentSong.id} — ${currentSong.name}`);
+    showToast(`Playing ${currentSong.name}`);
   });
   document.getElementById('enter-btn').addEventListener('click', () => {
     if (!AudioEngine.isPlaying()) AudioEngine.playSong(currentSong);
@@ -1566,13 +1716,13 @@ function initNavigation() {
 }
 
 /* ============================================================================
-   6. PAGE 01 — WELCOME AMBIENT PARTICLES
+   8. PAGE 01 — WELCOME AMBIENT PARTICLES
    ============================================================================ */
 function initWelcomeParticles() {
   const c = document.getElementById('welcome-canvas');
   const ctx = c.getContext('2d');
   let active = true;
-  const pts = Array.from({length: 70}, () => ({
+  const pts = Array.from({length: 72}, () => ({
     x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 2.2,
     vx: (Math.random() - 0.5) * 0.0003, vy: -0.0002 - Math.random() * 0.0005,
     ph: Math.random() * Math.PI * 2
@@ -1603,31 +1753,44 @@ function initWelcomeParticles() {
 }
 
 /* ============================================================================
-   7. PAGE 02 — THE GRAND 2027 REVEAL (CANVAS MORPHING PARTICLES)
+   9. PAGE 02 — FAST INTERACTIVE SCATTER & MORPH CANVAS (NO BUTTONS BELOW)
    ============================================================================ */
 function initRevealCanvas() {
   const canvas = document.getElementById('reveal-canvas');
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, visible = false;
-  const COUNT = window.innerWidth < 640 ? 950 : 1850;
-  let shapeIdx = 0, autoMorph = true, repelMode = false;
-  let morphTimer = 0;
+  const COUNT = window.innerWidth < 640 ? 1100 : 2100;
+  let shapeIdx = 0, morphTimer = 0;
   const mouse = { x: -9999, y: -9999, active: false };
   const trail = [];
 
+  // Relationship-driven particle palette
+  function pickColor() {
+    if (ACTIVE_REL.palette === 'colorful') {
+      const hues = [42, 330, 195, 280, 155, 18];
+      return `hsl(${hues[Math.floor(Math.random() * hues.length)]}, 88%, ${62 + Math.random() * 24}%)`;
+    }
+    if (ACTIVE_REL.palette === 'rosegold') {
+      return `hsl(${345 + Math.random() * 32}, 78%, ${68 + Math.random() * 22}%)`;
+    }
+    if (ACTIVE_REL.palette === 'warmgold') {
+      return `hsl(${32 + Math.random() * 18}, 92%, ${65 + Math.random() * 26}%)`;
+    }
+    return `hsl(${40 + Math.random() * 14}, 84%, ${64 + Math.random() * 28}%)`;
+  }
+
   const particles = Array.from({length: COUNT}, () => ({
-    x: Math.random() * 800, y: Math.random() * 450,
-    vx: 0, vy: 0, tx: 400, ty: 225,
-    size: 1.2 + Math.random() * 1.9,
-    hue: 40 + Math.random() * 14,
-    bright: 65 + Math.random() * 30
+    x: Math.random() * 900, y: Math.random() * 500,
+    vx: 0, vy: 0, tx: 450, ty: 250,
+    size: 1.3 + Math.random() * 2.0,
+    color: pickColor()
   }));
 
   function sample2027() {
     const off = document.createElement('canvas');
     off.width = W; off.height = H;
     const octx = off.getContext('2d');
-    const fs = Math.min(W * 0.34, H * 0.62);
+    const fs = Math.min(W * 0.34, H * 0.64);
     octx.font = `900 ${fs}px Cinzel, Georgia, serif`;
     octx.textAlign = 'center'; octx.textBaseline = 'middle';
     octx.fillStyle = '#fff';
@@ -1644,7 +1807,7 @@ function initRevealCanvas() {
   }
 
   function sampleStar() {
-    const pts = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.34, r = R * 0.44;
+    const pts = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.35, r = R * 0.44;
     for (let i = 0; i < COUNT; i++) {
       const t = (i / COUNT) * Math.PI * 2;
       const seg = Math.floor((t / (Math.PI * 2)) * 10);
@@ -1653,19 +1816,20 @@ function initRevealCanvas() {
       const a2 = ((seg + 1) * Math.PI) / 5 - Math.PI / 2;
       const r1 = seg % 2 === 0 ? R : r;
       const r2 = (seg + 1) % 2 === 0 ? R : r;
-      const fill = 0.25 + 0.75 * Math.sqrt(Math.random());
-      const x = cx + (Math.cos(a1) * r1 * (1 - frac) + Math.cos(a2) * r2 * frac) * fill;
-      const y = cy + (Math.sin(a1) * r1 * (1 - frac) + Math.sin(a2) * r2 * frac) * fill;
-      pts.push({ x, y });
+      const fill = 0.22 + 0.78 * Math.sqrt(Math.random());
+      pts.push({
+        x: cx + (Math.cos(a1) * r1 * (1 - frac) + Math.cos(a2) * r2 * frac) * fill,
+        y: cy + (Math.sin(a1) * r1 * (1 - frac) + Math.sin(a2) * r2 * frac) * fill
+      });
     }
     return pts;
   }
 
   function sampleHeart() {
-    const pts = [], cx = W / 2, cy = H / 2 - 10, sc = Math.min(W, H) * 0.019;
+    const pts = [], cx = W / 2, cy = H / 2 - 10, sc = Math.min(W, H) * 0.02;
     for (let i = 0; i < COUNT; i++) {
       const t = Math.random() * Math.PI * 2;
-      const fill = 0.35 + 0.65 * Math.sqrt(Math.random());
+      const fill = 0.32 + 0.68 * Math.sqrt(Math.random());
       const hx = 16 * Math.pow(Math.sin(t), 3);
       const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
       pts.push({ x: cx + hx * sc * fill, y: cy + hy * sc * fill });
@@ -1674,16 +1838,26 @@ function initRevealCanvas() {
   }
 
   function sampleFlower() {
-    const pts = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.34;
+    const pts = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.35;
     for (let i = 0; i < COUNT; i++) {
       const t = (i / COUNT) * Math.PI * 2;
-      const rad = R * (0.35 + 0.65 * Math.abs(Math.cos(3 * t))) * (0.3 + 0.7 * Math.sqrt(Math.random()));
+      const rad = R * (0.32 + 0.68 * Math.abs(Math.cos(3 * t))) * (0.28 + 0.72 * Math.sqrt(Math.random()));
       pts.push({ x: cx + Math.cos(t) * rad, y: cy + Math.sin(t) * rad });
     }
     return pts;
   }
 
-  function setShape(idx) {
+  function scatterBurst(cx, cy, power) {
+    for (const p of particles) {
+      const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) + 1;
+      const ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.6;
+      const spd = (power / (1 + d * 0.008)) * (0.6 + Math.random() * 0.9);
+      p.vx += Math.cos(ang) * spd;
+      p.vy += Math.sin(ang) * spd;
+    }
+  }
+
+  function setShape(idx, withScatter) {
     shapeIdx = idx;
     let pts = [];
     if (idx === 0) pts = sample2027();
@@ -1691,101 +1865,88 @@ function initRevealCanvas() {
     else if (idx === 2) pts = sampleHeart();
     else pts = sampleFlower();
     if (!pts.length) return;
+    if (withScatter) scatterBurst(W / 2, H / 2, 16);
     for (let i = 0; i < COUNT; i++) {
       const p = pts[i % pts.length];
       particles[i].tx = p.x;
       particles[i].ty = p.y;
     }
-    document.querySelectorAll('#page-reveal .chip-btn[data-shape]').forEach(b => {
-      b.classList.toggle('active', Number(b.dataset.shape) === idx);
-    });
   }
 
   function resize() {
     W = canvas.parentElement.clientWidth;
     H = canvas.parentElement.clientHeight;
     canvas.width = W; canvas.height = H;
-    setShape(shapeIdx);
+    setShape(shapeIdx, false);
   }
   resize();
   window.addEventListener('resize', resize);
 
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.08 }).observe(document.getElementById('page-reveal'));
 
+  // Smooth interactive pointer scatter + golden trail
   canvas.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect();
     mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.active = true;
     trail.push({ x: mouse.x, y: mouse.y, a: 1 });
-    if (trail.length > 26) trail.shift();
+    if (trail.length > 28) trail.shift();
   });
   canvas.addEventListener('pointerleave', () => { mouse.active = false; });
+
+  // Tap/click explodes particles & immediately snaps to the next shape
   canvas.addEventListener('pointerdown', e => {
     const r = canvas.getBoundingClientRect();
     const cx = e.clientX - r.left, cy = e.clientY - r.top;
-    for (const p of particles) {
-      const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) + 1;
-      if (d < 170) {
-        const f = (170 - d) / 14;
-        p.vx += (dx / d) * f;
-        p.vy += (dy / d) * f;
-      }
-    }
-  });
-
-  document.querySelectorAll('#page-reveal .chip-btn[data-shape]').forEach(b => {
-    b.addEventListener('click', () => { setShape(Number(b.dataset.shape)); morphTimer = 0; });
-  });
-  document.getElementById('toggle-cursor-mode').addEventListener('click', e => {
-    repelMode = !repelMode;
-    e.target.textContent = repelMode ? 'Mode: Repel' : 'Mode: Attract';
-  });
-  document.getElementById('toggle-auto-morph').addEventListener('click', e => {
-    autoMorph = !autoMorph;
-    e.target.classList.toggle('active', autoMorph);
-    e.target.textContent = autoMorph ? 'Auto Morph: On' : 'Auto Morph: Off';
+    scatterBurst(cx, cy, 24);
+    morphTimer = 0;
+    setShape((shapeIdx + 1) % 4, false);
   });
 
   function loop(t) {
     if (visible) {
-      ctx.fillStyle = 'rgba(4, 3, 2, 0.24)';
+      ctx.fillStyle = 'rgba(4, 3, 2, 0.28)';
       ctx.fillRect(0, 0, W, H);
 
-      if (autoMorph) {
-        morphTimer += 16;
-        if (morphTimer > 5600) { morphTimer = 0; setShape((shapeIdx + 1) % 4); }
+      // Faster automatic transitions (~2.35 seconds per shape) with scatter pulse
+      morphTimer += 16;
+      if (morphTimer > 2350) {
+        morphTimer = 0;
+        setShape((shapeIdx + 1) % 4, true);
       }
 
-      // Metallic ribbon light sweep across 2027
-      const sweepX = ((t * 0.18) % (W + 260)) - 130;
+      const sweepX = ((t * 0.28) % (W + 240)) - 120;
 
       for (const p of particles) {
-        p.vx += (p.tx - p.x) * 0.045;
-        p.vy += (p.ty - p.y) * 0.045;
+        // Snappier spring assembly
+        p.vx += (p.tx - p.x) * 0.085;
+        p.vy += (p.ty - p.y) * 0.085;
+
+        // Interactive cursor scatter + swirl
         if (mouse.active) {
           const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-          if (d < 115 && d > 1) {
-            const dir = repelMode ? 1 : -1;
-            const force = ((115 - d) / 115) * 1.45 * dir;
-            p.vx += (dx / d) * force;
-            p.vy += (dy / d) * force;
+          if (d < 135 && d > 1) {
+            const force = ((135 - d) / 135) * 3.4;
+            const nx = dx / d, ny = dy / d;
+            p.vx += nx * force - ny * force * 0.45;
+            p.vy += ny * force + nx * force * 0.45;
           }
         }
-        p.vx *= 0.84; p.vy *= 0.84;
+
+        p.vx *= 0.80; p.vy *= 0.80;
         p.x += p.vx; p.y += p.vy;
 
-        const inSweep = Math.abs(p.x - sweepX) < 38;
-        ctx.fillStyle = inSweep ? '#fffbe6' : `hsl(${p.hue}, 82%, ${p.bright}%)`;
-        ctx.fillRect(p.x, p.y, inSweep ? p.size * 1.4 : p.size, inSweep ? p.size * 1.4 : p.size);
+        const inSweep = Math.abs(p.x - sweepX) < 40;
+        ctx.fillStyle = inSweep ? '#fffbe8' : p.color;
+        ctx.fillRect(p.x, p.y, inSweep ? p.size * 1.45 : p.size, inSweep ? p.size * 1.45 : p.size);
       }
 
-      // Pointer golden trail
       for (let i = trail.length - 1; i >= 0; i--) {
         const tr = trail[i];
-        tr.a -= 0.045;
+        tr.a -= 0.05;
         if (tr.a <= 0) { trail.splice(i, 1); continue; }
         ctx.beginPath();
-        ctx.arc(tr.x, tr.y, 4 * tr.a, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 240, 180, ${tr.a * 0.75})`;
+        ctx.arc(tr.x, tr.y, 4.5 * tr.a, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 240, 180, ${tr.a * 0.8})`;
         ctx.fill();
       }
     }
@@ -1795,7 +1956,7 @@ function initRevealCanvas() {
 }
 
 /* ============================================================================
-   8. PAGE 03 — UNIVERSAL SCRATCH-TO-REVEAL CARD + SAVE WISH CARD AS PNG
+   10. PAGE 03 — SCRATCH-TO-REVEAL CARD + SAVE WISH CARD AS PNG
    ============================================================================ */
 function initScratchCard() {
   const wrap = document.getElementById('scratch-wrap');
@@ -1824,7 +1985,6 @@ function initScratchCard() {
     sctx.fillStyle = g;
     sctx.fillRect(0, 0, sc.width, sc.height);
 
-    // Subtle metallic brush grain
     sctx.strokeStyle = 'rgba(255,255,255,0.08)';
     for (let i = 0; i < sc.height; i += 4) {
       sctx.beginPath(); sctx.moveTo(0, i); sctx.lineTo(sc.width, i); sctx.stroke();
@@ -1905,117 +2065,121 @@ function initScratchCard() {
   }
   animSparks();
 
-  // Save Wish Card as High-Res PNG
   document.getElementById('save-wish-png').addEventListener('click', () => {
     downloadCardPNG({
       filename: `2027-Wish-Card-${STATE.to || 'GoldenMoment'}.png`,
       width: 1080, height: 1350,
-      kicker: `THE GOLDEN MOMENT • WISH ${ACTIVE_WISH.id}`,
+      kicker: `THE GOLDEN MOMENT • ${ACTIVE_WISH.cat.toUpperCase()}`,
       headline: STATE.to ? `Happy New Year, ${STATE.to}` : 'Happy New Year 2027',
       subhead: ACTIVE_WISH.title,
       body: `“${ACTIVE_WISH.text}”`,
-      footer: STATE.from ? `Gifted with Love by ${STATE.from}  •  2027 Vibe: ${ACTIVE_WISH.vibe}` : `2027 Lucky Vibe: ${ACTIVE_WISH.vibe}`,
+      footer: buildLetterSignoff(STATE.rel, STATE.from).replace('\n', '  •  '),
       isLetter: false
     });
   });
 }
 
 /* ============================================================================
-   9. SHARED HIGH-RES ROYAL PNG EXPORTER (FOR BOTH WISH CARD & LETTER)
+   11. SHARED HIGH-RES ROYAL PNG EXPORTER (AUTO-FIT FOR LONG LETTERS & WISH CARDS)
    ============================================================================ */
-function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+function wrapCanvasLines(ctx, text, maxWidth) {
+  const out = [];
   const paragraphs = text.split('\n');
-  let cy = y;
   for (const para of paragraphs) {
-    if (!para.trim()) { cy += lineHeight * 0.65; continue; }
+    if (!para.trim()) { out.push(''); continue; }
     const words = para.split(' ');
     let line = '';
     for (let n = 0; n < words.length; n++) {
       const test = line + words[n] + ' ';
       if (ctx.measureText(test).width > maxWidth && n > 0) {
-        ctx.fillText(line.trim(), x, cy);
+        out.push(line.trim());
         line = words[n] + ' ';
-        cy += lineHeight;
       } else {
         line = test;
       }
     }
-    ctx.fillText(line.trim(), x, cy);
-    cy += lineHeight;
+    if (line.trim()) out.push(line.trim());
   }
-  return cy;
+  return out;
 }
 
 function downloadCardPNG({ filename, width, height, kicker, headline, subhead, body, footer, isLetter }) {
   const c = document.createElement('canvas');
-  c.width = width; c.height = height;
   const ctx = c.getContext('2d');
 
-  // Royal Obsidian Background
-  const bg = ctx.createRadialGradient(width / 2, height * 0.35, 60, width / 2, height / 2, height * 0.78);
+  // Measure lines first so long letters never clip
+  const fontSize = isLetter ? 31 : 44;
+  const lineH = isLetter ? 46 : 64;
+  ctx.font = `italic ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+  const maxW = isLetter ? (width - 210) : (width - 200);
+  const lines = wrapCanvasLines(ctx, body, maxW);
+  const bodyHeight = lines.reduce((acc, l) => acc + (l === '' ? lineH * 0.55 : lineH), 0);
+  const finalH = isLetter ? Math.max(height, 440 + bodyHeight + 250) : height;
+
+  c.width = width; c.height = finalH;
+
+  const bg = ctx.createRadialGradient(width / 2, finalH * 0.35, 60, width / 2, finalH / 2, finalH * 0.78);
   bg.addColorStop(0, '#1e1609');
   bg.addColorStop(0.55, '#0b0805');
   bg.addColorStop(1, '#030303');
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, width, height);
+  ctx.fillRect(0, 0, width, finalH);
 
-  // Golden Dust Stars
   for (let i = 0; i < 95; i++) {
     ctx.fillStyle = `rgba(245,215,127,${0.12 + Math.random() * 0.45})`;
     ctx.beginPath();
-    ctx.arc(Math.random() * width, Math.random() * height, 1 + Math.random() * 2.5, 0, Math.PI * 2);
+    ctx.arc(Math.random() * width, Math.random() * finalH, 1 + Math.random() * 2.5, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Ornamental Double Gold Border
   ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 4;
-  ctx.strokeRect(42, 42, width - 84, height - 84);
+  ctx.strokeRect(42, 42, width - 84, finalH - 84);
   ctx.strokeStyle = 'rgba(245,215,127,0.38)'; ctx.lineWidth = 1.5;
-  ctx.strokeRect(60, 60, width - 120, height - 120);
+  ctx.strokeRect(60, 60, width - 120, finalH - 120);
 
-  // Kicker
   ctx.textAlign = 'center';
   ctx.fillStyle = '#d4af37';
-  ctx.font = '600 22px Montserrat, sans-serif';
-  ctx.fillText(kicker, width / 2, 138);
+  ctx.font = '600 21px Montserrat, sans-serif';
+  ctx.fillText(kicker, width / 2, 132);
 
-  // Headline Gold Gradient
-  const tg = ctx.createLinearGradient(width * 0.2, 180, width * 0.8, 260);
+  const tg = ctx.createLinearGradient(width * 0.2, 175, width * 0.8, 250);
   tg.addColorStop(0, '#fff5cc'); tg.addColorStop(0.5, '#f5d77f'); tg.addColorStop(1, '#c89b2d');
   ctx.fillStyle = tg;
-  ctx.font = isLetter ? '700 48px Cinzel, Georgia, serif' : '700 56px Cinzel, Georgia, serif';
-  ctx.fillText(headline, width / 2, 224);
+  ctx.font = isLetter ? '700 44px Cinzel, Georgia, serif' : '700 54px Cinzel, Georgia, serif';
+  ctx.fillText(headline, width / 2, 214);
 
-  // Subhead
   ctx.fillStyle = '#f5d77f';
-  ctx.font = '600 30px Cinzel, Georgia, serif';
-  ctx.fillText(subhead, width / 2, 290);
+  ctx.font = '600 28px Cinzel, Georgia, serif';
+  ctx.fillText(subhead, width / 2, 276);
 
-  // Divider
   ctx.strokeStyle = 'rgba(212,175,55,0.5)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(width / 2 - 140, 330); ctx.lineTo(width / 2 + 140, 330); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(width / 2 - 140, 314); ctx.lineTo(width / 2 + 140, 314); ctx.stroke();
 
-  // Body Text
   ctx.fillStyle = '#f8f2e4';
-  if (isLetter) {
-    ctx.textAlign = 'left';
-    ctx.font = 'italic 36px "Cormorant Garamond", Georgia, serif';
-    wrapCanvasText(ctx, body, 118, 415, width - 236, 54);
-  } else {
-    ctx.textAlign = 'center';
-    ctx.font = 'italic 44px "Cormorant Garamond", Georgia, serif';
-    wrapCanvasText(ctx, body, width / 2, 470, width - 210, 66);
+  ctx.font = `italic ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+  ctx.textAlign = isLetter ? 'left' : 'center';
+  let cy = isLetter ? 385 : Math.max(430, (finalH - bodyHeight) / 2 + 40);
+  for (const line of lines) {
+    if (line === '') { cy += lineH * 0.55; continue; }
+    ctx.fillText(line, isLetter ? 105 : width / 2, cy);
+    cy += lineH;
   }
 
-  // Footer
-  ctx.textAlign = 'center';
+  // Footer / Signoff
+  const fLines = footer.split('\n');
+  ctx.textAlign = isLetter ? 'right' : 'center';
   ctx.fillStyle = '#f5d77f';
-  ctx.font = '600 24px Montserrat, sans-serif';
-  ctx.fillText(footer, width / 2, height - 135);
+  ctx.font = isLetter ? 'italic 30px "Cormorant Garamond", Georgia, serif' : '600 23px Montserrat, sans-serif';
+  let fy = finalH - 165;
+  for (const fl of fLines) {
+    ctx.fillText(fl, isLetter ? width - 105 : width / 2, fy);
+    fy += 38;
+  }
 
-  ctx.fillStyle = 'rgba(212,175,55,0.65)';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(212,175,55,0.62)';
   ctx.font = '500 18px Montserrat, sans-serif';
-  ctx.fillText('THE GOLDEN MOMENT — 2027', width / 2, height - 92);
+  ctx.fillText('THE GOLDEN MOMENT — 2027', width / 2, finalH - 86);
 
   const link = document.createElement('a');
   link.download = filename;
@@ -2025,7 +2189,7 @@ function downloadCardPNG({ filename, width, height, kicker, headline, subhead, b
 }
 
 /* ============================================================================
-   10. PAGE 04 — WAX-SEALED ENVELOPE & LETTER + SAVE LETTER AS PNG
+   12. PAGE 04 — WAX-SEALED ENVELOPE & LETTER + SAVE LETTER AS PNG
    ============================================================================ */
 function initLetterSection() {
   const env = document.getElementById('envelope-box');
@@ -2042,10 +2206,11 @@ function initLetterSection() {
     const full = ACTIVE_LETTER.body;
     let i = 0;
     typingTimer = setInterval(() => {
-      bodyEl.textContent += full.charAt(i);
-      i++;
+      // Smooth rapid writing for longer heartfelt letters
+      bodyEl.textContent += full.slice(i, i + 3);
+      i += 3;
       if (i >= full.length) clearInterval(typingTimer);
-    }, 18);
+    }, 14);
   }
 
   env.addEventListener('click', openLetter);
@@ -2069,8 +2234,8 @@ function initLetterSection() {
     const sign = document.getElementById('letter-signoff').textContent;
     downloadCardPNG({
       filename: `2027-Royal-Letter-${STATE.to || 'GoldenMoment'}.png`,
-      width: 1080, height: 1440,
-      kicker: `WAX-SEALED LETTER ${ACTIVE_LETTER.id} • JANUARY 1, 2027`,
+      width: 1080, height: 1520,
+      kicker: `A MESSAGE FROM THE HEART • JANUARY 1, 2027`,
       headline: ACTIVE_LETTER.title,
       subhead: sal,
       body: ACTIVE_LETTER.body,
@@ -2081,7 +2246,7 @@ function initLetterSection() {
 }
 
 /* ============================================================================
-   11. PAGE 05 — RAISE A GOLDEN TOAST
+   13. PAGE 05 — RAISE A GOLDEN TOAST
    ============================================================================ */
 function initToastSection() {
   const flutes = document.getElementById('flutes-wrap');
@@ -2139,7 +2304,7 @@ function initToastSection() {
 }
 
 /* ============================================================================
-   12. PAGE 06 — 2027 GOLDEN FORTUNE CARD
+   14. PAGE 06 — 2027 GOLDEN FORTUNE CARD
    ============================================================================ */
 function initFortuneCard() {
   const card = document.getElementById('fortune-card');
@@ -2166,61 +2331,7 @@ function initFortuneCard() {
 }
 
 /* ============================================================================
-   13. PAGE 07 — MUSIC & ATMOSPHERE CONSOLE + SOUNDWAVE
-   ============================================================================ */
-function initMusicConsole() {
-  const grid = document.getElementById('song-grid');
-  SONGS.forEach(s => {
-    const btn = document.createElement('button');
-    btn.className = 'song-card' + (s.id === currentSong.id ? ' active' : '');
-    btn.dataset.id = s.id;
-    btn.type = 'button';
-    btn.innerHTML = `
-      <div>
-        <div class="song-code">${s.id}</div>
-        <div class="song-name">${s.name}</div>
-        <div class="song-mood">${s.mood}</div>
-      </div>
-      <div class="song-play-dot">▶</div>
-    `;
-    btn.addEventListener('click', () => AudioEngine.playSong(s));
-    grid.appendChild(btn);
-  });
-
-  document.getElementById('audio-play-btn').addEventListener('click', () => AudioEngine.toggle());
-  document.getElementById('audio-mute-btn').addEventListener('click', () => AudioEngine.toggleMute());
-  document.getElementById('audio-vol').addEventListener('input', e => AudioEngine.setVolume(e.target.value));
-
-  // Soundwave Canvas
-  const wc = document.getElementById('wave-canvas');
-  const wctx = wc.getContext('2d');
-  let vis = false;
-  function resize() { wc.width = wc.clientWidth; wc.height = wc.clientHeight; }
-  resize(); window.addEventListener('resize', resize);
-  new IntersectionObserver(e => { vis = e[0].isIntersecting; }, { threshold: 0.05 }).observe(document.getElementById('page-music'));
-
-  function drawWave(t) {
-    if (vis) {
-      wctx.clearRect(0, 0, wc.width, wc.height);
-      const bars = 48, bw = wc.width / bars;
-      const active = AudioEngine.isPlaying();
-      for (let i = 0; i < bars; i++) {
-        const amp = active
-          ? (0.22 + 0.72 * Math.abs(Math.sin(t * 0.004 + i * 0.35) * Math.cos(t * 0.002 - i * 0.18)))
-          : (0.08 + 0.05 * Math.sin(t * 0.0015 + i * 0.25));
-        const h = Math.max(4, amp * wc.height * 0.8);
-        wctx.fillStyle = active ? 'rgba(245, 215, 127, 0.85)' : 'rgba(212, 175, 55, 0.3)';
-        wctx.fillRect(i * bw + 2, (wc.height - h) / 2, Math.max(2, bw - 4), h);
-      }
-    }
-    requestAnimationFrame(drawWave);
-  }
-  requestAnimationFrame(drawWave);
-  AudioEngine.updateUI();
-}
-
-/* ============================================================================
-   14. PAGE 08 — THE GRAND FINALE (OPTIMIZED 300K THREE.JS GLSL + FIREWORKS)
+   15. PAGE 07 — THE GRAND FINALE (OPTIMIZED 300K THREE.JS GLSL + FIREWORKS)
    ============================================================================ */
 function initGrandFinale() {
   const sec = document.getElementById('page-finale');
@@ -2231,12 +2342,13 @@ function initGrandFinale() {
   let visible = false;
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.08 }).observe(sec);
 
-  // 300K GPU particles on desktop, 150K on mobile for silky performance
   const COUNT = window.innerWidth < 768 ? 150000 : 300000;
-
   let renderer, scene, camera, material, points;
-  let phaseTime = 0; // 0..3.6 = 2026, 3.6..6.6 = Full-screen dispersion, 6.6+ = 2027 + Ribbon
+  let phaseTime = 0;
   const pointer = new THREE.Vector2(999, 999);
+
+  // Palette mode for shader: 0=Gold, 1=Colorful, 2=WarmGold, 3=RoseGold
+  const paletteMode = ACTIVE_REL.palette === 'colorful' ? 1 : (ACTIVE_REL.palette === 'warmgold' ? 2 : (ACTIVE_REL.palette === 'rosegold' ? 3 : 0));
 
   function sampleDigits(text, includeRibbon) {
     const c = document.createElement('canvas');
@@ -2303,7 +2415,6 @@ function initGrandFinale() {
       posB[i * 3 + 1] = p2.y + (Math.random() - 0.5) * 0.035;
       posB[i * 3 + 2] = p2.z;
 
-      // Full-screen 3D galaxy dispersion
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       const rad = 4.5 + Math.random() * 11.5;
@@ -2330,9 +2441,10 @@ function initGrandFinale() {
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uPhase1: { value: 0 }, // 2026 -> Disperse
-        uPhase2: { value: 0 }, // Disperse -> 2027
+        uPhase1: { value: 0 },
+        uPhase2: { value: 0 },
         uPointer: { value: pointer },
+        uPalette: { value: paletteMode },
         uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
       },
       vertexShader: `
@@ -2354,11 +2466,9 @@ function initGrandFinale() {
           vec3 p = mix(position, aPosMid, uPhase1);
           p = mix(p, aPosB, uPhase2);
 
-          // Gentle cosmic shimmer
           p.y += sin(uTime * 1.4 + aRand * 18.0) * 0.028;
           p.x += cos(uTime * 1.1 + aRand * 14.0) * 0.018;
 
-          // Interactive cursor swirl repulsion
           vec2 d = p.xy - uPointer;
           float dist = length(d);
           if (dist < 2.2) {
@@ -2380,6 +2490,7 @@ function initGrandFinale() {
         }
       `,
       fragmentShader: `
+        uniform float uPalette;
         varying float vRibbon;
         varying float vSpark;
         varying float vRand;
@@ -2390,16 +2501,30 @@ function initGrandFinale() {
           if (d > 0.5) discard;
 
           float core = exp(-d * d * 24.0);
-          // 4-point diamond star flare for sparkle particles
           float star = max(exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 5.0),
                            exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 5.0));
           float alpha = core * 0.62 + vSpark * star * 0.95;
 
-          vec3 goldDeep = vec3(0.84, 0.58, 0.12);
-          vec3 goldBright = vec3(1.0, 0.89, 0.52);
-          vec3 pearl = vec3(1.0, 0.98, 0.94);
+          vec3 colA = vec3(0.84, 0.58, 0.12);
+          vec3 colB = vec3(1.0, 0.89, 0.52);
 
-          vec3 col = mix(goldDeep, goldBright, vRand);
+          if (uPalette > 0.5 && uPalette < 1.5) {
+            // Colorful festive (Friends)
+            colA = vec3(1.0, 0.45, 0.72);
+            colB = vec3(0.45, 0.88, 1.0);
+            if (vRand > 0.65) { colA = vec3(1.0, 0.82, 0.25); }
+          } else if (uPalette >= 1.5 && uPalette < 2.5) {
+            // Warm golden glow (Best Friends)
+            colA = vec3(0.95, 0.52, 0.12);
+            colB = vec3(1.0, 0.92, 0.62);
+          } else if (uPalette >= 2.5) {
+            // Rose-gold (Partner)
+            colA = vec3(0.92, 0.48, 0.56);
+            colB = vec3(1.0, 0.85, 0.74);
+          }
+
+          vec3 pearl = vec3(1.0, 0.98, 0.94);
+          vec3 col = mix(colA, colB, vRand);
           col = mix(col, pearl, vRibbon * 0.88);
           col = mix(col, vec3(1.0, 1.0, 0.96), vSpark * 0.9);
 
@@ -2414,7 +2539,6 @@ function initGrandFinale() {
     console.warn('WebGL fallback active:', err);
   }
 
-  // 2D Physics Fireworks + Golden Confetti Overlay (ON by default)
   const rockets = [], sparks = [], confetti = [];
   for (let i = 0; i < 42; i++) {
     confetti.push({
@@ -2426,13 +2550,17 @@ function initGrandFinale() {
 
   function launchRocket(tx, ty) {
     const W = fxCanvas.width, H = fxCanvas.height;
+    let hue = 40 + Math.random() * 15;
+    if (ACTIVE_REL.palette === 'colorful') hue = Math.random() * 360;
+    else if (ACTIVE_REL.palette === 'rosegold') hue = 340 + Math.random() * 35;
+
     rockets.push({
       x: tx !== undefined ? tx : W * (0.14 + Math.random() * 0.72),
       y: H + 10,
       tx: tx !== undefined ? tx : W * (0.14 + Math.random() * 0.72),
       ty: ty !== undefined ? ty : H * (0.12 + Math.random() * 0.36),
       vy: -(9 + Math.random() * 4),
-      hue: Math.random() < 0.75 ? (40 + Math.random() * 15) : (25 + Math.random() * 25)
+      hue
     });
   }
 
@@ -2453,7 +2581,6 @@ function initGrandFinale() {
     AudioEngine.playChime();
   }
 
-  // Pointer & Hold-to-Charge Mega-Barrage
   let holdTimer = null, held = false;
   sec.addEventListener('pointermove', e => {
     const r = sec.getBoundingClientRect();
@@ -2467,7 +2594,7 @@ function initGrandFinale() {
     held = false;
     const r = sec.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
-    holdTimer = setTimeout(() => { held = true; launchBarrage(); showToast('🎆 5-Shell Golden Mega-Barrage!'); }, 800);
+    holdTimer = setTimeout(() => { held = true; launchBarrage(); showToast('🎆 Grand Fireworks Barrage!'); }, 750);
     sec._downPos = { x, y };
   });
   sec.addEventListener('pointerup', () => {
@@ -2479,11 +2606,10 @@ function initGrandFinale() {
   document.getElementById('finale-replay-btn').addEventListener('click', () => {
     phaseTime = 0;
     launchBarrage();
-    showToast('Replaying 2026 → Full-Screen Dispersion → 2027!');
+    showToast('Replaying 2026 → 2027 Celebration!');
   });
   document.getElementById('finale-barrage-btn').addEventListener('click', launchBarrage);
 
-  // Floating Wish Orbs
   const popup = document.getElementById('orb-popup');
   const popupText = document.getElementById('orb-popup-text');
   document.querySelectorAll('.wish-orb').forEach(orb => {
@@ -2515,9 +2641,8 @@ function initGrandFinale() {
 
     if (visible) {
       phaseTime += dt;
-      // Choreography: 0..3.2s hold 2026 -> 3.2..5.8s disperse -> 5.8..8.8s converge to 2027 + ribbon
-      const p1 = Math.min(1, Math.max(0, (phaseTime - 3.0) / 2.2));
-      const p2 = Math.min(1, Math.max(0, (phaseTime - 5.8) / 2.6));
+      const p1 = Math.min(1, Math.max(0, (phaseTime - 2.6) / 2.0));
+      const p2 = Math.min(1, Math.max(0, (phaseTime - 5.1) / 2.3));
       const ease = v => v * v * (3 - 2 * v);
 
       if (renderer && material) {
@@ -2528,7 +2653,6 @@ function initGrandFinale() {
         renderer.render(scene, camera);
       }
 
-      // 2D Fireworks + Golden Confetti
       const W = fxCanvas.width, H = fxCanvas.height;
       fxCtx.clearRect(0, 0, W, H);
       fwTick += dt;
@@ -2564,9 +2688,10 @@ function initGrandFinale() {
 }
 
 /* ============================================================================
-   15. PAGE 09 (LAST PAGE) — WHATSAPP 2027 WISH GENERATOR + FULL LIVE PREVIEW
+   16. PAGE 08 (LAST PAGE) — WHATSAPP 2027 WISH GENERATOR + FULL LIVE PREVIEW
    ============================================================================ */
 function initWhatsAppGenerator() {
+  const relEl = document.getElementById('wa-rel');
   const toEl = document.getElementById('wa-to');
   const phoneEl = document.getElementById('wa-phone');
   const fromEl = document.getElementById('wa-from');
@@ -2574,25 +2699,52 @@ function initWhatsAppGenerator() {
   const letterSel = document.getElementById('wa-letter');
   const songSel = document.getElementById('wa-song');
 
-  WISHES.forEach(w => {
-    const o = document.createElement('option');
-    o.value = w.id; o.textContent = `${w.id} — ${w.title} (${w.cat})`;
-    wishSel.appendChild(o);
+  // Populate grouped Wishes & Letters by category
+  const groups = [
+    { key:'universal',  label:'1. Universal — For Everyone' },
+    { key:'friend',     label:'2. Friends — Regular Friends' },
+    { key:'bestfriend', label:'3. Best Friends — Closest People' },
+    { key:'partner',    label:'4. Partner — Someone Special' }
+  ];
+
+  groups.forEach(g => {
+    const wg = document.createElement('optgroup');
+    wg.label = g.label;
+    WISHES.filter(w => w.rel === g.key).forEach(w => {
+      const o = document.createElement('option');
+      o.value = w.id; o.textContent = `${w.id} — ${w.title}`;
+      wg.appendChild(o);
+    });
+    wishSel.appendChild(wg);
+
+    const lg = document.createElement('optgroup');
+    lg.label = g.label;
+    LETTERS.filter(l => l.rel === g.key).forEach(l => {
+      const o = document.createElement('option');
+      o.value = l.id; o.textContent = `${l.id} — ${l.title}`;
+      lg.appendChild(o);
+    });
+    letterSel.appendChild(lg);
   });
-  LETTERS.forEach(l => {
-    const o = document.createElement('option');
-    o.value = l.id; o.textContent = `${l.id} — ${l.title}`;
-    letterSel.appendChild(o);
-  });
+
   SONGS.forEach(s => {
     const o = document.createElement('option');
     o.value = s.id; o.textContent = `${s.id} — ${s.name} (${s.mood})`;
     songSel.appendChild(o);
   });
 
+  relEl.value = STATE.rel;
   wishSel.value = ACTIVE_WISH.id;
   letterSel.value = ACTIVE_LETTER.id;
   songSel.value = currentSong.id;
+
+  // When user changes "Who are you sharing with?", auto-select matching default Wish & Letter
+  relEl.addEventListener('change', () => {
+    const cfg = REL_CONFIG[relEl.value] || REL_CONFIG.universal;
+    wishSel.value = cfg.defaultWish;
+    letterSel.value = cfg.defaultLetter;
+    refresh();
+  });
 
   // Preview Tabs
   document.querySelectorAll('#preview-tabs .ptab').forEach(btn => {
@@ -2605,6 +2757,8 @@ function initWhatsAppGenerator() {
   });
 
   function buildData() {
+    const relKey = relEl.value;
+    const relCfg = REL_CONFIG[relKey] || REL_CONFIG.universal;
     const to = toEl.value.trim();
     const from = fromEl.value.trim();
     const rawPhone = phoneEl.value.replace(/\D/g, '');
@@ -2620,6 +2774,7 @@ function initWhatsAppGenerator() {
     const qp = new URLSearchParams();
     if (to) qp.set('to', to);
     if (from) qp.set('from', from);
+    qp.set('r', relKey);
     qp.set('w', w.id);
     qp.set('l', l.id);
     qp.set('s', s.id);
@@ -2627,50 +2782,49 @@ function initWhatsAppGenerator() {
     const shareUrl = `${base}?${qp.toString()}`;
     const testUrl = `${shareUrl}&preview=1`;
 
-    // Plain-text WhatsApp greeting uses the USER-SELECTED Wish (W1–W20) — no hardcoded static wish!
     const greetingLine = to ? `✨ Happy New Year 2027, ${to}! ✨` : `✨ Happy New Year 2027! ✨`;
-    const fromLine = from ? `\n— Warmest wishes, ${from}` : '';
+    const closingLine = buildLetterSignoff(relKey, from);
     const plainMessage =
 `${greetingLine}
 
-${w.text}${fromLine}
+${w.text}
 
-🎁 Open your personalized Royal 2027 Scratch Card, Wax-Sealed Letter & 300K Fireworks Finale:
+${closingLine}
+
+🎁 Open your personalized 2027 Scratch Card, Wax-Sealed Letter & Fireworks Celebration:
 ${shareUrl}`;
 
     const waBase = phone ? `https://wa.me/${phone}` : `https://wa.me/`;
     const waUrl = `${waBase}?text=${encodeURIComponent(plainMessage)}`;
 
-    return { to, from, w, l, s, shareUrl, testUrl, plainMessage, waUrl };
+    return { relKey, relCfg, to, from, w, l, s, shareUrl, testUrl, plainMessage, waUrl };
   }
 
   function refresh() {
     const d = buildData();
 
-    // Update WhatsApp Text Pane
     document.getElementById('wa-msg-preview').textContent = d.plainMessage;
     document.getElementById('wa-link-preview').textContent = d.shareUrl;
     document.getElementById('wa-send-btn').href = d.waUrl;
     document.getElementById('wa-open-preview').href = d.testUrl;
 
-    // Update Wish Card Preview Pane
-    document.getElementById('pv-wish-code').textContent = `WISH ${d.w.id} • ${d.w.cat.toUpperCase()}`;
-    document.getElementById('pv-wish-for').textContent = d.to ? `Personalized for ${d.to}` : 'For Everyone';
+    // Wish Card Preview
+    document.getElementById('pv-wish-cat').textContent = d.w.cat.toUpperCase();
+    document.getElementById('pv-wish-for').textContent = d.to ? `Personalized for ${d.to}` : `For ${d.relCfg.label}`;
     document.getElementById('pv-wish-title').textContent = d.w.title;
     document.getElementById('pv-wish-body').textContent = `“${d.w.text}”`;
-    document.getElementById('pv-wish-vibe').textContent = `2027 Lucky Vibe: ${d.w.vibe}`;
+    document.getElementById('pv-wish-theme').textContent = d.relCfg.themeLabel;
 
-    // Update Letter Preview Pane
-    document.getElementById('pv-letter-meta').textContent = `LETTER ${d.l.id} • ${d.l.title.toUpperCase()}`;
+    // Letter Preview
+    document.getElementById('pv-letter-meta').textContent = `${d.l.cat.toUpperCase()} • ${d.l.title}`;
     const sal = d.to ? `Dear ${d.to},` : 'Dear Friend,';
-    const sign = d.from ? `— Warmest 2027 Wishes, ${d.from}` : '— With Warmest Wishes for 2027';
+    const sign = buildLetterSignoff(d.relKey, d.from);
     document.getElementById('pv-letter-body').textContent = `${sal}\n\n${d.l.body}\n\n${sign}`;
 
-    // Update Song Preview Pane
+    // Song Preview
     document.getElementById('pv-song-code').textContent = d.s.id;
     document.getElementById('pv-song-name').textContent = d.s.name;
     document.getElementById('pv-song-mood').textContent = d.s.mood;
-    document.getElementById('pv-song-file').textContent = `Audio file: ${d.s.file} (automatic synth fallback if MP3 not uploaded)`;
   }
 
   [toEl, phoneEl, fromEl, wishSel, letterSel, songSel].forEach(el => {
@@ -2684,7 +2838,7 @@ ${shareUrl}`;
       AudioEngine.stop();
     } else {
       AudioEngine.playSong(s);
-      showToast(`Previewing ${s.id} — ${s.name}`);
+      showToast(`Previewing ${s.name}`);
     }
   });
 
@@ -2696,7 +2850,7 @@ ${shareUrl}`;
   document.getElementById('wa-copy-link').addEventListener('click', () => {
     const d = buildData();
     navigator.clipboard?.writeText(d.shareUrl);
-    showToast('Custom short-code link copied!');
+    showToast('Custom link copied!');
   });
 
   refresh();
@@ -2715,9 +2869,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initLetterSection();
   initToastSection();
   initFortuneCard();
-  initMusicConsole();
   initGrandFinale();
   initWhatsAppGenerator();
+  AudioEngine.updateUI();
 });
 </script>
 </body>
