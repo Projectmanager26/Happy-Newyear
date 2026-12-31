@@ -1627,7 +1627,7 @@ const AudioEngine = (() => {
     updateUI();
   }
 
-  function playSong(song) {
+  function playSong(song, onSuccess) {
     currentSong = song;
     stop();
     playing = true;
@@ -1637,19 +1637,28 @@ const AudioEngine = (() => {
     mode = 'mp3';
     const p = htmlAudio.play();
     if (p && typeof p.catch === 'function') {
-      p.then(() => { updateUI(); }).catch((err) => {
+      p.then(() => {
+        updateUI();
+        if (typeof onSuccess === 'function') onSuccess();
+      }).catch((err) => {
         if (err && err.name === 'NotAllowedError') {
-          // Browser blocked autoplay until first user gesture; keep ready for instant first-tap start
+          // Browser blocked autoplay until first user tap/click; keep waiting for gesture
           playing = false;
           if (htmlAudio) { htmlAudio.pause(); htmlAudio = null; }
           updateUI();
           return;
         }
-        if (playing) startSynth(song);
+        if (playing) {
+          startSynth(song);
+          if (typeof onSuccess === 'function') onSuccess();
+        }
       });
     }
     htmlAudio.onerror = () => {
-      if (playing && mode === 'mp3') startSynth(song);
+      if (playing && mode === 'mp3') {
+        startSynth(song);
+        if (typeof onSuccess === 'function') onSuccess();
+      }
     };
     updateUI();
   }
@@ -2936,35 +2945,38 @@ document.addEventListener('DOMContentLoaded', () => {
   initGrandFinale();
   initWhatsAppGenerator();
 
-  // Music ON by default: try immediate autoplay, and seamlessly unlock on first touch/click/key if browser blocks autoplay
+  // Music ON by default: try immediate autoplay, and keep unlocking on first valid tap/click/key until audio actually starts
   let userManuallyStopped = false;
   const navMusicBtn = document.getElementById('nav-music-btn');
   if (navMusicBtn) {
     navMusicBtn.addEventListener('click', () => {
-      if (!AudioEngine.isPlaying()) userManuallyStopped = true;
+      userManuallyStopped = !AudioEngine.isPlaying();
     });
   }
 
-  function tryAutoStartMusic() {
-    if (userManuallyStopped || AudioEngine.isPlaying()) return;
-    AudioEngine.playSong(currentSong);
+  function removeUnlockListeners() {
+    window.removeEventListener('click', unlockAudio);
+    window.removeEventListener('touchend', unlockAudio);
+    window.removeEventListener('keydown', unlockAudio);
+  }
+
+  function unlockAudio(e) {
+    if (userManuallyStopped || AudioEngine.isPlaying()) {
+      removeUnlockListeners();
+      return;
+    }
+    // Don't interfere if user directly clicked the Music toggle button
+    if (e && e.target && e.target.closest && e.target.closest('#nav-music-btn')) return;
+    AudioEngine.playSong(currentSong, removeUnlockListeners);
   }
 
   // Attempt immediate playback on load
-  tryAutoStartMusic();
+  AudioEngine.playSong(currentSong, removeUnlockListeners);
 
-  // Fallback for strict mobile/desktop browser autoplay policies: starts on first tap/click/key anywhere
-  const unlockOnce = () => {
-    if (!userManuallyStopped && !AudioEngine.isPlaying()) {
-      AudioEngine.playSong(currentSong);
-    }
-    window.removeEventListener('pointerdown', unlockOnce);
-    window.removeEventListener('touchstart', unlockOnce);
-    window.removeEventListener('keydown', unlockOnce);
-  };
-  window.addEventListener('pointerdown', unlockOnce, { passive: true });
-  window.addEventListener('touchstart', unlockOnce, { passive: true });
-  window.addEventListener('keydown', unlockOnce, { passive: true });
+  // Use click, touchend, and keydown (universally trusted gestures on iOS Safari & Android Chrome)
+  window.addEventListener('click', unlockAudio, { passive: true });
+  window.addEventListener('touchend', unlockAudio, { passive: true });
+  window.addEventListener('keydown', unlockAudio, { passive: true });
 
   AudioEngine.updateUI();
 });
