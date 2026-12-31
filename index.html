@@ -1637,7 +1637,14 @@ const AudioEngine = (() => {
     mode = 'mp3';
     const p = htmlAudio.play();
     if (p && typeof p.catch === 'function') {
-      p.then(() => { updateUI(); }).catch(() => {
+      p.then(() => { updateUI(); }).catch((err) => {
+        if (err && err.name === 'NotAllowedError') {
+          // Browser blocked autoplay until first user gesture; keep ready for instant first-tap start
+          playing = false;
+          if (htmlAudio) { htmlAudio.pause(); htmlAudio = null; }
+          updateUI();
+          return;
+        }
         if (playing) startSynth(song);
       });
     }
@@ -2928,6 +2935,37 @@ document.addEventListener('DOMContentLoaded', () => {
   initFortuneCard();
   initGrandFinale();
   initWhatsAppGenerator();
+
+  // Music ON by default: try immediate autoplay, and seamlessly unlock on first touch/click/key if browser blocks autoplay
+  let userManuallyStopped = false;
+  const navMusicBtn = document.getElementById('nav-music-btn');
+  if (navMusicBtn) {
+    navMusicBtn.addEventListener('click', () => {
+      if (!AudioEngine.isPlaying()) userManuallyStopped = true;
+    });
+  }
+
+  function tryAutoStartMusic() {
+    if (userManuallyStopped || AudioEngine.isPlaying()) return;
+    AudioEngine.playSong(currentSong);
+  }
+
+  // Attempt immediate playback on load
+  tryAutoStartMusic();
+
+  // Fallback for strict mobile/desktop browser autoplay policies: starts on first tap/click/key anywhere
+  const unlockOnce = () => {
+    if (!userManuallyStopped && !AudioEngine.isPlaying()) {
+      AudioEngine.playSong(currentSong);
+    }
+    window.removeEventListener('pointerdown', unlockOnce);
+    window.removeEventListener('touchstart', unlockOnce);
+    window.removeEventListener('keydown', unlockOnce);
+  };
+  window.addEventListener('pointerdown', unlockOnce, { passive: true });
+  window.addEventListener('touchstart', unlockOnce, { passive: true });
+  window.addEventListener('keydown', unlockOnce, { passive: true });
+
   AudioEngine.updateUI();
 });
 </script>
